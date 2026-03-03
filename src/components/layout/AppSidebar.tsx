@@ -80,17 +80,8 @@ export default function AppSidebar({ open, onClose }: AppSidebarProps) {
       >
         {/* Logo */}
         <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-[hsl(200,60%,45%)] flex items-center justify-center shadow-md">
-              <Truck size={20} className="text-white" />
-            </div>
-            <div className="leading-tight">
-              <h1 className="text-lg font-bold tracking-tight">
-                <span className="text-[hsl(200,60%,55%)]">Auto</span>
-                <span className="text-white/90">Manager</span>
-              </h1>
-              <p className="text-[10px] text-white/40 uppercase tracking-widest mt-0.5">Járműkereskedés ERP</p>
-            </div>
+        <div className="flex items-center gap-3">
+            <img src="/images/suwenor-logo.png" alt="Suwenor logo" className="h-9 object-contain" />
           </div>
           <button
             onClick={onClose}
