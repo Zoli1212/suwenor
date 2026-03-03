@@ -1,0 +1,110 @@
+import { NavLink, useLocation } from "react-router-dom";
+import {
+  LayoutDashboard,
+  Users,
+  FileText,
+  FileSignature,
+  ClipboardList,
+  AlertTriangle,
+  Package,
+  BarChart3,
+  Calendar,
+  Settings,
+  Truck,
+} from "lucide-react";
+
+const navGroups = [
+  {
+    label: "Áttekintés",
+    items: [
+      { to: "/", icon: LayoutDashboard, label: "Vezérlőpult" },
+    ],
+  },
+  {
+    label: "Értékesítés",
+    items: [
+      { to: "/ugyfelek", icon: Users, label: "Ügyfelek / CRM" },
+      { to: "/ajanlatok", icon: FileText, label: "Ajánlatok" },
+      { to: "/szerzdesek", icon: FileSignature, label: "Szerződések" },
+    ],
+  },
+  {
+    label: "Bérlés",
+    items: [
+      { to: "/berles", icon: Calendar, label: "Foglalások" },
+      { to: "/flotta", icon: Truck, label: "Flotta" },
+    ],
+  },
+  {
+    label: "Műhely",
+    items: [
+      { to: "/munkalapok", icon: ClipboardList, label: "Munkalapok" },
+      { to: "/valtozasok", icon: AlertTriangle, label: "Változások" },
+    ],
+  },
+  {
+    label: "Raktár & Pénzügy",
+    items: [
+      { to: "/raktar", icon: Package, label: "Raktár" },
+      { to: "/riportok", icon: BarChart3, label: "Riportok" },
+    ],
+  },
+];
+
+export default function AppSidebar() {
+  const location = useLocation();
+
+  return (
+    <aside className="fixed left-0 top-0 bottom-0 w-64 sidebar-gradient flex flex-col z-50">
+      {/* Logo */}
+      <div className="px-6 py-5 border-b border-sidebar-border">
+        <h1 className="text-lg font-bold tracking-tight text-sidebar-foreground">
+          <span className="text-accent">Auto</span>Manager
+        </h1>
+        <p className="text-xs text-sidebar-muted mt-0.5">Járműkereskedés ERP</p>
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+        {navGroups.map((group) => (
+          <div key={group.label}>
+            <p className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-sidebar-muted">
+              {group.label}
+            </p>
+            <ul className="space-y-0.5">
+              {group.items.map((item) => {
+                const isActive = location.pathname === item.to;
+                return (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+                        isActive
+                          ? "bg-accent text-accent-foreground"
+                          : "text-sidebar-foreground hover:bg-sidebar-hover"
+                      }`}
+                    >
+                      <item.icon size={18} strokeWidth={isActive ? 2.2 : 1.8} />
+                      {item.label}
+                    </NavLink>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      {/* Footer */}
+      <div className="px-3 py-3 border-t border-sidebar-border">
+        <NavLink
+          to="/beallitasok"
+          className="flex items-center gap-3 px-3 py-2 rounded-md text-sm text-sidebar-foreground hover:bg-sidebar-hover transition-colors"
+        >
+          <Settings size={18} strokeWidth={1.8} />
+          Beállítások
+        </NavLink>
+      </div>
+    </aside>
+  );
+}
