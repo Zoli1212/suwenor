@@ -1,16 +1,25 @@
+import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import AppSidebar from "./AppSidebar";
-import { Bell, Search } from "lucide-react";
+import { Bell, Search, Menu } from "lucide-react";
 
 export default function AppLayout() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background">
-      <AppSidebar />
-      <div className="ml-64">
+      <AppSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <div className="lg:ml-64">
         {/* Top bar */}
-        <header className="sticky top-0 z-40 h-14 border-b border-border bg-card/80 backdrop-blur-sm flex items-center justify-between px-6">
+        <header className="sticky top-0 z-30 h-14 border-b border-border bg-card/80 backdrop-blur-sm flex items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-3 flex-1">
-            <div className="relative max-w-md flex-1">
+            <button
+              onClick={() => setSidebarOpen(true)}
+              className="lg:hidden p-2 -ml-2 rounded-md hover:bg-secondary transition-colors"
+            >
+              <Menu size={20} className="text-foreground" />
+            </button>
+            <div className="relative max-w-md flex-1 hidden sm:block">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
               <input
                 type="text"
@@ -19,7 +28,10 @@ export default function AppLayout() {
               />
             </div>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <button className="sm:hidden p-2 rounded-md hover:bg-secondary transition-colors">
+              <Search size={18} className="text-muted-foreground" />
+            </button>
             <button className="relative p-2 rounded-md hover:bg-secondary transition-colors">
               <Bell size={18} className="text-muted-foreground" />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-destructive rounded-full" />
@@ -31,7 +43,7 @@ export default function AppLayout() {
         </header>
 
         {/* Content */}
-        <main className="p-6">
+        <main className="p-4 sm:p-6">
           <Outlet />
         </main>
       </div>
