@@ -71,7 +71,7 @@ export default function AppSidebar({ open, onClose }: AppSidebarProps) {
       )}
 
       <aside
-        className={`fixed left-0 top-0 bottom-0 w-64 sidebar-gradient flex flex-col z-50 transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed left-0 top-0 bottom-0 w-64 sidebar-gradient flex flex-col z-50 transition-transform duration-300 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -85,7 +85,7 @@ export default function AppSidebar({ open, onClose }: AppSidebarProps) {
           </div>
           <button
             onClick={onClose}
-            className="lg:hidden p-1.5 rounded-md text-sidebar-foreground hover:bg-sidebar-hover transition-colors"
+            className="p-1.5 rounded-md text-sidebar-foreground hover:bg-sidebar-hover transition-colors"
           >
             <X size={20} />
           </button>
