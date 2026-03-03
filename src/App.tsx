@@ -3,7 +3,18 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
+import AppLayout from "./components/layout/AppLayout";
+import Dashboard from "./pages/Dashboard";
+import Customers from "./pages/Customers";
+import Quotes from "./pages/Quotes";
+import Contracts from "./pages/Contracts";
+import WorkOrders from "./pages/WorkOrders";
+import Changes from "./pages/Changes";
+import Rentals from "./pages/Rentals";
+import Fleet from "./pages/Fleet";
+import Inventory from "./pages/Inventory";
+import Reports from "./pages/Reports";
+import SettingsPage from "./pages/SettingsPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -15,8 +26,19 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/ugyfelek" element={<Customers />} />
+            <Route path="/ajanlatok" element={<Quotes />} />
+            <Route path="/szerzdesek" element={<Contracts />} />
+            <Route path="/munkalapok" element={<WorkOrders />} />
+            <Route path="/valtozasok" element={<Changes />} />
+            <Route path="/berles" element={<Rentals />} />
+            <Route path="/flotta" element={<Fleet />} />
+            <Route path="/raktar" element={<Inventory />} />
+            <Route path="/riportok" element={<Reports />} />
+            <Route path="/beallitasok" element={<SettingsPage />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
