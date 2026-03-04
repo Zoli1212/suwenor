@@ -185,8 +185,6 @@ export default function Configurator() {
                   model={config.model}
                   selected={config.color}
                   onSelect={(c) => setConfig(prev => ({ ...prev, color: c }))}
-                  colorTintStyle={colorTintStyle}
-                  colorOverlayStyle={colorOverlayStyle}
                 />
               )}
               {step === 4 && (
