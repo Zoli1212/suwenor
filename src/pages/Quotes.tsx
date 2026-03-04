@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -29,6 +30,7 @@ export default function Quotes() {
   const [editing, setEditing] = useState<any>(null);
   const [form, setForm] = useState(emptyForm);
   const qc = useQueryClient();
+  const navigate = useNavigate();
 
   const { data: quotes = [], isLoading } = useQuery({
     queryKey: ["quotes"],
@@ -77,7 +79,7 @@ export default function Quotes() {
           <h1 className="text-2xl font-bold text-foreground">Ajánlatok</h1>
           <p className="text-sm text-muted-foreground mt-1">Ajánlatok kezelése és nyomon követése</p>
         </div>
-        <Button className="gap-2" onClick={openNew}><Plus size={16} />Új ajánlat</Button>
+        <Button className="gap-2" onClick={() => navigate("/konfigurator")}><Plus size={16} />Új ajánlat</Button>
       </div>
 
       <div className="flex gap-2 flex-wrap">
