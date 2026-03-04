@@ -555,11 +555,11 @@ function StepColorContent({
       </div>
 
       {/* Hero vehicle with dynamic color */}
-      <div className="relative rounded-2xl overflow-hidden bg-background">
+      <div className="relative rounded-2xl overflow-hidden bg-card">
         <ColoredVehicle
           src={(selected && getColorImage(model.id, selected.id)) || model.image}
           alt={model.name}
-          className="rounded-2xl h-80 flex items-center justify-center bg-background"
+          className="rounded-2xl h-80 flex items-center justify-center bg-card"
           imgClassName="p-4 max-h-72 w-auto"
         />
         {/* Color name badge */}
