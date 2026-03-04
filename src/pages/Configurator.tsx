@@ -589,11 +589,9 @@ function StepColorContent({
           transition={{ duration: 0.5 }}
         />
         {/* Color overlay with blend */}
-        <motion.div
-          className="absolute inset-0 z-20 pointer-events-none rounded-2xl"
-          style={{ ...colorOverlayStyle, mixBlendMode: "multiply" }}
-          animate={colorOverlayStyle}
-          transition={{ duration: 0.7, ease: "easeInOut" }}
+        <div
+          className="absolute inset-0 z-20 pointer-events-none rounded-2xl transition-all duration-700"
+          style={{ ...colorOverlayStyle, mixBlendMode: "multiply" as const }}
         />
         {/* Color name badge */}
         {selected && (
