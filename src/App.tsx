@@ -7,6 +7,7 @@ import AppLayout from "./components/layout/AppLayout";
 import Dashboard from "./pages/Dashboard";
 import Customers from "./pages/Customers";
 import Quotes from "./pages/Quotes";
+import Configurator from "./pages/Configurator";
 import Contracts from "./pages/Contracts";
 import WorkOrders from "./pages/WorkOrders";
 import Changes from "./pages/Changes";
