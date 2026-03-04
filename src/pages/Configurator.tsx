@@ -546,8 +546,6 @@ function StepColorContent({
   model: VanModel;
   selected: ColorOption | null;
   onSelect: (c: ColorOption) => void;
-  colorTintStyle: React.CSSProperties;
-  colorOverlayStyle: React.CSSProperties;
 }) {
   return (
     <div className="space-y-8">
@@ -556,29 +554,19 @@ function StepColorContent({
         <p className="text-muted-foreground mt-1">Válassza ki kedvenc külső színét — a jármű előnézete dinamikusan frissül</p>
       </div>
 
-      {/* Hero vehicle with dynamic color overlay */}
-      <motion.div
-        className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-muted/30 to-muted/10 flex items-center justify-center py-12"
-        layout
-      >
-        <motion.img
-          key={selected?.id || "default"}
+      {/* Hero vehicle with dynamic color */}
+      <div className="relative rounded-2xl overflow-hidden">
+        <ColoredVehicle
           src={model.image}
           alt={model.name}
-          className="relative z-10 h-56 object-contain"
-          style={colorTintStyle}
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-        />
-        {/* Color overlay with blend */}
-        <div
-          className="absolute inset-0 z-20 pointer-events-none rounded-2xl transition-all duration-700"
-          style={{ ...colorOverlayStyle, mixBlendMode: "multiply" as const }}
+          colorHex={selected?.hex}
+          className="rounded-2xl h-72 flex items-center justify-center"
+          imgClassName="p-8 h-56"
         />
         {/* Color name badge */}
         {selected && (
           <motion.div
+            key={selected.id}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30"
@@ -590,7 +578,7 @@ function StepColorContent({
             </Badge>
           </motion.div>
         )}
-      </motion.div>
+      </div>
 
       {/* Color grid */}
       <div className="grid grid-cols-4 sm:grid-cols-8 gap-3 max-w-3xl mx-auto">
