@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import ColoredVehicle from "@/components/configurator/ColoredVehicle";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
@@ -92,16 +93,7 @@ export default function Configurator() {
     }
   }
 
-  // Color tint CSS for dynamic vehicle coloring
-  const colorTintStyle = config.color && config.color.id !== "c1" ? {
-    filter: "grayscale(100%) brightness(1.1)",
-    mixBlendMode: "multiply" as const,
-  } : {};
-
-  const colorOverlayStyle = config.color && config.color.id !== "c1" ? {
-    backgroundColor: config.color.hex,
-    opacity: 0.45,
-  } : { opacity: 0 };
+  // no longer needed - using ColoredVehicle component
 
   return (
     <div className="min-h-[calc(100vh-3.5rem)] flex flex-col bg-background">
@@ -193,8 +185,6 @@ export default function Configurator() {
                   model={config.model}
                   selected={config.color}
                   onSelect={(c) => setConfig(prev => ({ ...prev, color: c }))}
-                  colorTintStyle={colorTintStyle}
-                  colorOverlayStyle={colorOverlayStyle}
                 />
               )}
               {step === 4 && (
@@ -219,20 +209,13 @@ export default function Configurator() {
               <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Az Ön konfigurációja</h3>
 
               {/* Vehicle preview with color */}
-              <div className="relative rounded-xl overflow-hidden bg-muted/30">
-                <img
-                  src={config.model.image}
-                  alt={config.model.name}
-                  className="w-full h-36 object-contain p-3"
-                  style={config.color && config.color.id !== "c1" ? { filter: "grayscale(100%) brightness(1.2)" } : {}}
-                />
-                {config.color && config.color.id !== "c1" && (
-                  <div
-                    className="absolute inset-0 rounded-xl transition-all duration-700"
-                    style={{ backgroundColor: config.color.hex, opacity: 0.35, mixBlendMode: "multiply" }}
-                  />
-                )}
-              </div>
+              <ColoredVehicle
+                src={config.model.image}
+                alt={config.model.name}
+                colorHex={config.color?.hex}
+                className="rounded-xl h-36"
+                imgClassName="p-3"
+              />
 
               <div>
                 <p className="text-sm font-bold text-foreground">{config.model.name}</p>
@@ -558,13 +541,11 @@ function StepEquipmentContent({ selected, onToggle }: { selected: string[]; onTo
 
 /* ─── STEP 4: COLOR ─── */
 function StepColorContent({
-  model, selected, onSelect, colorTintStyle, colorOverlayStyle,
+  model, selected, onSelect,
 }: {
   model: VanModel;
   selected: ColorOption | null;
   onSelect: (c: ColorOption) => void;
-  colorTintStyle: React.CSSProperties;
-  colorOverlayStyle: React.CSSProperties;
 }) {
   return (
     <div className="space-y-8">
@@ -573,29 +554,19 @@ function StepColorContent({
         <p className="text-muted-foreground mt-1">Válassza ki kedvenc külső színét — a jármű előnézete dinamikusan frissül</p>
       </div>
 
-      {/* Hero vehicle with dynamic color overlay */}
-      <motion.div
-        className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-muted/30 to-muted/10 flex items-center justify-center py-12"
-        layout
-      >
-        <motion.img
-          key={selected?.id || "default"}
+      {/* Hero vehicle with dynamic color */}
+      <div className="relative rounded-2xl overflow-hidden">
+        <ColoredVehicle
           src={model.image}
           alt={model.name}
-          className="relative z-10 h-56 object-contain"
-          style={colorTintStyle}
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-        />
-        {/* Color overlay with blend */}
-        <div
-          className="absolute inset-0 z-20 pointer-events-none rounded-2xl transition-all duration-700"
-          style={{ ...colorOverlayStyle, mixBlendMode: "multiply" as const }}
+          colorHex={selected?.hex}
+          className="rounded-2xl h-72 flex items-center justify-center"
+          imgClassName="p-8 h-56"
         />
         {/* Color name badge */}
         {selected && (
           <motion.div
+            key={selected.id}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30"
@@ -607,7 +578,7 @@ function StepColorContent({
             </Badge>
           </motion.div>
         )}
-      </motion.div>
+      </div>
 
       {/* Color grid */}
       <div className="grid grid-cols-4 sm:grid-cols-8 gap-3 max-w-3xl mx-auto">
@@ -687,20 +658,13 @@ function StepSummaryContent({ config, total, onChange }: { config: ConfigState; 
               <Card>
                 <CardContent className="p-5">
                   <div className="flex items-start gap-5">
-                    <div className="relative w-32 h-20 bg-muted/30 rounded-lg overflow-hidden flex-shrink-0">
-                      <img
-                        src={config.model.image}
-                        alt=""
-                        className="w-full h-full object-contain p-2"
-                        style={config.color && config.color.id !== "c1" ? { filter: "grayscale(100%) brightness(1.2)" } : {}}
-                      />
-                      {config.color && config.color.id !== "c1" && (
-                        <div
-                          className="absolute inset-0"
-                          style={{ backgroundColor: config.color.hex, opacity: 0.35, mixBlendMode: "multiply" }}
-                        />
-                      )}
-                    </div>
+                    <ColoredVehicle
+                      src={config.model.image}
+                      alt={config.model.name}
+                      colorHex={config.color?.hex}
+                      className="w-32 h-20 rounded-lg flex-shrink-0"
+                      imgClassName="p-2"
+                    />
                     <div className="flex-1">
                       <p className="text-lg font-bold text-foreground">{config.model.name}</p>
                       {config.layout && (
