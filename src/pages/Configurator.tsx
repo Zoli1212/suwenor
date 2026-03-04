@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
 import ColoredVehicle from "@/components/configurator/ColoredVehicle";
+import { getColorImage } from "@/data/colorImages";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
@@ -210,9 +211,8 @@ export default function Configurator() {
 
               {/* Vehicle preview with color */}
               <ColoredVehicle
-                src={config.model.image}
+                src={(config.color && getColorImage(config.model.id, config.color.id)) || config.model.image}
                 alt={config.model.name}
-                colorHex={config.color?.hex}
                 className="rounded-xl h-36"
                 imgClassName="p-3"
               />
@@ -557,9 +557,8 @@ function StepColorContent({
       {/* Hero vehicle with dynamic color */}
       <div className="relative rounded-2xl overflow-hidden">
         <ColoredVehicle
-          src={model.image}
+          src={(selected && getColorImage(model.id, selected.id)) || model.image}
           alt={model.name}
-          colorHex={selected?.hex}
           className="rounded-2xl h-72 flex items-center justify-center"
           imgClassName="p-8 h-56"
         />
@@ -659,9 +658,8 @@ function StepSummaryContent({ config, total, onChange }: { config: ConfigState; 
                 <CardContent className="p-5">
                   <div className="flex items-start gap-5">
                     <ColoredVehicle
-                      src={config.model.image}
+                      src={(config.color && getColorImage(config.model.id, config.color.id)) || config.model.image}
                       alt={config.model.name}
-                      colorHex={config.color?.hex}
                       className="w-32 h-20 rounded-lg flex-shrink-0"
                       imgClassName="p-2"
                     />
