@@ -658,9 +658,8 @@ function StepSummaryContent({ config, total, onChange }: { config: ConfigState; 
                 <CardContent className="p-5">
                   <div className="flex items-start gap-5">
                     <ColoredVehicle
-                      src={config.model.image}
+                      src={(config.color && getColorImage(config.model.id, config.color.id)) || config.model.image}
                       alt={config.model.name}
-                      colorHex={config.color?.hex}
                       className="w-32 h-20 rounded-lg flex-shrink-0"
                       imgClassName="p-2"
                     />
