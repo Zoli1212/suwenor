@@ -660,8 +660,8 @@ function StepSummaryContent({ config, total, onChange }: { config: ConfigState; 
                     <ColoredVehicle
                       src={(config.color && getColorImage(config.model.id, config.color.id)) || config.model.image}
                       alt={config.model.name}
-                      className="w-32 h-20 rounded-lg flex-shrink-0"
-                      imgClassName="p-2"
+                      className="w-44 h-28 rounded-lg flex-shrink-0 bg-card"
+                      imgClassName=""
                     />
                     <div className="flex-1">
                       <p className="text-lg font-bold text-foreground">{config.model.name}</p>
