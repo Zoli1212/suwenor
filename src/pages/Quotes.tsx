@@ -30,6 +30,7 @@ export default function Quotes() {
   const [editing, setEditing] = useState<any>(null);
   const [form, setForm] = useState(emptyForm);
   const qc = useQueryClient();
+  const navigate = useNavigate();
 
   const { data: quotes = [], isLoading } = useQuery({
     queryKey: ["quotes"],
