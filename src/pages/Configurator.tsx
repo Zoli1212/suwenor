@@ -386,9 +386,9 @@ function StepLayoutContent({ model, selected, onSelect }: { model: VanModel; sel
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="relative bg-gradient-to-br from-muted/40 to-muted/10 rounded-2xl p-8 flex items-center justify-center"
+        className="relative bg-card rounded-2xl flex items-center justify-center"
       >
-        <img src={model.image} alt={model.name} className="h-48 object-contain" />
+        <img src={model.image} alt={model.name} className="h-64 object-contain" />
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
