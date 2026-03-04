@@ -541,7 +541,7 @@ function StepEquipmentContent({ selected, onToggle }: { selected: string[]; onTo
 
 /* ─── STEP 4: COLOR ─── */
 function StepColorContent({
-  model, selected, onSelect, colorTintStyle, colorOverlayStyle,
+  model, selected, onSelect,
 }: {
   model: VanModel;
   selected: ColorOption | null;
