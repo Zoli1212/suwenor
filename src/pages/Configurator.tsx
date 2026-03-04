@@ -658,20 +658,13 @@ function StepSummaryContent({ config, total, onChange }: { config: ConfigState; 
               <Card>
                 <CardContent className="p-5">
                   <div className="flex items-start gap-5">
-                    <div className="relative w-32 h-20 bg-muted/30 rounded-lg overflow-hidden flex-shrink-0">
-                      <img
-                        src={config.model.image}
-                        alt=""
-                        className="w-full h-full object-contain p-2"
-                        style={config.color && config.color.id !== "c1" ? { filter: "grayscale(100%) brightness(1.2)" } : {}}
-                      />
-                      {config.color && config.color.id !== "c1" && (
-                        <div
-                          className="absolute inset-0"
-                          style={{ backgroundColor: config.color.hex, opacity: 0.35, mixBlendMode: "multiply" }}
-                        />
-                      )}
-                    </div>
+                    <ColoredVehicle
+                      src={config.model.image}
+                      alt={config.model.name}
+                      colorHex={config.color?.hex}
+                      className="w-32 h-20 rounded-lg flex-shrink-0"
+                      imgClassName="p-2"
+                    />
                     <div className="flex-1">
                       <p className="text-lg font-bold text-foreground">{config.model.name}</p>
                       {config.layout && (
