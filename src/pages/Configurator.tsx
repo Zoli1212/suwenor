@@ -213,8 +213,8 @@ export default function Configurator() {
               <ColoredVehicle
                 src={(config.color && getColorImage(config.model.id, config.color.id)) || config.model.image}
                 alt={config.model.name}
-                className="rounded-xl h-36"
-                imgClassName="p-3"
+                className="rounded-xl h-44 bg-card"
+                imgClassName=""
               />
 
               <div>
