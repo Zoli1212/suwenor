@@ -323,7 +323,7 @@ function StepModelContent({ selected, onSelect }: { selected: VanModel | null; o
                 )}
                 onClick={() => onSelect(model)}
               >
-                <div className="relative bg-background flex items-center justify-center h-52 overflow-hidden">
+                <div className="relative bg-card flex items-center justify-center h-52 overflow-hidden">
                   <motion.img
                     src={model.image}
                     alt={model.name}
@@ -555,11 +555,11 @@ function StepColorContent({
       </div>
 
       {/* Hero vehicle with dynamic color */}
-      <div className="relative rounded-2xl overflow-hidden bg-background">
+      <div className="relative rounded-2xl overflow-hidden bg-card">
         <ColoredVehicle
           src={(selected && getColorImage(model.id, selected.id)) || model.image}
           alt={model.name}
-          className="rounded-2xl h-80 flex items-center justify-center bg-background"
+          className="rounded-2xl h-80 flex items-center justify-center bg-card"
           imgClassName="p-4 max-h-72 w-auto"
         />
         {/* Color name badge */}
