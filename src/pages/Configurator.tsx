@@ -323,7 +323,7 @@ function StepModelContent({ selected, onSelect }: { selected: VanModel | null; o
                 )}
                 onClick={() => onSelect(model)}
               >
-                <div className="relative bg-background flex items-center justify-center h-52 overflow-hidden">
+                <div className="relative bg-card flex items-center justify-center h-52 overflow-hidden">
                   <motion.img
                     src={model.image}
                     alt={model.name}
