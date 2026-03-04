@@ -323,12 +323,12 @@ function StepModelContent({ selected, onSelect }: { selected: VanModel | null; o
                 )}
                 onClick={() => onSelect(model)}
               >
-                <div className="relative bg-gradient-to-b from-muted/60 to-muted/20 flex items-center justify-center h-52 overflow-hidden">
+                <div className="relative bg-background flex items-center justify-center h-52 overflow-hidden">
                   <motion.img
                     src={model.image}
                     alt={model.name}
-                    className="w-full h-full object-contain p-4"
-                    whileHover={{ scale: 1.08 }}
+                    className="w-full h-full object-contain"
+                    whileHover={{ scale: 1.06 }}
                     transition={{ duration: 0.4 }}
                   />
                   {isSelected && (
