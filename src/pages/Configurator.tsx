@@ -210,20 +210,13 @@ export default function Configurator() {
               <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Az Ön konfigurációja</h3>
 
               {/* Vehicle preview with color */}
-              <div className="relative rounded-xl overflow-hidden bg-muted/30">
-                <img
-                  src={config.model.image}
-                  alt={config.model.name}
-                  className="w-full h-36 object-contain p-3"
-                  style={config.color && config.color.id !== "c1" ? { filter: "grayscale(100%) brightness(1.2)" } : {}}
-                />
-                {config.color && config.color.id !== "c1" && (
-                  <div
-                    className="absolute inset-0 rounded-xl transition-all duration-700"
-                    style={{ backgroundColor: config.color.hex, opacity: 0.35, mixBlendMode: "multiply" }}
-                  />
-                )}
-              </div>
+              <ColoredVehicle
+                src={config.model.image}
+                alt={config.model.name}
+                colorHex={config.color?.hex}
+                className="rounded-xl h-36"
+                imgClassName="p-3"
+              />
 
               <div>
                 <p className="text-sm font-bold text-foreground">{config.model.name}</p>
