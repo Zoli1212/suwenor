@@ -213,8 +213,8 @@ export default function Configurator() {
               <ColoredVehicle
                 src={(config.color && getColorImage(config.model.id, config.color.id)) || config.model.image}
                 alt={config.model.name}
-                className="rounded-xl h-36"
-                imgClassName="p-3"
+                className="rounded-xl h-44 bg-card"
+                imgClassName=""
               />
 
               <div>
@@ -386,9 +386,9 @@ function StepLayoutContent({ model, selected, onSelect }: { model: VanModel; sel
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="relative bg-gradient-to-br from-muted/40 to-muted/10 rounded-2xl p-8 flex items-center justify-center"
+        className="relative bg-card rounded-2xl flex items-center justify-center"
       >
-        <img src={model.image} alt={model.name} className="h-48 object-contain" />
+        <img src={model.image} alt={model.name} className="h-64 object-contain" />
       </motion.div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -660,8 +660,8 @@ function StepSummaryContent({ config, total, onChange }: { config: ConfigState; 
                     <ColoredVehicle
                       src={(config.color && getColorImage(config.model.id, config.color.id)) || config.model.image}
                       alt={config.model.name}
-                      className="w-32 h-20 rounded-lg flex-shrink-0"
-                      imgClassName="p-2"
+                      className="w-44 h-28 rounded-lg flex-shrink-0 bg-card"
+                      imgClassName=""
                     />
                     <div className="flex-1">
                       <p className="text-lg font-bold text-foreground">{config.model.name}</p>
