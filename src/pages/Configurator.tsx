@@ -92,16 +92,7 @@ export default function Configurator() {
     }
   }
 
-  // Color tint CSS for dynamic vehicle coloring
-  const colorTintStyle = config.color && config.color.id !== "c1" ? {
-    filter: "grayscale(100%) brightness(1.1)",
-    mixBlendMode: "multiply" as const,
-  } : {};
-
-  const colorOverlayStyle = config.color && config.color.id !== "c1" ? {
-    backgroundColor: config.color.hex,
-    opacity: 0.45,
-  } : { opacity: 0 };
+  // no longer needed - using ColoredVehicle component
 
   return (
     <div className="min-h-[calc(100vh-3.5rem)] flex flex-col bg-background">
