@@ -557,9 +557,8 @@ function StepColorContent({
       {/* Hero vehicle with dynamic color */}
       <div className="relative rounded-2xl overflow-hidden">
         <ColoredVehicle
-          src={model.image}
+          src={(selected && getColorImage(model.id, selected.id)) || model.image}
           alt={model.name}
-          colorHex={selected?.hex}
           className="rounded-2xl h-72 flex items-center justify-center"
           imgClassName="p-8 h-56"
         />
