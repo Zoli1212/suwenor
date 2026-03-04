@@ -211,9 +211,8 @@ export default function Configurator() {
 
               {/* Vehicle preview with color */}
               <ColoredVehicle
-                src={config.model.image}
+                src={(config.color && getColorImage(config.model.id, config.color.id)) || config.model.image}
                 alt={config.model.name}
-                colorHex={config.color?.hex}
                 className="rounded-xl h-36"
                 imgClassName="p-3"
               />
