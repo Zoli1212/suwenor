@@ -3,27 +3,16 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, Search, Eye, Copy, FileSignature, MoreHorizontal } from "lucide-react";
+import { Label } from "@/components/ui/label";
+import { Plus, Search, Pencil, Trash2 } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { supabase } from "@/integrations/supabase/client";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
+import { formatHuf } from "@/lib/formatCurrency";
 
-type Quote = {
-  id: string;
-  customer: string;
-  vehicle: string;
-  total: string;
-  margin: string;
-  status: "Tervezet" | "Elküldve" | "Tárgyalás" | "Elfogadva" | "Elutasítva";
-  version: number;
-  date: string;
-};
-
-const mockQuotes: Quote[] = [
-  { id: "AJ-2026-001", customer: "Kovács József", vehicle: "Adria Compact Plus SL", total: "28 500 000 Ft", margin: "12%", status: "Elküldve", version: 2, date: "2026-03-01" },
-  { id: "AJ-2026-002", customer: "ABC Kft.", vehicle: "Knaus Sport 500 FDK", total: "19 200 000 Ft", margin: "15%", status: "Tárgyalás", version: 1, date: "2026-02-28" },
-  { id: "AJ-2026-003", customer: "Nagy Anna", vehicle: "Knaus Sport 500 FDK", total: "18 900 000 Ft", margin: "14%", status: "Elfogadva", version: 3, date: "2026-02-25" },
-  { id: "AJ-2026-004", customer: "Tóth Béla", vehicle: "Weinsberg CaraCompact 600 MEG", total: "22 100 000 Ft", margin: "11%", status: "Tervezet", version: 1, date: "2026-03-03" },
-  { id: "AJ-2026-005", customer: "Molnár Éva", vehicle: "Adria Matrix Plus 670 SL", total: "35 800 000 Ft", margin: "13%", status: "Elfogadva", version: 2, date: "2026-02-20" },
-];
-
+const statusOptions = ["Tervezet", "Elküldve", "Tárgyalás", "Elfogadva", "Elutasítva"];
 const statusColors: Record<string, string> = {
   "Tervezet": "bg-muted text-muted-foreground",
   "Elküldve": "bg-info/10 text-info",
@@ -32,13 +21,53 @@ const statusColors: Record<string, string> = {
   "Elutasítva": "bg-destructive/10 text-destructive",
 };
 
+const emptyForm = { quote_number: "", customer_name: "", vehicle: "", total_amount: 0, margin_percent: 0, status: "Tervezet", version: 1, quote_date: new Date().toISOString().slice(0, 10) };
+
 export default function Quotes() {
   const [search, setSearch] = useState("");
-  const filtered = mockQuotes.filter(
-    (q) =>
-      q.customer.toLowerCase().includes(search.toLowerCase()) ||
-      q.id.toLowerCase().includes(search.toLowerCase()) ||
-      q.vehicle.toLowerCase().includes(search.toLowerCase())
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editing, setEditing] = useState<any>(null);
+  const [form, setForm] = useState(emptyForm);
+  const qc = useQueryClient();
+
+  const { data: quotes = [], isLoading } = useQuery({
+    queryKey: ["quotes"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("quotes").select("*").order("created_at", { ascending: false });
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const upsert = useMutation({
+    mutationFn: async () => {
+      const payload = { ...form };
+      if (editing) {
+        const { error } = await supabase.from("quotes").update(payload).eq("id", editing.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase.from("quotes").insert(payload);
+        if (error) throw error;
+      }
+    },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["quotes"] }); toast.success(editing ? "Ajánlat frissítve" : "Ajánlat létrehozva"); closeDialog(); },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const remove = useMutation({
+    mutationFn: async (id: string) => { const { error } = await supabase.from("quotes").delete().eq("id", id); if (error) throw error; },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["quotes"] }); toast.success("Ajánlat törölve"); },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  function openNew() { setEditing(null); setForm(emptyForm); setDialogOpen(true); }
+  function openEdit(q: any) { setEditing(q); setForm({ quote_number: q.quote_number, customer_name: q.customer_name, vehicle: q.vehicle, total_amount: q.total_amount, margin_percent: q.margin_percent, status: q.status, version: q.version, quote_date: q.quote_date }); setDialogOpen(true); }
+  function closeDialog() { setDialogOpen(false); setEditing(null); }
+
+  const filtered = quotes.filter((q) =>
+    q.customer_name.toLowerCase().includes(search.toLowerCase()) ||
+    q.quote_number.toLowerCase().includes(search.toLowerCase()) ||
+    q.vehicle.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -48,21 +77,13 @@ export default function Quotes() {
           <h1 className="text-2xl font-bold text-foreground">Ajánlatok</h1>
           <p className="text-sm text-muted-foreground mt-1">Ajánlatok kezelése és nyomon követése</p>
         </div>
-        <Button className="gap-2">
-          <Plus size={16} />
-          Új ajánlat
-        </Button>
+        <Button className="gap-2" onClick={openNew}><Plus size={16} />Új ajánlat</Button>
       </div>
 
-      {/* Status summary */}
       <div className="flex gap-2 flex-wrap">
-        {["Tervezet", "Elküldve", "Tárgyalás", "Elfogadva", "Elutasítva"].map((s) => {
-          const count = mockQuotes.filter((q) => q.status === s).length;
-          return (
-            <Badge key={s} variant="outline" className="py-1.5 px-3 text-xs">
-              {s}: {count}
-            </Badge>
-          );
+        {statusOptions.map((s) => {
+          const count = quotes.filter((q) => q.status === s).length;
+          return <Badge key={s} variant="outline" className="py-1.5 px-3 text-xs">{s}: {count}</Badge>;
         })}
       </div>
 
@@ -73,55 +94,73 @@ export default function Quotes() {
 
       <Card>
         <CardContent className="p-0">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-border">
-                <th className="text-left p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Ajánlat</th>
-                <th className="text-left p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Ügyfél</th>
-                <th className="text-left p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Jármű</th>
-                <th className="text-right p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Összeg</th>
-                <th className="text-right p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Marzs</th>
-                <th className="text-left p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Státusz</th>
-                <th className="text-center p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Műveletek</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((quote) => (
-                <tr key={quote.id} className="border-b border-border last:border-0 hover:bg-secondary/50 transition-colors">
-                  <td className="p-4">
-                    <p className="text-sm font-medium text-foreground">{quote.id}</p>
-                    <p className="text-xs text-muted-foreground">v{quote.version} · {quote.date}</p>
-                  </td>
-                  <td className="p-4 text-sm text-foreground">{quote.customer}</td>
-                  <td className="p-4 text-sm text-muted-foreground">{quote.vehicle}</td>
-                  <td className="p-4 text-sm font-medium text-foreground text-right">{quote.total}</td>
-                  <td className="p-4 text-sm text-muted-foreground text-right">{quote.margin}</td>
-                  <td className="p-4">
-                    <Badge variant="secondary" className={`text-[10px] ${statusColors[quote.status]}`}>
-                      {quote.status}
-                    </Badge>
-                  </td>
-                  <td className="p-4">
-                    <div className="flex items-center justify-center gap-1">
-                      <Button variant="ghost" size="icon" className="h-8 w-8" title="Megtekintés">
-                        <Eye size={14} />
-                      </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8" title="Másolás">
-                        <Copy size={14} />
-                      </Button>
-                      {quote.status === "Elfogadva" && (
-                        <Button variant="ghost" size="icon" className="h-8 w-8 text-success" title="Szerződés generálás">
-                          <FileSignature size={14} />
-                        </Button>
-                      )}
-                    </div>
-                  </td>
+          {isLoading ? <div className="p-8 text-center text-muted-foreground">Betöltés...</div> : (
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-border">
+                  <th className="text-left p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Ajánlat</th>
+                  <th className="text-left p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Ügyfél</th>
+                  <th className="text-left p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Jármű</th>
+                  <th className="text-right p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Összeg</th>
+                  <th className="text-right p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Marzs</th>
+                  <th className="text-left p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Státusz</th>
+                  <th className="text-center p-4 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Műveletek</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {filtered.map((quote) => (
+                  <tr key={quote.id} className="border-b border-border last:border-0 hover:bg-secondary/50 transition-colors">
+                    <td className="p-4">
+                      <p className="text-sm font-medium text-foreground">{quote.quote_number}</p>
+                      <p className="text-xs text-muted-foreground">v{quote.version} · {quote.quote_date}</p>
+                    </td>
+                    <td className="p-4 text-sm text-foreground">{quote.customer_name}</td>
+                    <td className="p-4 text-sm text-muted-foreground">{quote.vehicle}</td>
+                    <td className="p-4 text-sm font-medium text-foreground text-right">{formatHuf(quote.total_amount)}</td>
+                    <td className="p-4 text-sm text-muted-foreground text-right">{quote.margin_percent}%</td>
+                    <td className="p-4"><Badge variant="secondary" className={`text-[10px] ${statusColors[quote.status]}`}>{quote.status}</Badge></td>
+                    <td className="p-4">
+                      <div className="flex items-center justify-center gap-1">
+                        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(quote)}><Pencil size={14} /></Button>
+                        <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => remove.mutate(quote.id)}><Trash2 size={14} /></Button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
         </CardContent>
       </Card>
+
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent>
+          <DialogHeader><DialogTitle>{editing ? "Ajánlat szerkesztése" : "Új ajánlat"}</DialogTitle></DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="space-y-1.5"><Label>Ajánlat szám</Label><Input value={form.quote_number} onChange={(e) => setForm({ ...form, quote_number: e.target.value })} /></div>
+            <div className="space-y-1.5"><Label>Ügyfél</Label><Input value={form.customer_name} onChange={(e) => setForm({ ...form, customer_name: e.target.value })} /></div>
+            <div className="space-y-1.5"><Label>Jármű</Label><Input value={form.vehicle} onChange={(e) => setForm({ ...form, vehicle: e.target.value })} /></div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5"><Label>Összeg (Ft)</Label><Input type="number" value={form.total_amount} onChange={(e) => setForm({ ...form, total_amount: Number(e.target.value) })} /></div>
+              <div className="space-y-1.5"><Label>Marzs (%)</Label><Input type="number" value={form.margin_percent} onChange={(e) => setForm({ ...form, margin_percent: Number(e.target.value) })} /></div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5"><Label>Státusz</Label>
+                <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent>{statusOptions.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}</SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1.5"><Label>Verzió</Label><Input type="number" value={form.version} onChange={(e) => setForm({ ...form, version: Number(e.target.value) })} /></div>
+            </div>
+            <div className="space-y-1.5"><Label>Dátum</Label><Input type="date" value={form.quote_date} onChange={(e) => setForm({ ...form, quote_date: e.target.value })} /></div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={closeDialog}>Mégse</Button>
+            <Button onClick={() => upsert.mutate()} disabled={!form.quote_number.trim() || !form.customer_name.trim()}>{editing ? "Mentés" : "Létrehozás"}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
