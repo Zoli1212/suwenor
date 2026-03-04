@@ -1,4 +1,5 @@
 import { colorOptions, type ColorOption, type VanModel } from "@/data/configuratorData";
+import { getColorImage } from "@/data/colorImages";
 import { Check } from "lucide-react";
 import { formatHuf } from "@/lib/formatCurrency";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,8 @@ type Props = {
 };
 
 export default function StepColor({ model, selected, onSelect }: Props) {
+  const displayImage = (selected && getColorImage(model.id, selected.id)) || model.image;
+
   return (
     <div className="space-y-8">
       <div className="text-center">
@@ -18,11 +21,8 @@ export default function StepColor({ model, selected, onSelect }: Props) {
       </div>
 
       <div className="flex items-center justify-center">
-        <div
-          className="rounded-2xl p-8 inline-block transition-colors duration-500"
-          style={{ backgroundColor: selected ? `${selected.hex}22` : "hsl(var(--muted) / 0.5)" }}
-        >
-          <img src={model.image} alt={model.name} className="h-48 object-contain" />
+        <div className="rounded-2xl p-8 inline-block bg-muted/30">
+          <img src={displayImage} alt={model.name} className="h-48 object-contain transition-all duration-500" />
         </div>
       </div>
 
