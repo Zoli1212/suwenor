@@ -303,6 +303,70 @@ export default function Configurator() {
   );
 }
 
+/* ─── STEP 0: MANUFACTURER ─── */
+function StepManufacturerContent({ selected, onSelect }: { selected: Manufacturer | null; onSelect: (m: Manufacturer) => void }) {
+  return (
+    <div className="space-y-8">
+      <div>
+        <h2 className="text-3xl font-bold text-foreground tracking-tight">Gyártó választás</h2>
+        <p className="text-muted-foreground mt-1">Válassza ki a kívánt lakóautó gyártót</p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {manufacturers.map((mfr, i) => {
+          const isSelected = selected?.id === mfr.id;
+          return (
+            <motion.div
+              key={mfr.id}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.08, duration: 0.4 }}
+            >
+              <Card
+                className={cn(
+                  "overflow-hidden cursor-pointer transition-all duration-300 group",
+                  isSelected
+                    ? "ring-2 ring-primary shadow-2xl scale-[1.02]"
+                    : "hover:shadow-xl hover:scale-[1.01]"
+                )}
+                onClick={() => onSelect(mfr)}
+              >
+                <div className="relative bg-card flex items-center justify-center h-40 p-8 overflow-hidden">
+                  <motion.img
+                    src={mfr.logo}
+                    alt={mfr.name}
+                    className="max-h-full max-w-full object-contain"
+                    whileHover={{ scale: 1.06 }}
+                    transition={{ duration: 0.4 }}
+                  />
+                  {isSelected && (
+                    <motion.div
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      className="absolute top-3 right-3 w-8 h-8 bg-primary rounded-full flex items-center justify-center shadow-lg"
+                    >
+                      <Check size={16} className="text-primary-foreground" />
+                    </motion.div>
+                  )}
+                </div>
+
+                <div className="p-5 space-y-3">
+                  <div className="w-10 h-1 bg-primary rounded-full" />
+                  <h3 className="text-xl font-bold text-foreground tracking-tight">{mfr.name}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">{mfr.description}</p>
+                  <Button variant={isSelected ? "default" : "outline"} size="sm" className="w-full">
+                    {isSelected ? "✓ Kiválasztva" : "Kiválasztás"}
+                  </Button>
+                </div>
+              </Card>
+            </motion.div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 /* ─── STEP 1: MODEL ─── */
 function StepModelContent({ selected, onSelect }: { selected: VanModel | null; onSelect: (m: VanModel) => void }) {
   return (
