@@ -247,5 +247,12 @@ export function calculateTotal(config: ConfigState): number {
     const item = allItems.find((i) => i.id === id);
     if (item) total += item.price;
   }
+  // Suwenor extras
+  const { suwenorExtraCategories } = require("@/data/suwenorExtras");
+  const allSuwenor = suwenorExtraCategories.flatMap((c: any) => c.items);
+  for (const id of config.suwenorExtras) {
+    const item = allSuwenor.find((i: any) => i.id === id);
+    if (item) total += item.price;
+  }
   return total;
 }
