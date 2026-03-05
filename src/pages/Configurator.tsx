@@ -26,6 +26,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const STEPS = [
+  { label: "Gyártó", icon: Factory },
   { label: "Modell", icon: Car },
   { label: "Alaprajz", icon: LayoutGrid },
   { label: "Felszereltség", icon: Settings2 },
