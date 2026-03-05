@@ -2,6 +2,7 @@ import vanBoxlife from "@/assets/van-boxlife.png";
 import vanBoxlifePlatinum from "@/assets/van-boxlife-platinum.png";
 import vanBoxtime from "@/assets/van-boxtime.png";
 import vanTourer from "@/assets/van-tourer.png";
+import { suwenorExtraCategories } from "@/data/suwenorExtras";
 
 export type Manufacturer = {
   id: string;
@@ -217,6 +218,7 @@ export type ConfigState = {
   model: VanModel | null;
   layout: LayoutOption | null;
   equipment: string[]; // equipment item ids
+  suwenorExtras: string[]; // suwenor extra item ids
   color: ColorOption | null;
   customerName: string;
   customerEmail: string;
@@ -229,6 +231,7 @@ export const initialConfig: ConfigState = {
   model: null,
   layout: null,
   equipment: [],
+  suwenorExtras: [],
   color: null,
   customerName: "",
   customerEmail: "",
@@ -243,6 +246,11 @@ export function calculateTotal(config: ConfigState): number {
   const allItems = equipmentCategories.flatMap((c) => c.items);
   for (const id of config.equipment) {
     const item = allItems.find((i) => i.id === id);
+    if (item) total += item.price;
+  }
+  const allSuwenor = suwenorExtraCategories.flatMap((c) => c.items);
+  for (const id of config.suwenorExtras) {
+    const item = allSuwenor.find((i) => i.id === id);
     if (item) total += item.price;
   }
   return total;

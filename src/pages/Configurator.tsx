@@ -11,6 +11,7 @@ import {
   vanModels, layoutOptions, colorOptions, manufacturers,
   type VanModel, type LayoutOption, type ColorOption, type Manufacturer,
 } from "@/data/configuratorData";
+import { suwenorExtraCategories } from "@/data/suwenorExtras";
 import { formatHuf } from "@/lib/formatCurrency";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,7 +23,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import {
   Check, ChevronLeft, ChevronRight, Save, Users, Bed, Ruler,
-  Settings2, Palette, FileText, Car, LayoutGrid, X, Factory,
+  Settings2, Palette, FileText, Car, LayoutGrid, X, Factory, Star,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,7 @@ const STEPS = [
   { label: "Modell", icon: Car },
   { label: "Alaprajz", icon: LayoutGrid },
   { label: "Felszereltség", icon: Settings2 },
+  { label: "Suwenor Extra", icon: Star },
   { label: "Szín", icon: Palette },
   { label: "Összegzés", icon: FileText },
 ];
@@ -56,7 +58,7 @@ export default function Configurator() {
   }, [step]);
 
   function next() {
-    if (canProceed && step < 5) goTo(step + 1);
+    if (canProceed && step < 6) goTo(step + 1);
   }
   function prev() {
     if (step > 0) goTo(step - 1);
@@ -66,6 +68,7 @@ export default function Configurator() {
     !!config.manufacturer,
     !!config.model,
     !!config.layout,
+    true,
     true,
     !!config.color,
     !!config.customerName.trim(),
@@ -190,14 +193,23 @@ export default function Configurator() {
                   }))}
                 />
               )}
-              {step === 4 && config.model && (
+              {step === 4 && (
+                <StepSuwenorContent
+                  selected={config.suwenorExtras}
+                  onToggle={(id) => setConfig(c => ({
+                    ...c,
+                    suwenorExtras: c.suwenorExtras.includes(id) ? c.suwenorExtras.filter(e => e !== id) : [...c.suwenorExtras, id],
+                  }))}
+                />
+              )}
+              {step === 5 && config.model && (
                 <StepColorContent
                   model={config.model}
                   selected={config.color}
                   onSelect={(c) => setConfig(prev => ({ ...prev, color: c }))}
                 />
               )}
-              {step === 5 && (
+              {step === 6 && (
                 <StepSummaryContent
                   config={config}
                   total={total}
@@ -265,6 +277,21 @@ export default function Configurator() {
                 </>
               )}
 
+              {config.suwenorExtras.length > 0 && (
+                <>
+                  <Separator />
+                  <div className="space-y-1.5">
+                    <p className="text-xs text-muted-foreground font-medium">{config.suwenorExtras.length} Suwenor extra</p>
+                    {suwenorExtraCategories.flatMap(c => c.items).filter(i => config.suwenorExtras.includes(i.id)).map(item => (
+                      <div key={item.id} className="flex justify-between text-xs">
+                        <span className="text-muted-foreground truncate mr-2">{item.name}</span>
+                        <span className="text-foreground">+ {formatHuf(item.price)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
               <Separator />
               <div className="flex justify-between items-center">
                 <span className="text-sm font-bold text-foreground">Összesen</span>
@@ -289,7 +316,7 @@ export default function Configurator() {
           </div>
           <div className="hidden lg:block" />
 
-          {step < 5 ? (
+          {step < 6 ? (
             <Button onClick={next} disabled={!canProceed} className="gap-1 px-6">
               Tovább <ChevronRight size={16} />
             </Button>
@@ -625,7 +652,91 @@ function StepEquipmentContent({ selected, onToggle }: { selected: string[]; onTo
   );
 }
 
-/* ─── STEP 4: COLOR ─── */
+/* ─── STEP 4: SUWENOR EXTRA ─── */
+function StepSuwenorContent({ selected, onToggle }: { selected: string[]; onToggle: (id: string) => void }) {
+  const [openCat, setOpenCat] = useState(suwenorExtraCategories[0]?.id);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-3xl font-bold text-foreground tracking-tight">Suwenor Extra</h2>
+        <p className="text-muted-foreground mt-1">Kereskedői extrák és kiegészítő szolgáltatások</p>
+      </div>
+
+      {/* Category tabs */}
+      <div className="flex gap-2 overflow-x-auto pb-2">
+        {suwenorExtraCategories.map((cat) => {
+          const count = cat.items.filter(i => selected.includes(i.id)).length;
+          return (
+            <button
+              key={cat.id}
+              onClick={() => setOpenCat(cat.id)}
+              className={cn(
+                "px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all flex items-center gap-2",
+                openCat === cat.id
+                  ? "bg-primary text-primary-foreground shadow-md"
+                  : "bg-muted text-muted-foreground hover:bg-muted/80"
+              )}
+            >
+              {cat.name}
+              {count > 0 && (
+                <span className={cn(
+                  "w-5 h-5 rounded-full text-xs flex items-center justify-center",
+                  openCat === cat.id ? "bg-primary-foreground/20 text-primary-foreground" : "bg-primary text-primary-foreground"
+                )}>
+                  {count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Items */}
+      <AnimatePresence mode="wait">
+        {suwenorExtraCategories.filter(c => c.id === openCat).map((cat) => (
+          <motion.div
+            key={cat.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="space-y-3"
+          >
+            {cat.items.map((item) => {
+              const checked = selected.includes(item.id);
+              return (
+                <motion.div key={item.id} whileHover={{ x: 4 }}>
+                  <Card
+                    className={cn(
+                      "cursor-pointer transition-all",
+                      checked ? "ring-1 ring-primary bg-primary/5" : "hover:bg-muted/30"
+                    )}
+                    onClick={() => onToggle(item.id)}
+                  >
+                    <CardContent className="flex items-center gap-4 p-4">
+                      <Checkbox checked={checked} className="pointer-events-none" />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-semibold text-foreground">{item.name}</span>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-0.5">{item.description}</p>
+                      </div>
+                      <span className="text-sm font-bold text-foreground whitespace-nowrap">
+                        + {formatHuf(item.price)}
+                      </span>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* ─── STEP 5: COLOR ─── */
 function StepColorContent({
   model, selected, onSelect,
 }: {
@@ -723,10 +834,12 @@ function StepColorContent({
   );
 }
 
-/* ─── STEP 5: SUMMARY ─── */
+/* ─── STEP 6: SUMMARY ─── */
 function StepSummaryContent({ config, total, onChange }: { config: ConfigState; total: number; onChange: (p: Partial<ConfigState>) => void }) {
   const allItems = equipmentCategories.flatMap(c => c.items);
   const selectedEquip = allItems.filter(i => config.equipment.includes(i.id));
+  const allSuwenor = suwenorExtraCategories.flatMap(c => c.items);
+  const selectedSuwenor = allSuwenor.filter(i => config.suwenorExtras.includes(i.id));
 
   return (
     <div className="space-y-8">
@@ -786,6 +899,20 @@ function StepSummaryContent({ config, total, onChange }: { config: ConfigState; 
               <CardContent className="p-4 space-y-2">
                 <p className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Extra felszerelések ({selectedEquip.length})</p>
                 {selectedEquip.map(item => (
+                  <div key={item.id} className="flex justify-between text-sm py-1">
+                    <span className="text-foreground">{item.name}</span>
+                    <span className="font-medium text-foreground">+ {formatHuf(item.price)}</span>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
+
+          {selectedSuwenor.length > 0 && (
+            <Card>
+              <CardContent className="p-4 space-y-2">
+                <p className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Suwenor extrák ({selectedSuwenor.length})</p>
+                {selectedSuwenor.map(item => (
                   <div key={item.id} className="flex justify-between text-sm py-1">
                     <span className="text-foreground">{item.name}</span>
                     <span className="font-medium text-foreground">+ {formatHuf(item.price)}</span>
