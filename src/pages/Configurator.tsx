@@ -7,8 +7,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import {
   ConfigState, initialConfig, calculateTotal, equipmentCategories,
-  vanModels, layoutOptions, colorOptions,
-  type VanModel, type LayoutOption, type ColorOption,
+  vanModels, layoutOptions, colorOptions, manufacturers,
+  type VanModel, type LayoutOption, type ColorOption, type Manufacturer,
 } from "@/data/configuratorData";
 import { formatHuf } from "@/lib/formatCurrency";
 import { Button } from "@/components/ui/button";
