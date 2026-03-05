@@ -23,7 +23,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import {
   Check, ChevronLeft, ChevronRight, Save, Users, Bed, Ruler,
-  Settings2, Palette, FileText, Car, LayoutGrid, X, Factory,
+  Settings2, Palette, FileText, Car, LayoutGrid, X, Factory, Star,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
