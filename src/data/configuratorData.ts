@@ -2,6 +2,7 @@ import vanBoxlife from "@/assets/van-boxlife.png";
 import vanBoxlifePlatinum from "@/assets/van-boxlife-platinum.png";
 import vanBoxtime from "@/assets/van-boxtime.png";
 import vanTourer from "@/assets/van-tourer.png";
+import { suwenorExtraCategories } from "@/data/suwenorExtras";
 
 export type Manufacturer = {
   id: string;
