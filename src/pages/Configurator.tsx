@@ -477,7 +477,7 @@ function StepLayoutContent({ model, selected, onSelect }: { model: VanModel; sel
   const layouts = layoutOptions[model.id] ?? [];
 
   // Auto-select first layout if none selected
-  React.useEffect(() => {
+  useEffect(() => {
     if (!selected && layouts.length > 0) {
       onSelect(layouts[0]);
     }
