@@ -908,6 +908,20 @@ function StepSummaryContent({ config, total, onChange }: { config: ConfigState; 
             </Card>
           )}
 
+          {selectedSuwenor.length > 0 && (
+            <Card>
+              <CardContent className="p-4 space-y-2">
+                <p className="text-xs font-bold uppercase text-muted-foreground tracking-wider">Suwenor extrák ({selectedSuwenor.length})</p>
+                {selectedSuwenor.map(item => (
+                  <div key={item.id} className="flex justify-between text-sm py-1">
+                    <span className="text-foreground">{item.name}</span>
+                    <span className="font-medium text-foreground">+ {formatHuf(item.price)}</span>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          )}
+
           <Separator />
           <div className="flex justify-between items-center px-2">
             <span className="text-xl font-bold text-foreground">Végösszeg</span>
