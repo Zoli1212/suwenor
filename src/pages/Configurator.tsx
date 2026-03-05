@@ -162,19 +162,25 @@ export default function Configurator() {
               className="max-w-5xl mx-auto p-4 sm:p-6"
             >
               {step === 0 && (
+                <StepManufacturerContent
+                  selected={config.manufacturer}
+                  onSelect={(m) => setConfig(c => ({ ...c, manufacturer: m, model: null, layout: null }))}
+                />
+              )}
+              {step === 1 && (
                 <StepModelContent
                   selected={config.model}
                   onSelect={(m) => setConfig(c => ({ ...c, model: m, layout: null }))}
                 />
               )}
-              {step === 1 && config.model && (
+              {step === 2 && config.model && (
                 <StepLayoutContent
                   model={config.model}
                   selected={config.layout}
                   onSelect={(l) => setConfig(c => ({ ...c, layout: l }))}
                 />
               )}
-              {step === 2 && (
+              {step === 3 && (
                 <StepEquipmentContent
                   selected={config.equipment}
                   onToggle={(id) => setConfig(c => ({
@@ -183,14 +189,14 @@ export default function Configurator() {
                   }))}
                 />
               )}
-              {step === 3 && config.model && (
+              {step === 4 && config.model && (
                 <StepColorContent
                   model={config.model}
                   selected={config.color}
                   onSelect={(c) => setConfig(prev => ({ ...prev, color: c }))}
                 />
               )}
-              {step === 4 && (
+              {step === 5 && (
                 <StepSummaryContent
                   config={config}
                   total={total}
