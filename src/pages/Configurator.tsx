@@ -69,6 +69,7 @@ export default function Configurator() {
     !!config.model,
     !!config.layout,
     true,
+    true,
     !!config.color,
     !!config.customerName.trim(),
   ][step];
