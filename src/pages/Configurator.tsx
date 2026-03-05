@@ -277,6 +277,21 @@ export default function Configurator() {
                 </>
               )}
 
+              {config.suwenorExtras.length > 0 && (
+                <>
+                  <Separator />
+                  <div className="space-y-1.5">
+                    <p className="text-xs text-muted-foreground font-medium">{config.suwenorExtras.length} Suwenor extra</p>
+                    {suwenorExtraCategories.flatMap(c => c.items).filter(i => config.suwenorExtras.includes(i.id)).map(item => (
+                      <div key={item.id} className="flex justify-between text-xs">
+                        <span className="text-muted-foreground truncate mr-2">{item.name}</span>
+                        <span className="text-foreground">+ {formatHuf(item.price)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+
               <Separator />
               <div className="flex justify-between items-center">
                 <span className="text-sm font-bold text-foreground">Összesen</span>
