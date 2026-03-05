@@ -11,6 +11,7 @@ import {
   vanModels, layoutOptions, colorOptions, manufacturers,
   type VanModel, type LayoutOption, type ColorOption, type Manufacturer,
 } from "@/data/configuratorData";
+import { suwenorExtraCategories } from "@/data/suwenorExtras";
 import { formatHuf } from "@/lib/formatCurrency";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
