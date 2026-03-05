@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import ColoredVehicle from "@/components/configurator/ColoredVehicle";
 import { getColorImage } from "@/data/colorImages";
 import { layoutImages } from "@/data/layoutImages";
