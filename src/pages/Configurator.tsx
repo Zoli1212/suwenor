@@ -208,7 +208,7 @@ export default function Configurator() {
         </div>
 
         {/* Right: Running summary sidebar (desktop) */}
-        {config.model && step > 0 && (
+        {config.model && step > 1 && (
           <motion.div
             initial={{ width: 0, opacity: 0 }}
             animate={{ width: 320, opacity: 1 }}
