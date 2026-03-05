@@ -32,6 +32,7 @@ const STEPS = [
   { label: "Modell", icon: Car },
   { label: "Alaprajz", icon: LayoutGrid },
   { label: "Felszereltség", icon: Settings2 },
+  { label: "Suwenor Extra", icon: Star },
   { label: "Szín", icon: Palette },
   { label: "Összegzés", icon: FileText },
 ];
