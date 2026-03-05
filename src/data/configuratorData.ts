@@ -213,6 +213,7 @@ export const colorOptions: ColorOption[] = [
 ];
 
 export type ConfigState = {
+  manufacturer: Manufacturer | null;
   model: VanModel | null;
   layout: LayoutOption | null;
   equipment: string[]; // equipment item ids
@@ -224,6 +225,7 @@ export type ConfigState = {
 };
 
 export const initialConfig: ConfigState = {
+  manufacturer: null,
   model: null,
   layout: null,
   equipment: [],
