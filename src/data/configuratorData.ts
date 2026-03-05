@@ -3,6 +3,46 @@ import vanBoxlifePlatinum from "@/assets/van-boxlife-platinum.png";
 import vanBoxtime from "@/assets/van-boxtime.png";
 import vanTourer from "@/assets/van-tourer.png";
 
+export type Manufacturer = {
+  id: string;
+  name: string;
+  logo: string;
+  description: string;
+};
+
+export const manufacturers: Manufacturer[] = [
+  {
+    id: "knaus",
+    name: "Knaus",
+    logo: "/images/brands/knaus.png",
+    description: "Német prémium lakóautók és lakókocsik gyártója, kiemelkedő minőség és innováció.",
+  },
+  {
+    id: "weinsberg",
+    name: "Weinsberg",
+    logo: "/images/brands/weinsberg.png",
+    description: "A Knaus csoport kiváló ár-érték arányú márkája, fiatalos dizájnnal.",
+  },
+  {
+    id: "adria",
+    name: "Adria",
+    logo: "/images/brands/adria.png",
+    description: "Szlovén gyártó, kizárólagos magyarországi forgalmazás, széles modellpaletta.",
+  },
+  {
+    id: "chausson",
+    name: "Chausson",
+    logo: "/images/brands/chausson.png",
+    description: "Francia lakóautó márka, kényelmes és jól felszerelt modellek európai minőségben.",
+  },
+  {
+    id: "sunliving",
+    name: "Sun Living",
+    logo: "/images/brands/sunliving.png",
+    description: "Az Adria csoport belépő szintű márkája, kiváló ár-érték arány kezdőknek.",
+  },
+];
+
 export type VanModel = {
   id: string;
   name: string;
