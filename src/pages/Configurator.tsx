@@ -288,7 +288,7 @@ export default function Configurator() {
           </div>
           <div className="hidden lg:block" />
 
-          {step < 4 ? (
+          {step < 5 ? (
             <Button onClick={next} disabled={!canProceed} className="gap-1 px-6">
               Tovább <ChevronRight size={16} />
             </Button>
