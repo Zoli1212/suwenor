@@ -55,7 +55,7 @@ export default function Configurator() {
   }, [step]);
 
   function next() {
-    if (canProceed && step < 4) goTo(step + 1);
+    if (canProceed && step < 5) goTo(step + 1);
   }
   function prev() {
     if (step > 0) goTo(step - 1);
