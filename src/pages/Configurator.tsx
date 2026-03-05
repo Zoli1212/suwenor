@@ -637,7 +637,91 @@ function StepEquipmentContent({ selected, onToggle }: { selected: string[]; onTo
   );
 }
 
-/* ─── STEP 4: COLOR ─── */
+/* ─── STEP 4: SUWENOR EXTRA ─── */
+function StepSuwenorContent({ selected, onToggle }: { selected: string[]; onToggle: (id: string) => void }) {
+  const [openCat, setOpenCat] = useState(suwenorExtraCategories[0]?.id);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-3xl font-bold text-foreground tracking-tight">Suwenor Extra</h2>
+        <p className="text-muted-foreground mt-1">Kereskedői extrák és kiegészítő szolgáltatások</p>
+      </div>
+
+      {/* Category tabs */}
+      <div className="flex gap-2 overflow-x-auto pb-2">
+        {suwenorExtraCategories.map((cat) => {
+          const count = cat.items.filter(i => selected.includes(i.id)).length;
+          return (
+            <button
+              key={cat.id}
+              onClick={() => setOpenCat(cat.id)}
+              className={cn(
+                "px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all flex items-center gap-2",
+                openCat === cat.id
+                  ? "bg-primary text-primary-foreground shadow-md"
+                  : "bg-muted text-muted-foreground hover:bg-muted/80"
+              )}
+            >
+              {cat.name}
+              {count > 0 && (
+                <span className={cn(
+                  "w-5 h-5 rounded-full text-xs flex items-center justify-center",
+                  openCat === cat.id ? "bg-primary-foreground/20 text-primary-foreground" : "bg-primary text-primary-foreground"
+                )}>
+                  {count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Items */}
+      <AnimatePresence mode="wait">
+        {suwenorExtraCategories.filter(c => c.id === openCat).map((cat) => (
+          <motion.div
+            key={cat.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="space-y-3"
+          >
+            {cat.items.map((item) => {
+              const checked = selected.includes(item.id);
+              return (
+                <motion.div key={item.id} whileHover={{ x: 4 }}>
+                  <Card
+                    className={cn(
+                      "cursor-pointer transition-all",
+                      checked ? "ring-1 ring-primary bg-primary/5" : "hover:bg-muted/30"
+                    )}
+                    onClick={() => onToggle(item.id)}
+                  >
+                    <CardContent className="flex items-center gap-4 p-4">
+                      <Checkbox checked={checked} className="pointer-events-none" />
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className="text-sm font-semibold text-foreground">{item.name}</span>
+                        </div>
+                        <p className="text-xs text-muted-foreground mt-0.5">{item.description}</p>
+                      </div>
+                      <span className="text-sm font-bold text-foreground whitespace-nowrap">
+                        + {formatHuf(item.price)}
+                      </span>
+                    </CardContent>
+                  </Card>
+                </motion.div>
+              );
+            })}
+          </motion.div>
+        ))}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* ─── STEP 5: COLOR ─── */
 function StepColorContent({
   model, selected, onSelect,
 }: {
