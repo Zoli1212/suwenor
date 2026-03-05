@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import ColoredVehicle from "@/components/configurator/ColoredVehicle";
 import { getColorImage } from "@/data/colorImages";
+import { layoutImages } from "@/data/layoutImages";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
@@ -454,18 +455,10 @@ function StepLayoutContent({ model, selected, onSelect }: { model: VanModel; sel
         <p className="text-muted-foreground mt-1">{model.name} — Válassza ki a belső elrendezést</p>
       </div>
 
-      {/* Hero vehicle image */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="relative bg-card rounded-2xl flex items-center justify-center"
-      >
-        <img src={model.image} alt={model.name} className="h-64 object-contain" />
-      </motion.div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 gap-4">
         {layouts.map((layout, i) => {
           const isSelected = selected?.id === layout.id;
+          const floorPlanImg = layoutImages[layout.id];
           return (
             <motion.div
               key={layout.id}
@@ -475,37 +468,45 @@ function StepLayoutContent({ model, selected, onSelect }: { model: VanModel; sel
             >
               <Card
                 className={cn(
-                  "p-6 cursor-pointer transition-all duration-300 h-full",
+                  "cursor-pointer transition-all duration-300",
                   isSelected
                     ? "ring-2 ring-primary bg-primary/5 shadow-xl"
                     : "hover:shadow-lg hover:bg-muted/20"
                 )}
                 onClick={() => onSelect(layout)}
               >
-                <div className="space-y-4">
-                  <motion.span
-                    className="text-5xl block"
-                    whileHover={{ scale: 1.2, rotate: 5 }}
-                  >
-                    {layout.icon}
-                  </motion.span>
-                  <div>
-                    <h3 className="text-lg font-bold text-foreground">{layout.name}</h3>
-                    <p className="text-sm text-muted-foreground mt-1">{layout.description}</p>
+                <div className="flex items-center gap-6 p-5">
+                  {/* Left: vehicle image */}
+                  <div className="hidden sm:block shrink-0 bg-card rounded-xl">
+                    <img src={model.image} alt={model.name} className="h-28 object-contain" />
                   </div>
-                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <Bed size={14} /> {layout.sleeps} alvóhely
+
+                  {/* Center: info */}
+                  <div className="flex-1 space-y-2 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-2xl">{layout.icon}</span>
+                      <h3 className="text-lg font-bold text-foreground">{layout.name}</h3>
+                      {isSelected && (
+                        <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}>
+                          <Badge className="bg-primary text-primary-foreground">✓ Kiválasztva</Badge>
+                        </motion.div>
+                      )}
+                    </div>
+                    <p className="text-sm text-muted-foreground">{layout.description}</p>
+                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                      <span className="flex items-center gap-1"><Bed size={14} /> {layout.sleeps} alvóhely</span>
+                      <span className="font-bold text-foreground">
+                        {layout.price === 0 ? "Alap ár" : `+ ${formatHuf(layout.price)}`}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-border">
-                    <span className="text-sm font-bold text-foreground">
-                      {layout.price === 0 ? "Alap ár" : `+ ${formatHuf(layout.price)}`}
-                    </span>
-                    {isSelected && (
-                      <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}>
-                        <Badge className="bg-primary text-primary-foreground">✓ Kiválasztva</Badge>
-                      </motion.div>
-                    )}
-                  </div>
+
+                  {/* Right: floor plan image */}
+                  {floorPlanImg && (
+                    <div className="hidden md:block shrink-0 rounded-lg overflow-hidden border border-border bg-background">
+                      <img src={floorPlanImg} alt={`${layout.name} alaprajz`} className="h-32 w-48 object-contain" />
+                    </div>
+                  )}
                 </div>
               </Card>
             </motion.div>
