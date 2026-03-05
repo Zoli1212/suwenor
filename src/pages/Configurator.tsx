@@ -475,6 +475,14 @@ function StepModelContent({ selected, onSelect }: { selected: VanModel | null; o
 /* ─── STEP 2: LAYOUT ─── */
 function StepLayoutContent({ model, selected, onSelect }: { model: VanModel; selected: LayoutOption | null; onSelect: (l: LayoutOption) => void }) {
   const layouts = layoutOptions[model.id] ?? [];
+
+  // Auto-select first layout if none selected
+  React.useEffect(() => {
+    if (!selected && layouts.length > 0) {
+      onSelect(layouts[0]);
+    }
+  }, [model.id]);
+
   return (
     <div className="space-y-8">
       <div>
