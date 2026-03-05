@@ -834,10 +834,12 @@ function StepColorContent({
   );
 }
 
-/* ─── STEP 5: SUMMARY ─── */
+/* ─── STEP 6: SUMMARY ─── */
 function StepSummaryContent({ config, total, onChange }: { config: ConfigState; total: number; onChange: (p: Partial<ConfigState>) => void }) {
   const allItems = equipmentCategories.flatMap(c => c.items);
   const selectedEquip = allItems.filter(i => config.equipment.includes(i.id));
+  const allSuwenor = suwenorExtraCategories.flatMap(c => c.items);
+  const selectedSuwenor = allSuwenor.filter(i => config.suwenorExtras.includes(i.id));
 
   return (
     <div className="space-y-8">
