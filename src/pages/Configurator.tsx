@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import ColoredVehicle from "@/components/configurator/ColoredVehicle";
 import { getColorImage } from "@/data/colorImages";
+import { layoutImages } from "@/data/layoutImages";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
