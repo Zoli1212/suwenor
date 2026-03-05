@@ -193,14 +193,23 @@ export default function Configurator() {
                   }))}
                 />
               )}
-              {step === 4 && config.model && (
+              {step === 4 && (
+                <StepSuwenorContent
+                  selected={config.suwenorExtras}
+                  onToggle={(id) => setConfig(c => ({
+                    ...c,
+                    suwenorExtras: c.suwenorExtras.includes(id) ? c.suwenorExtras.filter(e => e !== id) : [...c.suwenorExtras, id],
+                  }))}
+                />
+              )}
+              {step === 5 && config.model && (
                 <StepColorContent
                   model={config.model}
                   selected={config.color}
                   onSelect={(c) => setConfig(prev => ({ ...prev, color: c }))}
                 />
               )}
-              {step === 5 && (
+              {step === 6 && (
                 <StepSummaryContent
                   config={config}
                   total={total}
