@@ -217,6 +217,7 @@ export type ConfigState = {
   model: VanModel | null;
   layout: LayoutOption | null;
   equipment: string[]; // equipment item ids
+  suwenorExtras: string[]; // suwenor extra item ids
   color: ColorOption | null;
   customerName: string;
   customerEmail: string;
@@ -229,6 +230,7 @@ export const initialConfig: ConfigState = {
   model: null,
   layout: null,
   equipment: [],
+  suwenorExtras: [],
   color: null,
   customerName: "",
   customerEmail: "",
