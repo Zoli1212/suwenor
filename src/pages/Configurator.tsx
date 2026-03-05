@@ -62,6 +62,7 @@ export default function Configurator() {
   }
 
   const canProceed = [
+    !!config.manufacturer,
     !!config.model,
     !!config.layout,
     true,
