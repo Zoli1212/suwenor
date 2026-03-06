@@ -101,6 +101,17 @@ export default function Contracts() {
                     <td className="p-4"><Badge variant="secondary" className={`text-[10px] ${statusColors[c.status]}`}>{c.status}</Badge></td>
                     <td className="p-4">
                       <div className="flex items-center justify-center gap-1">
+                        {c.advance_status === "Várakozik" && (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-success"
+                            title="Előleg beérkezett"
+                            onClick={() => markAdvancePaid.mutate(c.id)}
+                          >
+                            <Check size={14} />
+                          </Button>
+                        )}
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(c)}><Pencil size={14} /></Button>
                         <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => remove.mutate(c.id)}><Trash2 size={14} /></Button>
                       </div>
