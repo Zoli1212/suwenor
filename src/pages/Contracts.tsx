@@ -55,6 +55,15 @@ export default function Contracts() {
     onError: (e: Error) => toast.error(e.message),
   });
 
+  const markAdvancePaid = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("contracts").update({ advance_status: "Beérkezett" }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["contracts"] }); toast.success("Előleg beérkezettként jelölve"); },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
   function openNew() { setEditing(null); setForm(emptyForm); setDialogOpen(true); }
   function openEdit(c: any) { setEditing(c); setForm({ contract_number: c.contract_number, customer_name: c.customer_name, vehicle: c.vehicle, amount: c.amount, advance: c.advance, advance_status: c.advance_status, status: c.status, contract_date: c.contract_date }); setDialogOpen(true); }
   function closeDialog() { setDialogOpen(false); setEditing(null); }
