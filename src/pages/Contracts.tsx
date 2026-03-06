@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2, Check } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
@@ -55,6 +55,15 @@ export default function Contracts() {
     onError: (e: Error) => toast.error(e.message),
   });
 
+  const markAdvancePaid = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from("contracts").update({ advance_status: "Beérkezett" }).eq("id", id);
+      if (error) throw error;
+    },
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["contracts"] }); toast.success("Előleg beérkezettként jelölve"); },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
   function openNew() { setEditing(null); setForm(emptyForm); setDialogOpen(true); }
   function openEdit(c: any) { setEditing(c); setForm({ contract_number: c.contract_number, customer_name: c.customer_name, vehicle: c.vehicle, amount: c.amount, advance: c.advance, advance_status: c.advance_status, status: c.status, contract_date: c.contract_date }); setDialogOpen(true); }
   function closeDialog() { setDialogOpen(false); setEditing(null); }
@@ -101,6 +110,17 @@ export default function Contracts() {
                     <td className="p-4"><Badge variant="secondary" className={`text-[10px] ${statusColors[c.status]}`}>{c.status}</Badge></td>
                     <td className="p-4">
                       <div className="flex items-center justify-center gap-1">
+                        {c.advance_status === "Várakozik" && (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-success"
+                            title="Előleg beérkezett"
+                            onClick={() => markAdvancePaid.mutate(c.id)}
+                          >
+                            <Check size={14} />
+                          </Button>
+                        )}
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(c)}><Pencil size={14} /></Button>
                         <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => remove.mutate(c.id)}><Trash2 size={14} /></Button>
                       </div>

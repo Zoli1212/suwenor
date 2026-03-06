@@ -5,13 +5,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Plus, Search, Pencil, Trash2 } from "lucide-react";
+import { Plus, Search, Pencil, Trash2, FileText } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { formatHuf } from "@/lib/formatCurrency";
+import ContractGenerateDialog from "@/components/sales/ContractGenerateDialog";
 
 const statusOptions = ["Tervezet", "Elküldve", "Tárgyalás", "Elfogadva", "Elutasítva"];
 const statusColors: Record<string, string> = {
@@ -29,6 +30,8 @@ export default function Quotes() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<any>(null);
   const [form, setForm] = useState(emptyForm);
+  const [contractDialogOpen, setContractDialogOpen] = useState(false);
+  const [selectedQuoteForContract, setSelectedQuoteForContract] = useState<any>(null);
   const qc = useQueryClient();
   const navigate = useNavigate();
 
@@ -62,9 +65,36 @@ export default function Quotes() {
     onError: (e: Error) => toast.error(e.message),
   });
 
+  const generateContract = useMutation({
+    mutationFn: async (data: { contract_number: string; customer_name: string; vehicle: string; amount: number; advance: number; advance_status: string }) => {
+      // Create contract
+      const { error: contractError } = await supabase.from("contracts").insert(data);
+      if (contractError) throw contractError;
+      // Update quote status to "Elfogadva" if not already
+      if (selectedQuoteForContract) {
+        const { error: quoteError } = await supabase.from("quotes").update({ status: "Elfogadva" }).eq("id", selectedQuoteForContract.id);
+        if (quoteError) throw quoteError;
+      }
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["quotes"] });
+      qc.invalidateQueries({ queryKey: ["contracts"] });
+      toast.success("Szerződés és díjbekérő sikeresen létrehozva!");
+      setContractDialogOpen(false);
+      setSelectedQuoteForContract(null);
+      navigate("/szerzdesek");
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
   function openNew() { setEditing(null); setForm(emptyForm); setDialogOpen(true); }
   function openEdit(q: any) { setEditing(q); setForm({ quote_number: q.quote_number, customer_name: q.customer_name, vehicle: q.vehicle, total_amount: q.total_amount, margin_percent: q.margin_percent, status: q.status, version: q.version, quote_date: q.quote_date }); setDialogOpen(true); }
   function closeDialog() { setDialogOpen(false); setEditing(null); }
+
+  function openContractDialog(quote: any) {
+    setSelectedQuoteForContract(quote);
+    setContractDialogOpen(true);
+  }
 
   const filtered = quotes.filter((q) =>
     q.customer_name.toLowerCase().includes(search.toLowerCase()) ||
@@ -123,6 +153,17 @@ export default function Quotes() {
                     <td className="p-4"><Badge variant="secondary" className={`text-[10px] ${statusColors[quote.status]}`}>{quote.status}</Badge></td>
                     <td className="p-4">
                       <div className="flex items-center justify-center gap-1">
+                        {(quote.status === "Elfogadva" || quote.status === "Elküldve" || quote.status === "Tárgyalás") && (
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-primary"
+                            title="Szerződés generálása"
+                            onClick={() => openContractDialog(quote)}
+                          >
+                            <FileText size={14} />
+                          </Button>
+                        )}
                         <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEdit(quote)}><Pencil size={14} /></Button>
                         <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive" onClick={() => remove.mutate(quote.id)}><Trash2 size={14} /></Button>
                       </div>
@@ -135,6 +176,7 @@ export default function Quotes() {
         </CardContent>
       </Card>
 
+      {/* Edit/Create dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>
           <DialogHeader><DialogTitle>{editing ? "Ajánlat szerkesztése" : "Új ajánlat"}</DialogTitle></DialogHeader>
@@ -163,6 +205,15 @@ export default function Quotes() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Contract generation dialog */}
+      <ContractGenerateDialog
+        open={contractDialogOpen}
+        onOpenChange={setContractDialogOpen}
+        quote={selectedQuoteForContract}
+        onGenerate={(data) => generateContract.mutate(data)}
+        generating={generateContract.isPending}
+      />
     </div>
   );
 }
