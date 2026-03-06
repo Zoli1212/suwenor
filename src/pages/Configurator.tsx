@@ -167,10 +167,13 @@ export default function Configurator() {
               className="max-w-5xl mx-auto p-4 sm:p-6"
             >
               {step === 0 && (
-                <StepManufacturerContent
-                  selected={config.manufacturer}
-                  onSelect={(m) => setConfig(c => ({ ...c, manufacturer: m, model: null, layout: null }))}
-                />
+                <>
+                  <StepManufacturerContent
+                    selected={config.manufacturer}
+                    onSelect={(m) => setConfig(c => ({ ...c, manufacturer: m, model: null, layout: null }))}
+                  />
+                  <AiChatBox />
+                </>
               )}
               {step === 1 && (
                 <StepModelContent
