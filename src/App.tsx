@@ -8,6 +8,7 @@ import Dashboard from "./pages/Dashboard";
 import Customers from "./pages/Customers";
 import Quotes from "./pages/Quotes";
 import Configurator from "./pages/Configurator";
+import Configurator2025 from "./pages/Configurator2025";
 import Contracts from "./pages/Contracts";
 import WorkOrders from "./pages/WorkOrders";
 import Changes from "./pages/Changes";
