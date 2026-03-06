@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import ColoredVehicle from "@/components/configurator/ColoredVehicle";
+import AiChatBox from "@/components/configurator/AiChatBox";
 import { getColorImage } from "@/data/colorImages";
 import { layoutImages } from "@/data/layoutImages";
 import { useNavigate } from "react-router-dom";
