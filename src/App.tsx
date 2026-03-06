@@ -8,6 +8,7 @@ import Dashboard from "./pages/Dashboard";
 import Customers from "./pages/Customers";
 import Quotes from "./pages/Quotes";
 import Configurator from "./pages/Configurator";
+import Configurator2025 from "./pages/Configurator2025";
 import Contracts from "./pages/Contracts";
 import WorkOrders from "./pages/WorkOrders";
 import Changes from "./pages/Changes";
@@ -32,6 +33,7 @@ const App = () => (
             <Route path="/ugyfelek" element={<Customers />} />
             <Route path="/ajanlatok" element={<Quotes />} />
             <Route path="/konfigurator" element={<Configurator />} />
+            <Route path="/konfigurator-2025" element={<Configurator2025 />} />
             <Route path="/szerzdesek" element={<Contracts />} />
             <Route path="/munkalapok" element={<WorkOrders />} />
             <Route path="/valtozasok" element={<Changes />} />

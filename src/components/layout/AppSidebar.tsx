@@ -27,6 +27,8 @@ const navGroups = [
       { to: "/ugyfelek", icon: Users, label: "Ügyfelek / CRM" },
       { to: "/ajanlatok", icon: FileText, label: "Ajánlatok" },
       { to: "/szerzdesek", icon: FileSignature, label: "Szerződések" },
+      { to: "/konfigurator", icon: Truck, label: "2026 Katalógus" },
+      { to: "/konfigurator-2025", icon: Truck, label: "2025 Katalógus" },
     ],
   },
   {
