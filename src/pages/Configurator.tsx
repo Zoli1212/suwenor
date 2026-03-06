@@ -536,12 +536,13 @@ function StepLayoutContent({ model, selected, onSelect }: { model: VanModel; sel
                 onClick={() => onSelect(layout)}
               >
                 <div className="space-y-4">
-                  <motion.span
-                    className="text-5xl block"
-                    whileHover={{ scale: 1.2, rotate: 5 }}
-                  >
-                    {layout.icon}
-                  </motion.span>
+                  {layoutImages[layout.id] ? (
+                    <div className="bg-muted/30 rounded-lg p-2">
+                      <img src={layoutImages[layout.id]} alt={layout.name} className="h-36 object-contain mx-auto" />
+                    </div>
+                  ) : (
+                    <span className="text-5xl block">{layout.icon}</span>
+                  )}
                   <div>
                     <h3 className="text-lg font-bold text-foreground">{layout.name}</h3>
                     <p className="text-sm text-muted-foreground mt-1">{layout.description}</p>
