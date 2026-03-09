@@ -20,29 +20,51 @@ import {
 import { hu } from "date-fns/locale";
 import { ChevronLeft, ChevronRight, Plus, CalendarDays, CalendarRange, Calendar as CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { RentalBooking, rentalVehicles, rentalBookings as initialBookings } from "@/data/rentalMockData";
+import { RentalBooking, rentalBookings as initialBookings } from "@/data/rentalMockData";
 import AddBookingDialog from "./AddBookingDialog";
 import BookingDetailPopover from "./BookingDetailPopover";
 
 type ViewMode = "day" | "week" | "month";
 
-// Availability-based colors
-const availabilityColors: Record<string, string> = {
-  green: "bg-emerald-500 border-emerald-600",
-  orange: "bg-amber-500 border-amber-600",
-  grey: "bg-slate-400 border-slate-500",
-  red: "bg-red-500 border-red-600",
+const availabilityColors: Record<string, { bg: string; border: string; text: string }> = {
+  green:  { bg: "bg-emerald-500", border: "border-emerald-600", text: "text-white" },
+  orange: { bg: "bg-amber-500",   border: "border-amber-600",   text: "text-white" },
+  grey:   { bg: "bg-slate-400",   border: "border-slate-500",   text: "text-white" },
+  red:    { bg: "bg-red-500",     border: "border-red-600",     text: "text-white" },
 };
 
 const availabilityLabels: Record<string, string> = {
   green: "Van csere + szabad jármű",
-  orange: "OK, de nincs csere jármű",
+  orange: "OK, de nincs csere",
   grey: "Feltételhez kötött",
   red: "Nem elérhető",
 };
+
+// Group bookings into non-overlapping rows
+function layoutBookings(bookings: RentalBooking[]) {
+  const sorted = [...bookings].sort((a, b) => a.startDate.localeCompare(b.startDate));
+  const rows: RentalBooking[][] = [];
+
+  for (const booking of sorted) {
+    const bStart = parseISO(booking.startDate);
+    let placed = false;
+    for (const row of rows) {
+      const lastInRow = row[row.length - 1];
+      const lastEnd = parseISO(lastInRow.endDate);
+      if (bStart > lastEnd) {
+        row.push(booking);
+        placed = true;
+        break;
+      }
+    }
+    if (!placed) {
+      rows.push([booking]);
+    }
+  }
+  return rows;
+}
 
 export default function RentalCalendar() {
   const [viewMode, setViewMode] = useState<ViewMode>("week");
@@ -63,11 +85,6 @@ export default function RentalCalendar() {
     return eachDayOfInterval({ start: startOfMonth(currentDate), end: endOfMonth(currentDate) });
   }, [viewMode, currentDate]);
 
-  const filteredVehicles = useMemo(
-    () => filterCategory === "all" ? rentalVehicles : rentalVehicles.filter((v) => v.category === filterCategory),
-    [filterCategory]
-  );
-
   const navigate = (dir: -1 | 1) => {
     if (viewMode === "day") setCurrentDate((d) => dir === 1 ? addDays(d, 1) : subDays(d, 1));
     else if (viewMode === "week") setCurrentDate((d) => dir === 1 ? addWeeks(d, 1) : subWeeks(d, 1));
@@ -76,8 +93,21 @@ export default function RentalCalendar() {
 
   const goToday = () => setCurrentDate(new Date());
 
-  const getBookingsForVehicle = (vehicleName: string) =>
-    bookings.filter((b) => b.vehicleName === vehicleName);
+  const visibleBookings = useMemo(() => {
+    const rangeStart = days[0];
+    const rangeEnd = days[days.length - 1];
+    let filtered = bookings.filter((b) => {
+      const bStart = parseISO(b.startDate);
+      const bEnd = parseISO(b.endDate);
+      return bEnd >= rangeStart && bStart <= rangeEnd;
+    });
+    if (filterCategory !== "all") {
+      filtered = filtered.filter((b) => b.vehicleCategory === filterCategory);
+    }
+    return filtered;
+  }, [bookings, days, filterCategory]);
+
+  const rows = useMemo(() => layoutBookings(visibleBookings), [visibleBookings]);
 
   const getBarStyle = (booking: RentalBooking) => {
     const bStart = parseISO(booking.startDate);
@@ -90,12 +120,6 @@ export default function RentalCalendar() {
     const startOffset = differenceInDays(visibleStart, rangeStart);
     const duration = differenceInDays(visibleEnd, visibleStart) + 1;
     return { left: `${(startOffset / totalDays) * 100}%`, width: `${(duration / totalDays) * 100}%` };
-  };
-
-  const isBookingVisible = (booking: RentalBooking) => {
-    const bStart = parseISO(booking.startDate);
-    const bEnd = parseISO(booking.endDate);
-    return bEnd >= days[0] && bStart <= days[days.length - 1];
   };
 
   const handleAddBooking = (booking: RentalBooking) => {
@@ -111,6 +135,15 @@ export default function RentalCalendar() {
     }
     return format(currentDate, "yyyy. MMMM d. (EEEE)", { locale: hu });
   }, [viewMode, currentDate]);
+
+  // Find plate for a booking
+  const getPlate = (booking: RentalBooking) => {
+    const { rentalVehicles } = require("@/data/rentalMockData");
+    const match = rentalVehicles.find((v: any) => v.name === booking.vehicleName);
+    return match?.plate || "";
+  };
+
+  const ROW_HEIGHT = 44;
 
   return (
     <div className="space-y-4">
@@ -183,143 +216,127 @@ export default function RentalCalendar() {
       {/* Calendar Grid */}
       <div className="rounded-xl border border-border bg-card overflow-hidden shadow-sm">
         {/* Day headers */}
-        <div className="flex border-b border-border sticky top-0 z-20 bg-card">
-          <div className="w-52 min-w-[208px] shrink-0 px-3 py-2 bg-muted/50 border-r border-border">
-            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Jármű</span>
-          </div>
-          <div className="flex-1 flex">
+        <div className="flex border-b border-border bg-muted/40">
+          {days.map((day) => (
+            <div
+              key={day.toISOString()}
+              className={cn(
+                "flex-1 min-w-0 text-center py-2.5 border-r border-border last:border-r-0 transition-colors",
+                isToday(day) && "bg-accent/10"
+              )}
+            >
+              <div className="text-[10px] uppercase text-muted-foreground font-medium tracking-wide">
+                {format(day, "EEE", { locale: hu })}
+              </div>
+              <div
+                className={cn(
+                  "text-sm font-semibold mt-0.5 inline-flex items-center justify-center",
+                  isToday(day)
+                    ? "bg-accent text-accent-foreground rounded-full w-7 h-7 text-xs"
+                    : "text-foreground"
+                )}
+              >
+                {format(day, "d")}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Booking area */}
+        <div
+          className="relative"
+          style={{ minHeight: Math.max(rows.length * ROW_HEIGHT + 16, 120) }}
+        >
+          {/* Grid columns */}
+          <div className="absolute inset-0 flex pointer-events-none">
             {days.map((day) => (
               <div
                 key={day.toISOString()}
                 className={cn(
-                  "flex-1 min-w-0 text-center py-2 border-r border-border last:border-r-0 transition-colors",
-                  isToday(day) && "bg-accent/10"
+                  "flex-1 border-r border-border/30 last:border-r-0",
+                  isToday(day) && "bg-accent/5"
                 )}
-              >
-                <div className="text-[10px] uppercase text-muted-foreground font-medium">
-                  {format(day, "EEE", { locale: hu })}
-                </div>
-                <div
-                  className={cn(
-                    "text-sm font-semibold mt-0.5 inline-flex items-center justify-center",
-                    isToday(day)
-                      ? "bg-accent text-accent-foreground rounded-full w-6 h-6 text-xs"
-                      : "text-foreground"
-                  )}
-                >
-                  {format(day, "d")}
-                </div>
-              </div>
+              />
             ))}
           </div>
-        </div>
 
-        {/* Vehicle rows */}
-        <div className="max-h-[600px] overflow-y-auto">
-          <AnimatePresence>
-            {filteredVehicles.map((vehicle, idx) => {
-              const vehicleBookings = getBookingsForVehicle(vehicle.name).filter(isBookingVisible);
-              const rowHeight = vehicleBookings.length > 1 ? 28 * vehicleBookings.length + 16 : 52;
+          {/* Today line */}
+          {days.some((d) => isToday(d)) && (
+            <div
+              className="absolute top-0 bottom-0 w-0.5 bg-accent z-10 opacity-50"
+              style={{
+                left: `${(differenceInDays(new Date(), days[0]) / days.length) * 100 + 100 / days.length / 2}%`,
+              }}
+            />
+          )}
+
+          {/* Booking bars */}
+          {rows.map((row, rowIdx) =>
+            row.map((booking) => {
+              const barStyle = getBarStyle(booking);
+              const colors = availabilityColors[booking.availability];
               return (
-                <motion.div
-                  key={vehicle.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.02 }}
-                  className={cn(
-                    "flex border-b border-border last:border-b-0",
-                    idx % 2 === 0 ? "bg-card" : "bg-muted/15"
-                  )}
-                >
-                  {/* Vehicle name */}
-                  <div className="w-52 min-w-[208px] shrink-0 px-3 py-2 border-r border-border flex flex-col justify-center">
-                    <span className="text-[13px] font-medium text-foreground leading-tight truncate">
-                      {vehicle.name}
-                    </span>
-                    <span className="text-[10px] text-muted-foreground mt-0.5">
-                      {vehicle.plate} · {vehicle.category}
-                    </span>
-                  </div>
-
-                  {/* Timeline */}
-                  <div className="flex-1 relative" style={{ minHeight: rowHeight }}>
-                    {/* Grid lines */}
-                    <div className="absolute inset-0 flex pointer-events-none">
-                      {days.map((day) => (
-                        <div
-                          key={day.toISOString()}
-                          className={cn(
-                            "flex-1 border-r border-border/40 last:border-r-0",
-                            isToday(day) && "bg-accent/5"
-                          )}
-                        />
-                      ))}
+                <Tooltip key={booking.id}>
+                  <TooltipTrigger asChild>
+                    <motion.div
+                      initial={{ opacity: 0, scaleX: 0.9 }}
+                      animate={{ opacity: 1, scaleX: 1 }}
+                      transition={{ delay: rowIdx * 0.03 }}
+                      className={cn(
+                        "absolute rounded-lg border-l-4 cursor-pointer",
+                        "flex flex-col justify-center px-2.5 py-1 overflow-hidden",
+                        "hover:shadow-lg hover:brightness-105 transition-all",
+                        "backdrop-blur-sm",
+                        colors.bg, colors.border, colors.text
+                      )}
+                      style={{
+                        left: barStyle.left,
+                        width: barStyle.width,
+                        top: 8 + rowIdx * ROW_HEIGHT,
+                        height: ROW_HEIGHT - 6,
+                      }}
+                      onClick={() => setSelectedBooking(booking)}
+                    >
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        <span className="text-[11px] font-bold tracking-wide truncate opacity-90">
+                          {booking.vehicleName}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1 min-w-0">
+                        <span className="text-[10px] font-medium truncate opacity-80">
+                          {booking.customerName}
+                        </span>
+                        {booking.notes && (
+                          <span className="text-[9px] opacity-60 truncate hidden lg:inline">
+                            · {booking.notes}
+                          </span>
+                        )}
+                      </div>
+                    </motion.div>
+                  </TooltipTrigger>
+                  <TooltipContent side="top" className="text-xs max-w-[250px] space-y-1">
+                    <div className="font-bold">{booking.vehicleName}</div>
+                    <div>👤 {booking.customerName}</div>
+                    <div className="text-muted-foreground">
+                      📅 {format(parseISO(booking.startDate), "MM.dd.")} – {format(parseISO(booking.endDate), "MM.dd.")}
                     </div>
-
-                    {/* Today line */}
-                    {days.some((d) => isToday(d)) && (
-                      <div
-                        className="absolute top-0 bottom-0 w-0.5 bg-accent z-10 opacity-60"
-                        style={{
-                          left: `${(differenceInDays(new Date(), days[0]) / days.length) * 100 + 100 / days.length / 2}%`,
-                        }}
-                      />
-                    )}
-
-                    {/* Booking bars - stacked if multiple */}
-                    {vehicleBookings.map((booking, bIdx) => {
-                      const barStyle = getBarStyle(booking);
-                      const topOffset = vehicleBookings.length > 1 ? 6 + bIdx * 28 : 8;
-                      return (
-                        <Tooltip key={booking.id}>
-                          <TooltipTrigger asChild>
-                            <motion.div
-                              initial={{ opacity: 0, scaleX: 0.85 }}
-                              animate={{ opacity: 1, scaleX: 1 }}
-                              className={cn(
-                                "absolute rounded-md border cursor-pointer",
-                                "flex items-center gap-1 px-2 overflow-hidden",
-                                "hover:shadow-lg hover:brightness-110 transition-all",
-                                "h-[24px]",
-                                availabilityColors[booking.availability]
-                              )}
-                              style={{
-                                left: barStyle.left,
-                                width: barStyle.width,
-                                top: topOffset,
-                              }}
-                              onClick={() => setSelectedBooking(booking)}
-                            >
-                              <span className="text-[10px] font-bold text-white truncate drop-shadow-sm">
-                                {booking.vehicleName}
-                              </span>
-                              <span className="text-[10px] text-white/80 truncate drop-shadow-sm hidden sm:inline">
-                                – {booking.customerName}
-                              </span>
-                            </motion.div>
-                          </TooltipTrigger>
-                          <TooltipContent side="top" className="text-xs max-w-[220px]">
-                            <div className="font-semibold">{booking.vehicleName}</div>
-                            <div>{booking.customerName}</div>
-                            <div className="text-muted-foreground">
-                              {format(parseISO(booking.startDate), "MM.dd.")} – {format(parseISO(booking.endDate), "MM.dd.")}
-                            </div>
-                            <div className="flex items-center gap-1 mt-1">
-                              <div className={cn("w-2 h-2 rounded-full", availabilityColors[booking.availability])} />
-                              <span>{availabilityLabels[booking.availability]}</span>
-                            </div>
-                            {booking.notes && (
-                              <div className="text-muted-foreground mt-1 italic">{booking.notes}</div>
-                            )}
-                          </TooltipContent>
-                        </Tooltip>
-                      );
-                    })}
-                  </div>
-                </motion.div>
+                    <div className="flex items-center gap-1.5">
+                      <div className={cn("w-2 h-2 rounded-full", colors.bg)} />
+                      <span>{availabilityLabels[booking.availability]}</span>
+                    </div>
+                    {booking.notes && <div className="italic text-muted-foreground">{booking.notes}</div>}
+                  </TooltipContent>
+                </Tooltip>
               );
-            })}
-          </AnimatePresence>
+            })
+          )}
+
+          {/* Empty state */}
+          {rows.length === 0 && (
+            <div className="absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
+              Nincs foglalás ebben az időszakban
+            </div>
+          )}
         </div>
       </div>
 
@@ -327,7 +344,7 @@ export default function RentalCalendar() {
       <div className="flex flex-wrap gap-4 px-1">
         {Object.entries(availabilityLabels).map(([key, label]) => (
           <div key={key} className="flex items-center gap-1.5">
-            <div className={cn("w-3.5 h-3.5 rounded-sm border", availabilityColors[key])} />
+            <div className={cn("w-3.5 h-3.5 rounded-sm border", availabilityColors[key].bg, availabilityColors[key].border)} />
             <span className="text-xs text-muted-foreground">{label}</span>
           </div>
         ))}
@@ -336,9 +353,9 @@ export default function RentalCalendar() {
       {/* Summary cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { label: "Összes jármű", value: rentalVehicles.length, color: "text-foreground" },
+          { label: "Összes foglalás", value: bookings.length, color: "text-foreground" },
           { label: "Aktív bérlés", value: bookings.filter((b) => b.status === "in-progress").length, color: "text-success" },
-          { label: "Függő foglalás", value: bookings.filter((b) => b.status === "pending").length, color: "text-warning" },
+          { label: "Függő", value: bookings.filter((b) => b.status === "pending").length, color: "text-warning" },
           { label: "Megerősített", value: bookings.filter((b) => b.status === "confirmed").length, color: "text-info" },
         ].map((stat) => (
           <div key={stat.label} className="rounded-lg border border-border bg-card p-3 text-center">
