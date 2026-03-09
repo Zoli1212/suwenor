@@ -1,4 +1,5 @@
 import { layoutOptions, type LayoutOption, type VanModel } from "@/data/configuratorData";
+import { layoutImages } from "@/data/layoutImages";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Bed } from "lucide-react";
@@ -30,16 +31,22 @@ export default function StepLayout({ model, selected, onSelect }: Props) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
          {layouts.map((layout) => {
            const isSelected = selected?.id === layout.id;
-          return (
-            <Card
-              key={layout.id}
-              className={cn(
-                "p-8 cursor-pointer transition-all hover:shadow-lg",
-                isSelected ? "ring-2 ring-primary bg-primary/5" : "hover:ring-1 hover:ring-border"
-              )}
-              onClick={() => onSelect(layout)}
-            >
+           const layoutImage = layoutImages[layout.id];
+           return (
+             <Card
+               key={layout.id}
+               className={cn(
+                 "p-8 cursor-pointer transition-all hover:shadow-lg",
+                 isSelected ? "ring-2 ring-primary bg-primary/5" : "hover:ring-1 hover:ring-border"
+               )}
+               onClick={() => onSelect(layout)}
+             >
               <div className="text-center space-y-4">
+                {layoutImage && (
+                  <div className="mb-4">
+                    <img src={layoutImage} alt={layout.name} className="h-48 object-contain mx-auto" />
+                  </div>
+                )}
                 <h3 className="text-xl font-bold text-foreground">{layout.name}</h3>
                 <p className="text-sm text-muted-foreground">{layout.description}</p>
                 <div className="flex items-center justify-center gap-1 text-sm text-muted-foreground">
