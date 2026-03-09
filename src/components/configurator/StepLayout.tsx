@@ -41,8 +41,13 @@ export default function StepLayout({ model, selected, onSelect }: Props) {
                )}
                onClick={() => onSelect(layout)}
              >
-               <div className="text-center space-y-4">
-                 <h3 className="text-xl font-bold text-foreground">{layout.name}</h3>
+              <div className="text-center space-y-4">
+                {layoutImage && (
+                  <div className="mb-4">
+                    <img src={layoutImage} alt={layout.name} className="h-48 object-contain mx-auto" />
+                  </div>
+                )}
+                <h3 className="text-xl font-bold text-foreground">{layout.name}</h3>
                 <p className="text-sm text-muted-foreground">{layout.description}</p>
                 <div className="flex items-center justify-center gap-1 text-sm text-muted-foreground">
                   <Bed size={14} /> {layout.sleeps} fő
