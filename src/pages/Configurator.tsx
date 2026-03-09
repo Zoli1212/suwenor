@@ -501,19 +501,6 @@ function StepLayoutContent({ model, selected, onSelect }: { model: VanModel; sel
         className="relative bg-card rounded-2xl flex items-center justify-center gap-6 p-4"
       >
         <img src={model.image} alt={model.name} className="h-52 object-contain" />
-        <AnimatePresence mode="wait">
-          {selected && layoutImages[selected.id] && (
-            <motion.div
-              key={selected.id}
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -30 }}
-              className="hidden sm:block border border-border rounded-xl overflow-hidden bg-background"
-            >
-              <img src={layoutImages[selected.id]} alt={`${selected.name} alaprajz`} className="h-48 w-auto object-contain" />
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
