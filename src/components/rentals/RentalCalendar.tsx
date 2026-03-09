@@ -319,17 +319,18 @@ export default function RentalCalendar() {
                       </div>
                     </motion.div>
                   </TooltipTrigger>
-                  <TooltipContent side="top" className="text-xs max-w-[250px] space-y-1">
+                  <TooltipContent side="top" className="text-xs max-w-[280px] space-y-1">
                     <div className="font-bold">{booking.vehicleName}</div>
                     <div>👤 {booking.customerName}</div>
                     <div className="text-muted-foreground">
                       📅 {format(parseISO(booking.startDate), "MM.dd.")} – {format(parseISO(booking.endDate), "MM.dd.")}
                     </div>
+                    {booking.requirements && <div>📋 {booking.requirements}</div>}
                     <div className="flex items-center gap-1.5">
                       <div className={cn("w-2 h-2 rounded-full", colors.bg)} />
                       <span>{availabilityLabels[booking.availability]}</span>
                     </div>
-                    {booking.notes && <div className="italic text-muted-foreground">{booking.notes}</div>}
+                    {booking.notes && <div className="italic text-muted-foreground">⚠️ {booking.notes}</div>}
                   </TooltipContent>
                 </Tooltip>
               );
