@@ -90,19 +90,19 @@ export const rentalBookings: RentalBooking[] = [
     id: "b7", vehicleName: "Chausson 35 First Line", vehiclePlate: "STU-780", vehicleCategory: "Lakóautó",
     customerName: "Horváth Tamás", startDate: "2026-03-25", endDate: "2026-04-02",
     availability: "grey", status: "pending", requirements: "6 fő, kerékpárszállító, sátor, grillrács",
-    notes: "Szerviz visszaigazolásra vár",
+    notes: "Előleg befizetése: 2026.03.18-ig",
   },
   {
     id: "b8", vehicleName: "Sun Living S 70 SP", vehiclePlate: "JKL-410", vehicleCategory: "Lakóautó",
     customerName: "Molnár Katalin", startDate: "2026-03-14", endDate: "2026-03-20",
     availability: "grey", status: "pending", requirements: "3 fő, gyerekülés, háziállat",
-    notes: "Biztosítás meghosszabbítás folyamatban",
+    notes: "Előleg befizetése: 2026.03.10-ig",
   },
   {
     id: "b17", vehicleName: "Weinsberg Pepper 600", vehiclePlate: "VWX-900", vehicleCategory: "Lakókocsi",
     customerName: "Bíró Gergő", startDate: "2026-03-22", endDate: "2026-03-26",
     availability: "grey", status: "pending", requirements: "2 fő, vonóhorog, kerékpártartó",
-    notes: "Műszaki vizsga szükséges",
+    notes: "Előleg befizetése: 2026.03.16-ig",
   },
   {
     id: "b9", vehicleName: "Knaus BoxLife 600", vehiclePlate: "ABC-500", vehicleCategory: "Lakóautó",
