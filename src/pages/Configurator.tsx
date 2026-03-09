@@ -526,46 +526,46 @@ function StepLayoutContent({ model, selected, onSelect }: { model: VanModel; sel
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
             >
-              <Card
+              <div
                 className={cn(
-                  "cursor-pointer transition-all duration-300 h-full overflow-hidden p-0 border",
+                  "cursor-pointer transition-all duration-300 h-full overflow-hidden rounded-xl",
                   isSelected
-                    ? "ring-2 ring-primary shadow-xl border-primary"
-                    : "hover:shadow-lg border-border"
+                    ? "ring-2 ring-primary shadow-xl"
+                    : "hover:shadow-lg"
                 )}
                 onClick={() => onSelect(layout)}
               >
-                {/* Layout image area - white bg like reference */}
-                <div className="bg-background p-4 flex items-center justify-center" style={{ minHeight: 160 }}>
+                {/* Image area - grey-blue bg like Knaus reference */}
+                <div className="bg-muted p-6 flex items-center justify-center" style={{ minHeight: 180 }}>
                   {layoutImages[layout.id] ? (
-                    <img src={layoutImages[layout.id]} alt={layout.name} className="h-36 object-contain mx-auto" />
+                    <img src={layoutImages[layout.id]} alt={layout.name} className="h-40 object-contain mx-auto" />
                   ) : (
                     <span className="text-5xl block">{layout.icon}</span>
                   )}
                 </div>
 
-                {/* Divider */}
-                <div className="border-t border-border" />
-
-                {/* Name + chevron */}
-                <div className="flex items-center justify-between px-4 pt-3 pb-1">
-                  <h3 className="text-sm font-semibold text-foreground">{layout.name}</h3>
-                  <ChevronRight size={16} className="text-muted-foreground" />
-                </div>
-
-                {/* Specs row */}
-                <div className="flex items-center gap-4 px-4 pb-3 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1"><Bed size={12} /> {layout.sleeps} fő</span>
-                  <span className="flex items-center gap-1"><Users size={12} /> {model.seats} ülés</span>
-                  <span className="flex items-center gap-1"><Ruler size={12} /> {model.length}</span>
-                </div>
-
-                {isSelected && (
-                  <div className="px-4 pb-3">
-                    <Badge className="bg-primary text-primary-foreground w-full justify-center text-xs">✓ Kiválasztva</Badge>
+                {/* Bottom white info section */}
+                <div className="bg-card rounded-b-xl">
+                  {/* Name + chevron */}
+                  <div className="flex items-center justify-between px-5 pt-4 pb-2">
+                    <h3 className="text-sm font-bold text-foreground">{layout.name}</h3>
+                    <ChevronRight size={16} className="text-muted-foreground" />
                   </div>
-                )}
-              </Card>
+
+                  {/* Specs row */}
+                  <div className="flex items-center gap-6 px-5 pb-4 text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1.5"><Bed size={14} /> {layout.sleeps} fő</span>
+                    <span className="flex items-center gap-1.5"><Users size={14} /> {model.seats}</span>
+                    <span className="flex items-center gap-1.5"><Ruler size={14} /> {model.length}</span>
+                  </div>
+
+                  {isSelected && (
+                    <div className="px-5 pb-4">
+                      <Badge className="bg-primary text-primary-foreground w-full justify-center text-xs">✓ Kiválasztva</Badge>
+                    </div>
+                  )}
+                </div>
+              </div>
             </motion.div>
           );
         })}
