@@ -1,13 +1,14 @@
 export interface RentalBooking {
   id: string;
   vehicleName: string;
+  vehiclePlate: string;
   vehicleCategory: string;
   customerName: string;
   startDate: string;
   endDate: string;
   availability: "green" | "orange" | "grey" | "red";
   status: "confirmed" | "pending" | "in-progress" | "completed" | "cancelled";
-  requirements?: string; // pl. "4 fő, kerékpárszállítás, háziállat"
+  requirements?: string;
   notes?: string;
 }
 
