@@ -1,13 +1,14 @@
 export interface RentalBooking {
   id: string;
   vehicleName: string;
+  vehiclePlate: string;
   vehicleCategory: string;
   customerName: string;
   startDate: string;
   endDate: string;
   availability: "green" | "orange" | "grey" | "red";
   status: "confirmed" | "pending" | "in-progress" | "completed" | "cancelled";
-  requirements?: string; // pl. "4 fő, kerékpárszállítás, háziállat"
+  requirements?: string;
   notes?: string;
 }
 
@@ -43,130 +44,110 @@ export const rentalVehicles: RentalVehicle[] = [
 
 export const rentalBookings: RentalBooking[] = [
   {
-    id: "b1", vehicleName: "Knaus BoxLife 630", vehicleCategory: "Lakóautó",
+    id: "b1", vehicleName: "Knaus BoxLife 630", vehiclePlate: "DEF-201", vehicleCategory: "Lakóautó",
     customerName: "Kovács Péter", startDate: "2026-03-09", endDate: "2026-03-15",
-    availability: "green", status: "confirmed",
-    requirements: "4 fő, kerékpárszállító, sátor",
+    availability: "green", status: "confirmed", requirements: "4 fő, kerékpárszállító, sátor",
   },
   {
-    id: "b2", vehicleName: "Adria Altea 472 PK", vehicleCategory: "Lakókocsi",
+    id: "b2", vehicleName: "Adria Altea 472 PK", vehiclePlate: "MNO-122", vehicleCategory: "Lakókocsi",
     customerName: "Nagy Zoltán", startDate: "2026-03-11", endDate: "2026-03-18",
-    availability: "green", status: "confirmed",
-    requirements: "2 fő, háziállat, vonóhorog",
+    availability: "green", status: "confirmed", requirements: "2 fő, háziállat, vonóhorog",
   },
   {
-    id: "b3", vehicleName: "Weinsberg X-Cursion 500", vehicleCategory: "Lakóautó",
+    id: "b3", vehicleName: "Weinsberg X-Cursion 500", vehiclePlate: "GHI-330", vehicleCategory: "Lakóautó",
     customerName: "Szabó Anna", startDate: "2026-03-06", endDate: "2026-03-10",
-    availability: "green", status: "in-progress",
-    requirements: "2 fő, wifi, napellenző",
+    availability: "green", status: "in-progress", requirements: "2 fő, wifi, napellenző",
   },
   {
-    id: "b15", vehicleName: "Knaus Sport 400", vehicleCategory: "Lakókocsi",
+    id: "b15", vehicleName: "Knaus Sport 400", vehiclePlate: "PQR-555", vehicleCategory: "Lakókocsi",
     customerName: "Fehér István", startDate: "2026-03-09", endDate: "2026-03-13",
-    availability: "green", status: "confirmed",
-    requirements: "3 fő, gyerekülés, sötétítő",
+    availability: "green", status: "confirmed", requirements: "3 fő, gyerekülés, sötétítő",
   },
   {
-    id: "b4", vehicleName: "Knaus L!VE I 700", vehicleCategory: "Lakóautó",
+    id: "b4", vehicleName: "Knaus L!VE I 700", vehiclePlate: "KLI-700", vehicleCategory: "Lakóautó",
     customerName: "Tóth Gábor", startDate: "2026-03-16", endDate: "2026-03-22",
-    availability: "orange", status: "pending",
-    requirements: "5 fő, kerékpárszállító, grillrács",
+    availability: "orange", status: "pending", requirements: "5 fő, kerékpárszállító, grillrács",
   },
   {
-    id: "b5", vehicleName: "Knaus Van TI 650", vehicleCategory: "Lakóautó",
+    id: "b5", vehicleName: "Knaus Van TI 650", vehiclePlate: "KVT-100", vehicleCategory: "Lakóautó",
     customerName: "Varga László", startDate: "2026-03-20", endDate: "2026-03-28",
-    availability: "orange", status: "confirmed",
-    requirements: "2 fő, háziállat, külső zuhany",
+    availability: "orange", status: "confirmed", requirements: "2 fő, háziállat, külső zuhany",
   },
   {
-    id: "b6", vehicleName: "Knaus Sport 500 UF", vehicleCategory: "Lakókocsi",
+    id: "b6", vehicleName: "Knaus Sport 500 UF", vehiclePlate: "KSU-500", vehicleCategory: "Lakókocsi",
     customerName: "Kiss Éva", startDate: "2026-03-12", endDate: "2026-03-14",
-    availability: "orange", status: "confirmed",
-    requirements: "4 fő, emeletes ágy",
+    availability: "orange", status: "confirmed", requirements: "4 fő, emeletes ágy",
   },
   {
-    id: "b16", vehicleName: "Adria Aviva 360 DD", vehicleCategory: "Lakókocsi",
+    id: "b16", vehicleName: "Adria Aviva 360 DD", vehiclePlate: "AAV-360", vehicleCategory: "Lakókocsi",
     customerName: "Papp Noémi", startDate: "2026-03-17", endDate: "2026-03-21",
-    availability: "orange", status: "pending",
-    requirements: "2 fő, klíma, napelemes töltő",
+    availability: "orange", status: "pending", requirements: "2 fő, klíma, napelemes töltő",
   },
   {
-    id: "b7", vehicleName: "Chausson 35 First Line", vehicleCategory: "Lakóautó",
+    id: "b7", vehicleName: "Chausson 35 First Line", vehiclePlate: "STU-780", vehicleCategory: "Lakóautó",
     customerName: "Horváth Tamás", startDate: "2026-03-25", endDate: "2026-04-02",
-    availability: "grey", status: "pending",
-    requirements: "6 fő, kerékpárszállító, sátor, grillrács",
+    availability: "grey", status: "pending", requirements: "6 fő, kerékpárszállító, sátor, grillrács",
     notes: "Szerviz visszaigazolásra vár",
   },
   {
-    id: "b8", vehicleName: "Sun Living S 70 SP", vehicleCategory: "Lakóautó",
+    id: "b8", vehicleName: "Sun Living S 70 SP", vehiclePlate: "JKL-410", vehicleCategory: "Lakóautó",
     customerName: "Molnár Katalin", startDate: "2026-03-14", endDate: "2026-03-20",
-    availability: "grey", status: "pending",
-    requirements: "3 fő, gyerekülés, háziállat",
+    availability: "grey", status: "pending", requirements: "3 fő, gyerekülés, háziállat",
     notes: "Biztosítás meghosszabbítás folyamatban",
   },
   {
-    id: "b17", vehicleName: "Weinsberg Pepper 600", vehicleCategory: "Lakókocsi",
+    id: "b17", vehicleName: "Weinsberg Pepper 600", vehiclePlate: "VWX-900", vehicleCategory: "Lakókocsi",
     customerName: "Bíró Gergő", startDate: "2026-03-22", endDate: "2026-03-26",
-    availability: "grey", status: "pending",
-    requirements: "2 fő, vonóhorog, kerékpártartó",
+    availability: "grey", status: "pending", requirements: "2 fő, vonóhorog, kerékpártartó",
     notes: "Műszaki vizsga szükséges",
   },
   {
-    id: "b9", vehicleName: "Knaus BoxLife 600", vehicleCategory: "Lakóautó",
+    id: "b9", vehicleName: "Knaus BoxLife 600", vehiclePlate: "ABC-500", vehicleCategory: "Lakóautó",
     customerName: "Fekete Béla", startDate: "2026-03-09", endDate: "2026-03-15",
-    availability: "red", status: "pending",
-    requirements: "4 fő, kerékpárszállító, wifi",
+    availability: "red", status: "pending", requirements: "4 fő, kerékpárszállító, wifi",
     notes: "Jármű foglalt – nincs elérhető",
   },
   {
-    id: "b10", vehicleName: "Knaus Van TI 650", vehicleCategory: "Lakóautó",
+    id: "b10", vehicleName: "Knaus Van TI 650", vehiclePlate: "KVT-101", vehicleCategory: "Lakóautó",
     customerName: "Balogh Mária", startDate: "2026-03-20", endDate: "2026-03-28",
-    availability: "red", status: "pending",
-    requirements: "5 fő, emeletes ágy, háziállat",
+    availability: "red", status: "pending", requirements: "5 fő, emeletes ágy, háziállat",
     notes: "Mindkét jármű foglalt az időszakra",
   },
   {
-    id: "b18", vehicleName: "Chausson 35 First Line", vehicleCategory: "Lakóautó",
+    id: "b18", vehicleName: "Chausson 35 First Line", vehiclePlate: "STU-781", vehicleCategory: "Lakóautó",
     customerName: "Szűcs Roland", startDate: "2026-03-10", endDate: "2026-03-16",
-    availability: "red", status: "pending",
-    requirements: "3 fő, napellenző, sátor",
+    availability: "red", status: "pending", requirements: "3 fő, napellenző, sátor",
     notes: "Egyik sem elérhető",
   },
   {
-    id: "b11", vehicleName: "Knaus BoxLife 630", vehicleCategory: "Lakóautó",
+    id: "b11", vehicleName: "Knaus BoxLife 630", vehiclePlate: "DEF-202", vehicleCategory: "Lakóautó",
     customerName: "Takács Réka", startDate: "2026-03-18", endDate: "2026-03-24",
-    availability: "green", status: "confirmed",
-    requirements: "2 fő, wifi, klíma",
+    availability: "green", status: "confirmed", requirements: "2 fő, wifi, klíma",
   },
   {
-    id: "b12", vehicleName: "Sun Living S 70 SP", vehicleCategory: "Lakóautó",
+    id: "b12", vehicleName: "Sun Living S 70 SP", vehiclePlate: "JKL-411", vehicleCategory: "Lakóautó",
     customerName: "Farkas Dániel", startDate: "2026-03-24", endDate: "2026-03-30",
-    availability: "orange", status: "pending",
-    requirements: "4 fő, kerékpárszállító, külső zuhany",
+    availability: "orange", status: "pending", requirements: "4 fő, kerékpárszállító, külső zuhany",
   },
   {
-    id: "b13", vehicleName: "Weinsberg X-Cursion 500", vehicleCategory: "Lakóautó",
+    id: "b13", vehicleName: "Weinsberg X-Cursion 500", vehiclePlate: "GHI-331", vehicleCategory: "Lakóautó",
     customerName: "Simon Júlia", startDate: "2026-03-14", endDate: "2026-03-19",
-    availability: "green", status: "confirmed",
-    requirements: "2 fő, háziállat",
+    availability: "green", status: "confirmed", requirements: "2 fő, háziállat",
   },
   {
-    id: "b14", vehicleName: "Adria Altea 472 PK", vehicleCategory: "Lakókocsi",
+    id: "b14", vehicleName: "Adria Altea 472 PK", vehiclePlate: "MNO-123", vehicleCategory: "Lakókocsi",
     customerName: "Mészáros Attila", startDate: "2026-03-22", endDate: "2026-03-30",
-    availability: "grey", status: "pending",
-    requirements: "3 fő, sötétítő, napelemes töltő",
+    availability: "grey", status: "pending", requirements: "3 fő, sötétítő, napelemes töltő",
     notes: "Kaució befizetésre vár",
   },
   {
-    id: "b19", vehicleName: "Knaus Sport 400", vehicleCategory: "Lakókocsi",
+    id: "b19", vehicleName: "Knaus Sport 400", vehiclePlate: "PQR-556", vehicleCategory: "Lakókocsi",
     customerName: "Lukács Edit", startDate: "2026-03-19", endDate: "2026-03-25",
-    availability: "orange", status: "confirmed",
-    requirements: "4 fő, gyerekülés, emeletes ágy",
+    availability: "orange", status: "confirmed", requirements: "4 fő, gyerekülés, emeletes ágy",
   },
   {
-    id: "b20", vehicleName: "Weinsberg Pepper 600", vehicleCategory: "Lakókocsi",
+    id: "b20", vehicleName: "Weinsberg Pepper 600", vehiclePlate: "VWX-901", vehicleCategory: "Lakókocsi",
     customerName: "Oláh Csaba", startDate: "2026-03-09", endDate: "2026-03-12",
-    availability: "green", status: "in-progress",
-    requirements: "2 fő, kerékpártartó",
+    availability: "green", status: "in-progress", requirements: "2 fő, kerékpártartó",
   },
 ];

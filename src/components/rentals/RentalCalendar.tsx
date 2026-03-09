@@ -299,7 +299,7 @@ export default function RentalCalendar() {
                     >
                       <div className="flex items-center gap-1.5 min-w-0 leading-tight">
                         <span className="text-[11px] font-bold truncate opacity-95">
-                          {booking.vehicleName}
+                          {booking.vehiclePlate} {booking.vehicleName}
                         </span>
                         <span className="text-[10px] opacity-70 truncate hidden md:inline">
                           — {booking.customerName}
@@ -320,7 +320,7 @@ export default function RentalCalendar() {
                     </motion.div>
                   </TooltipTrigger>
                   <TooltipContent side="top" className="text-xs max-w-[280px] space-y-1">
-                    <div className="font-bold">{booking.vehicleName}</div>
+                    <div className="font-bold">{booking.vehiclePlate} – {booking.vehicleName}</div>
                     <div>👤 {booking.customerName}</div>
                     <div className="text-muted-foreground">
                       📅 {format(parseISO(booking.startDate), "MM.dd.")} – {format(parseISO(booking.endDate), "MM.dd.")}
