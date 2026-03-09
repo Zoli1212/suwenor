@@ -28,9 +28,8 @@ export default function StepLayout({ model, selected, onSelect }: Props) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-        {layouts.map((layout) => {
-          const isSelected = selected?.id === layout.id;
-          const layoutImage = layoutImages[layout.id];
+         {layouts.map((layout) => {
+           const isSelected = selected?.id === layout.id;
           return (
             <Card
               key={layout.id}
