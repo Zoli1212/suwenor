@@ -8,8 +8,8 @@ import { RentalBooking } from "@/data/rentalMockData";
 
 const availabilityLabels: Record<string, string> = {
   green: "Van csere + szabad jármű",
-  orange: "OK, de nincs csere",
-  grey: "Feltételhez kötött",
+  orange: "OK, de nincs csere / feltételhez kötött",
+  grey: "Előleg befizetése szükséges",
   red: "Nem elérhető",
 };
 

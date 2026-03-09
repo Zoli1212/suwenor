@@ -67,11 +67,13 @@ export const rentalBookings: RentalBooking[] = [
     id: "b4", vehicleName: "Knaus L!VE I 700", vehiclePlate: "KLI-700", vehicleCategory: "Lakóautó",
     customerName: "Tóth Gábor", startDate: "2026-03-16", endDate: "2026-03-22",
     availability: "orange", status: "pending", requirements: "5 fő, kerékpárszállító, grillrács",
+    notes: "Szerviz visszaigazolásra vár",
   },
   {
     id: "b5", vehicleName: "Knaus Van TI 650", vehiclePlate: "KVT-100", vehicleCategory: "Lakóautó",
     customerName: "Varga László", startDate: "2026-03-20", endDate: "2026-03-28",
     availability: "orange", status: "confirmed", requirements: "2 fő, háziállat, külső zuhany",
+    notes: "Biztosítás meghosszabbítás folyamatban",
   },
   {
     id: "b6", vehicleName: "Knaus Sport 500 UF", vehiclePlate: "KSU-500", vehicleCategory: "Lakókocsi",
@@ -82,24 +84,25 @@ export const rentalBookings: RentalBooking[] = [
     id: "b16", vehicleName: "Adria Aviva 360 DD", vehiclePlate: "AAV-360", vehicleCategory: "Lakókocsi",
     customerName: "Papp Noémi", startDate: "2026-03-17", endDate: "2026-03-21",
     availability: "orange", status: "pending", requirements: "2 fő, klíma, napelemes töltő",
+    notes: "Műszaki vizsga szükséges",
   },
   {
     id: "b7", vehicleName: "Chausson 35 First Line", vehiclePlate: "STU-780", vehicleCategory: "Lakóautó",
     customerName: "Horváth Tamás", startDate: "2026-03-25", endDate: "2026-04-02",
     availability: "grey", status: "pending", requirements: "6 fő, kerékpárszállító, sátor, grillrács",
-    notes: "Szerviz visszaigazolásra vár",
+    notes: "Előleg befizetése: 2026.03.18-ig",
   },
   {
     id: "b8", vehicleName: "Sun Living S 70 SP", vehiclePlate: "JKL-410", vehicleCategory: "Lakóautó",
     customerName: "Molnár Katalin", startDate: "2026-03-14", endDate: "2026-03-20",
     availability: "grey", status: "pending", requirements: "3 fő, gyerekülés, háziállat",
-    notes: "Biztosítás meghosszabbítás folyamatban",
+    notes: "Előleg befizetése: 2026.03.10-ig",
   },
   {
     id: "b17", vehicleName: "Weinsberg Pepper 600", vehiclePlate: "VWX-900", vehicleCategory: "Lakókocsi",
     customerName: "Bíró Gergő", startDate: "2026-03-22", endDate: "2026-03-26",
     availability: "grey", status: "pending", requirements: "2 fő, vonóhorog, kerékpártartó",
-    notes: "Műszaki vizsga szükséges",
+    notes: "Előleg befizetése: 2026.03.16-ig",
   },
   {
     id: "b9", vehicleName: "Knaus BoxLife 600", vehiclePlate: "ABC-500", vehicleCategory: "Lakóautó",
@@ -138,7 +141,7 @@ export const rentalBookings: RentalBooking[] = [
     id: "b14", vehicleName: "Adria Altea 472 PK", vehiclePlate: "MNO-123", vehicleCategory: "Lakókocsi",
     customerName: "Mészáros Attila", startDate: "2026-03-22", endDate: "2026-03-30",
     availability: "grey", status: "pending", requirements: "3 fő, sötétítő, napelemes töltő",
-    notes: "Kaució befizetésre vár",
+    notes: "Előleg befizetése: 2026.03.17-ig",
   },
   {
     id: "b19", vehicleName: "Knaus Sport 400", vehiclePlate: "PQR-556", vehicleCategory: "Lakókocsi",

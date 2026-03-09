@@ -117,8 +117,8 @@ export default function AddBookingDialog({ open, onOpenChange, onAdd }: Props) {
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="green">🟢 Van csere + szabad jármű</SelectItem>
-                <SelectItem value="orange">🟠 OK, de nincs csere</SelectItem>
-                <SelectItem value="grey">⚪ Feltételhez kötött</SelectItem>
+                <SelectItem value="orange">🟠 OK, de nincs csere / feltételhez kötött</SelectItem>
+                <SelectItem value="grey">⚪ Előleg befizetése szükséges</SelectItem>
                 <SelectItem value="red">🔴 Nem elérhető</SelectItem>
               </SelectContent>
             </Select>
