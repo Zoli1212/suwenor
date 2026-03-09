@@ -35,6 +35,7 @@ export default function AddBookingDialog({ open, onOpenChange, onAdd }: Props) {
     onAdd({
       id: `b-${Date.now()}`,
       vehicleName: vehicle.name,
+      vehiclePlate: vehicle.plate,
       vehicleCategory: vehicle.category,
       customerName,
       startDate: format(startDate, "yyyy-MM-dd"),

@@ -299,7 +299,7 @@ export default function RentalCalendar() {
                     >
                       <div className="flex items-center gap-1.5 min-w-0 leading-tight">
                         <span className="text-[11px] font-bold truncate opacity-95">
-                          {booking.vehicleName}
+                          {booking.vehiclePlate} {booking.vehicleName}
                         </span>
                         <span className="text-[10px] opacity-70 truncate hidden md:inline">
                           — {booking.customerName}
