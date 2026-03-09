@@ -67,11 +67,13 @@ export const rentalBookings: RentalBooking[] = [
     id: "b4", vehicleName: "Knaus L!VE I 700", vehiclePlate: "KLI-700", vehicleCategory: "Lakóautó",
     customerName: "Tóth Gábor", startDate: "2026-03-16", endDate: "2026-03-22",
     availability: "orange", status: "pending", requirements: "5 fő, kerékpárszállító, grillrács",
+    notes: "Szerviz visszaigazolásra vár",
   },
   {
     id: "b5", vehicleName: "Knaus Van TI 650", vehiclePlate: "KVT-100", vehicleCategory: "Lakóautó",
     customerName: "Varga László", startDate: "2026-03-20", endDate: "2026-03-28",
     availability: "orange", status: "confirmed", requirements: "2 fő, háziállat, külső zuhany",
+    notes: "Biztosítás meghosszabbítás folyamatban",
   },
   {
     id: "b6", vehicleName: "Knaus Sport 500 UF", vehiclePlate: "KSU-500", vehicleCategory: "Lakókocsi",
@@ -82,6 +84,7 @@ export const rentalBookings: RentalBooking[] = [
     id: "b16", vehicleName: "Adria Aviva 360 DD", vehiclePlate: "AAV-360", vehicleCategory: "Lakókocsi",
     customerName: "Papp Noémi", startDate: "2026-03-17", endDate: "2026-03-21",
     availability: "orange", status: "pending", requirements: "2 fő, klíma, napelemes töltő",
+    notes: "Műszaki vizsga szükséges",
   },
   {
     id: "b7", vehicleName: "Chausson 35 First Line", vehiclePlate: "STU-780", vehicleCategory: "Lakóautó",
