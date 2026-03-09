@@ -143,7 +143,7 @@ export default function RentalCalendar() {
     return match?.plate || "";
   };
 
-  const ROW_HEIGHT = 56;
+  const ROW_HEIGHT = 64;
 
   return (
     <div className="space-y-4">
