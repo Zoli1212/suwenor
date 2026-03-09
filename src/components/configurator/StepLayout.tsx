@@ -31,17 +31,18 @@ export default function StepLayout({ model, selected, onSelect }: Props) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
          {layouts.map((layout) => {
            const isSelected = selected?.id === layout.id;
-          return (
-            <Card
-              key={layout.id}
-              className={cn(
-                "p-8 cursor-pointer transition-all hover:shadow-lg",
-                isSelected ? "ring-2 ring-primary bg-primary/5" : "hover:ring-1 hover:ring-border"
-              )}
-              onClick={() => onSelect(layout)}
-            >
-              <div className="text-center space-y-4">
-                <h3 className="text-xl font-bold text-foreground">{layout.name}</h3>
+           const layoutImage = layoutImages[layout.id];
+           return (
+             <Card
+               key={layout.id}
+               className={cn(
+                 "p-8 cursor-pointer transition-all hover:shadow-lg",
+                 isSelected ? "ring-2 ring-primary bg-primary/5" : "hover:ring-1 hover:ring-border"
+               )}
+               onClick={() => onSelect(layout)}
+             >
+               <div className="text-center space-y-4">
+                 <h3 className="text-xl font-bold text-foreground">{layout.name}</h3>
                 <p className="text-sm text-muted-foreground">{layout.description}</p>
                 <div className="flex items-center justify-center gap-1 text-sm text-muted-foreground">
                   <Bed size={14} /> {layout.sleeps} fő
