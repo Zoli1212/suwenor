@@ -130,9 +130,9 @@ export const vanModels: VanModel[] = [
 
 export const layoutOptions: Record<string, LayoutOption[]> = {
   "vanlife-540": [
-    { id: "l1", name: "Klasszikus", description: "Hátsó franciaágy, oldalkonyha", price: 0, sleeps: 2, icon: "🛏️" },
-    { id: "l2", name: "Túra", description: "Lehajtható ágy, nagy raktér", price: 350000, sleeps: 2, icon: "🎒" },
-    { id: "l3", name: "Család", description: "Emeletes ágy, étkezőből ágy", price: 590000, sleeps: 3, icon: "👨‍👩‍👦" },
+    { id: "l1", name: "540 MQ", description: "Hátsó franciaágy, oldalkonyha", price: 0, sleeps: 4, icon: "🛏️" },
+    { id: "l2", name: "600 ME", description: "Lehajtható ágy, nagy raktér", price: 350000, sleeps: 4, icon: "🎒" },
+    { id: "l3", name: "630 ME", description: "Emeletes ágy, étkezőből ágy", price: 590000, sleeps: 5, icon: "👨‍👩‍👦" },
   ],
   "vanlife-600": [
     { id: "l4", name: "Platinum Comfort", description: "King size ágy, zuhanyzó, nagy konyha", price: 0, sleeps: 2, icon: "👑" },
