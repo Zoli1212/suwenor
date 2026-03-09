@@ -24,6 +24,7 @@ export default function AddBookingDialog({ open, onOpenChange, onAdd }: Props) {
   const [customerName, setCustomerName] = useState("");
   const [startDate, setStartDate] = useState<Date>();
   const [endDate, setEndDate] = useState<Date>();
+  const [availability, setAvailability] = useState<string>("green");
   const [notes, setNotes] = useState("");
 
   const handleSubmit = () => {
@@ -38,15 +39,16 @@ export default function AddBookingDialog({ open, onOpenChange, onAdd }: Props) {
       customerName,
       startDate: format(startDate, "yyyy-MM-dd"),
       endDate: format(endDate, "yyyy-MM-dd"),
+      availability: availability as RentalBooking["availability"],
       status: "pending",
       notes: notes || undefined,
     });
 
-    // Reset
     setVehicleId("");
     setCustomerName("");
     setStartDate(undefined);
     setEndDate(undefined);
+    setAvailability("green");
     setNotes("");
     onOpenChange(false);
   };
@@ -106,6 +108,19 @@ export default function AddBookingDialog({ open, onOpenChange, onAdd }: Props) {
                 </PopoverContent>
               </Popover>
             </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label>Elérhetőség</Label>
+            <Select value={availability} onValueChange={setAvailability}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="green">🟢 Van csere + szabad jármű</SelectItem>
+                <SelectItem value="orange">🟠 OK, de nincs csere</SelectItem>
+                <SelectItem value="grey">⚪ Feltételhez kötött</SelectItem>
+                <SelectItem value="red">🔴 Nem elérhető</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           <div className="space-y-1.5">
