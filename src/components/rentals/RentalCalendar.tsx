@@ -11,6 +11,7 @@ import {
   format,
   differenceInDays,
   isToday,
+  isWeekend,
   parseISO,
   addWeeks,
   subWeeks,
@@ -222,12 +223,19 @@ export default function RentalCalendar() {
               key={day.toISOString()}
               className={cn(
                 "flex-1 min-w-0 text-center py-2.5 border-r border-border last:border-r-0 transition-colors",
-                isToday(day) && "bg-accent/10"
+               isToday(day) && "bg-accent/10",
+                isWeekend(day) && "bg-destructive/8"
               )}
             >
-              <div className="text-[10px] uppercase text-muted-foreground font-medium tracking-wide">
+              <div className={cn(
+                "text-[10px] uppercase font-medium tracking-wide",
+                isWeekend(day) ? "text-destructive" : "text-muted-foreground"
+              )}>
                 {format(day, "EEE", { locale: hu })}
               </div>
+              {isWeekend(day) && (
+                <div className="text-[8px] text-destructive font-medium mt-0.5">🚫</div>
+              )}
               <div
                 className={cn(
                   "text-sm font-semibold mt-0.5 inline-flex items-center justify-center",
@@ -253,8 +261,9 @@ export default function RentalCalendar() {
               <div
                 key={day.toISOString()}
                 className={cn(
-                  "flex-1 border-r border-border/30 last:border-r-0",
-                  isToday(day) && "bg-accent/5"
+                   "flex-1 border-r border-border/30 last:border-r-0",
+                  isToday(day) && "bg-accent/5",
+                  isWeekend(day) && "bg-destructive/5"
                 )}
               />
             ))}
