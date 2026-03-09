@@ -141,7 +141,7 @@ export const rentalBookings: RentalBooking[] = [
     id: "b14", vehicleName: "Adria Altea 472 PK", vehiclePlate: "MNO-123", vehicleCategory: "Lakókocsi",
     customerName: "Mészáros Attila", startDate: "2026-03-22", endDate: "2026-03-30",
     availability: "grey", status: "pending", requirements: "3 fő, sötétítő, napelemes töltő",
-    notes: "Kaució befizetésre vár",
+    notes: "Előleg befizetése: 2026.03.17-ig",
   },
   {
     id: "b19", vehicleName: "Knaus Sport 400", vehiclePlate: "PQR-556", vehicleCategory: "Lakókocsi",
