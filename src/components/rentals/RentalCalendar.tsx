@@ -261,8 +261,9 @@ export default function RentalCalendar() {
               <div
                 key={day.toISOString()}
                 className={cn(
-                  "flex-1 border-r border-border/30 last:border-r-0",
-                  isToday(day) && "bg-accent/5"
+                   "flex-1 border-r border-border/30 last:border-r-0",
+                  isToday(day) && "bg-accent/5",
+                  isWeekend(day) && "bg-destructive/5"
                 )}
               />
             ))}

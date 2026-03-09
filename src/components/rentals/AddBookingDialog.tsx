@@ -105,7 +105,7 @@ export default function AddBookingDialog({ open, onOpenChange, onAdd }: Props) {
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar mode="single" selected={endDate} onSelect={setEndDate} initialFocus className="p-3 pointer-events-auto" />
+                  <Calendar mode="single" selected={endDate} onSelect={setEndDate} initialFocus className="p-3 pointer-events-auto" disabled={(date) => isWeekend(date)} />
                 </PopoverContent>
               </Popover>
             </div>
