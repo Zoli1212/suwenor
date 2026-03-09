@@ -284,7 +284,7 @@ export default function RentalCalendar() {
                       transition={{ delay: rowIdx * 0.03 }}
                       className={cn(
                         "absolute rounded-lg border-l-4 cursor-pointer",
-                        "flex flex-col justify-center px-2.5 py-1 overflow-hidden",
+                        "flex flex-col justify-center px-2 py-1 overflow-hidden",
                         "hover:shadow-lg hover:brightness-105 transition-all",
                         "backdrop-blur-sm",
                         colors.bg, colors.border, colors.text
@@ -297,20 +297,25 @@ export default function RentalCalendar() {
                       }}
                       onClick={() => setSelectedBooking(booking)}
                     >
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="text-[11px] font-bold tracking-wide truncate opacity-90">
+                      <div className="flex items-center gap-1.5 min-w-0 leading-tight">
+                        <span className="text-[11px] font-bold truncate opacity-95">
                           {booking.vehicleName}
                         </span>
+                        <span className="text-[10px] opacity-70 truncate hidden md:inline">
+                          — {booking.customerName}
+                        </span>
                       </div>
-                      <div className="flex items-center gap-1 min-w-0">
+                      {booking.requirements && (
+                        <div className="flex items-center gap-0.5 min-w-0 leading-tight mt-0.5">
+                          <span className="text-[9px] opacity-75 truncate">
+                            📋 {booking.requirements}
+                          </span>
+                        </div>
+                      )}
+                      <div className="flex items-center gap-1 min-w-0 leading-tight md:hidden">
                         <span className="text-[10px] font-medium truncate opacity-80">
                           {booking.customerName}
                         </span>
-                        {booking.notes && (
-                          <span className="text-[9px] opacity-60 truncate hidden lg:inline">
-                            · {booking.notes}
-                          </span>
-                        )}
                       </div>
                     </motion.div>
                   </TooltipTrigger>
