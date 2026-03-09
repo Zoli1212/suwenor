@@ -143,7 +143,7 @@ export default function RentalCalendar() {
     return match?.plate || "";
   };
 
-  const ROW_HEIGHT = 56;
+  const ROW_HEIGHT = 64;
 
   return (
     <div className="space-y-4">
@@ -309,6 +309,13 @@ export default function RentalCalendar() {
                         <div className="flex items-center gap-0.5 min-w-0 leading-tight mt-0.5">
                           <span className="text-[9px] opacity-75 truncate">
                             📋 {booking.requirements}
+                          </span>
+                        </div>
+                      )}
+                      {(booking.availability === "grey" || booking.availability === "red") && booking.notes && (
+                        <div className="flex items-center gap-0.5 min-w-0 leading-tight mt-0.5">
+                          <span className="text-[9px] opacity-85 truncate font-semibold">
+                            ⚠️ {booking.notes}
                           </span>
                         </div>
                       )}
