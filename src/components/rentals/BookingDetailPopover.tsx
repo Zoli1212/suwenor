@@ -1,6 +1,6 @@
 import { format, parseISO, differenceInDays } from "date-fns";
 import { hu } from "date-fns/locale";
-import { User, Calendar, Truck, FileText, Info } from "lucide-react";
+import { User, Calendar, Truck, FileText, Info, ClipboardList } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
