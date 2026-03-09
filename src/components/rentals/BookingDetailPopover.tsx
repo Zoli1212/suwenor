@@ -70,6 +70,15 @@ export default function BookingDetailPopover({ booking, onClose }: Props) {
               <div className="text-xs text-muted-foreground">{days} nap</div>
             </div>
           </div>
+          {booking.requirements && (
+            <div className="flex items-start gap-2">
+              <ClipboardList className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
+              <div>
+                <div className="text-sm font-medium text-foreground">{booking.requirements}</div>
+                <div className="text-xs text-muted-foreground">Követelmények</div>
+              </div>
+            </div>
+          )}
           <div className="flex items-start gap-2">
             <Info className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
             <div className="flex items-center gap-1.5">
