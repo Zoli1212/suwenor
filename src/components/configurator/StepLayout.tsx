@@ -1,5 +1,4 @@
 import { layoutOptions, type LayoutOption, type VanModel } from "@/data/configuratorData";
-import { layoutImages } from "@/data/layoutImages";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Bed } from "lucide-react";
