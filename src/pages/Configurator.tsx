@@ -528,39 +528,40 @@ function StepLayoutContent({ model, selected, onSelect }: { model: VanModel; sel
             >
               <Card
                 className={cn(
-                  "p-6 cursor-pointer transition-all duration-300 h-full",
+                  "cursor-pointer transition-all duration-300 h-full overflow-hidden p-0",
                   isSelected
-                    ? "ring-2 ring-primary bg-primary/5 shadow-xl"
-                    : "hover:shadow-lg hover:bg-muted/20"
+                    ? "ring-2 ring-primary shadow-xl"
+                    : "hover:shadow-lg"
                 )}
                 onClick={() => onSelect(layout)}
               >
-                <div className="space-y-4">
+                {/* Layout image area */}
+                <div className="bg-muted/40 p-6 flex items-center justify-center min-h-[180px]">
                   {layoutImages[layout.id] ? (
-                    <div className="bg-muted/30 rounded-lg p-2">
-                      <img src={layoutImages[layout.id]} alt={layout.name} className="h-36 object-contain mx-auto" />
-                    </div>
+                    <img src={layoutImages[layout.id]} alt={layout.name} className="h-40 object-contain mx-auto" />
                   ) : (
                     <span className="text-5xl block">{layout.icon}</span>
                   )}
-                  <div>
-                    <h3 className="text-lg font-bold text-foreground">{layout.name}</h3>
-                    <p className="text-sm text-muted-foreground mt-1">{layout.description}</p>
-                  </div>
-                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <Bed size={14} /> {layout.sleeps} alvóhely
-                  </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-border">
-                    <span className="text-sm font-bold text-foreground">
-                      {layout.price === 0 ? "Alap ár" : `+ ${formatHuf(layout.price)}`}
-                    </span>
-                    {isSelected && (
-                      <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }}>
-                        <Badge className="bg-primary text-primary-foreground">✓ Kiválasztva</Badge>
-                      </motion.div>
-                    )}
-                  </div>
                 </div>
+
+                {/* Name row */}
+                <div className="flex items-center justify-between px-5 pt-4 pb-2">
+                  <h3 className="text-base font-bold text-foreground">{layout.name}</h3>
+                  <ChevronRight size={18} className="text-muted-foreground" />
+                </div>
+
+                {/* Specs row */}
+                <div className="flex items-center gap-5 px-5 pb-4 text-sm text-muted-foreground">
+                  <span className="flex items-center gap-1.5"><Bed size={14} /> {layout.sleeps}</span>
+                  <span className="flex items-center gap-1.5"><Users size={14} /> {model.seats}</span>
+                  <span className="flex items-center gap-1.5"><Ruler size={14} /> {model.length}</span>
+                </div>
+
+                {isSelected && (
+                  <div className="px-5 pb-4">
+                    <Badge className="bg-primary text-primary-foreground w-full justify-center">✓ Kiválasztva</Badge>
+                  </div>
+                )}
               </Card>
             </motion.div>
           );
