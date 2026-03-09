@@ -321,7 +321,7 @@ export default function RentalCalendar() {
                           </span>
                         </div>
                       )}
-                      {(booking.availability === "grey" || booking.availability === "red") && booking.notes && (
+                      {(booking.availability === "orange" || booking.availability === "grey" || booking.availability === "red") && booking.notes && (
                         <div className="flex items-center gap-0.5 min-w-0 leading-tight mt-0.5">
                           <span className="text-[9px] opacity-85 truncate font-semibold">
                             ⚠️ {booking.notes}
