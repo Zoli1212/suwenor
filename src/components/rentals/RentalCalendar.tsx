@@ -320,7 +320,7 @@ export default function RentalCalendar() {
                     </motion.div>
                   </TooltipTrigger>
                   <TooltipContent side="top" className="text-xs max-w-[280px] space-y-1">
-                    <div className="font-bold">{booking.vehicleName}</div>
+                    <div className="font-bold">{booking.vehiclePlate} – {booking.vehicleName}</div>
                     <div>👤 {booking.customerName}</div>
                     <div className="text-muted-foreground">
                       📅 {format(parseISO(booking.startDate), "MM.dd.")} – {format(parseISO(booking.endDate), "MM.dd.")}
