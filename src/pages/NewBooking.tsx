@@ -219,8 +219,8 @@ export default function NewBooking() {
           </div>
         </div>
 
-        {/* RIGHT: Booking form */}
-        <div className="lg:col-span-2">
+        {/* LEFT: Booking form - rendered second but shown left on desktop */}
+        <div className="lg:col-span-2 lg:order-1">
           <div className="rounded-xl border border-border bg-card p-5 space-y-5 sticky top-4">
             <h2 className="text-lg font-bold text-foreground">Foglalás adatai</h2>
 
