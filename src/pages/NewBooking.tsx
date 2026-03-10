@@ -112,7 +112,7 @@ export default function NewBooking() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT: Booking form */}
         <div className="lg:col-span-5 lg:order-1">
           <div className="rounded-2xl border border-border bg-card shadow-lg overflow-hidden sticky top-4">
