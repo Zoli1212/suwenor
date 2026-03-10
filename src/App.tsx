@@ -17,6 +17,7 @@ import Fleet from "./pages/Fleet";
 import Inventory from "./pages/Inventory";
 import Reports from "./pages/Reports";
 import SettingsPage from "./pages/SettingsPage";
+import NewBooking from "./pages/NewBooking";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +39,7 @@ const App = () => (
             <Route path="/munkalapok" element={<WorkOrders />} />
             <Route path="/valtozasok" element={<Changes />} />
             <Route path="/berles" element={<Rentals />} />
+            <Route path="/berles/uj" element={<NewBooking />} />
             <Route path="/flotta" element={<Fleet />} />
             <Route path="/raktar" element={<Inventory />} />
             <Route path="/riportok" element={<Reports />} />

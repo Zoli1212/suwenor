@@ -22,9 +22,9 @@ import { hu } from "date-fns/locale";
 import { ChevronLeft, ChevronRight, Plus, CalendarDays, CalendarRange, Calendar as CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { RentalBooking, rentalBookings as initialBookings } from "@/data/rentalMockData";
-import AddBookingDialog from "./AddBookingDialog";
 import BookingDetailPopover from "./BookingDetailPopover";
 
 type ViewMode = "day" | "week" | "month";
@@ -68,10 +68,10 @@ function layoutBookings(bookings: RentalBooking[]) {
 }
 
 export default function RentalCalendar() {
+  const router = useNavigate();
   const [viewMode, setViewMode] = useState<ViewMode>("week");
   const [currentDate, setCurrentDate] = useState(new Date());
   const [bookings, setBookings] = useState<RentalBooking[]>(initialBookings);
-  const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState<RentalBooking | null>(null);
   const [filterCategory, setFilterCategory] = useState<string>("all");
 
@@ -207,7 +207,7 @@ export default function RentalCalendar() {
             ))}
           </div>
 
-          <Button size="sm" className="h-8 gap-1" onClick={() => setAddDialogOpen(true)}>
+          <Button size="sm" className="h-8 gap-1" onClick={() => router("/berles/uj")}>
             <Plus className="h-4 w-4" />
             Foglalás
           </Button>
@@ -387,7 +387,6 @@ export default function RentalCalendar() {
         ))}
       </div>
 
-      <AddBookingDialog open={addDialogOpen} onOpenChange={setAddDialogOpen} onAdd={handleAddBooking} />
       <BookingDetailPopover booking={selectedBooking} onClose={() => setSelectedBooking(null)} />
     </div>
   );
