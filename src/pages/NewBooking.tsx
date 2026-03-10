@@ -131,8 +131,8 @@ export default function NewBooking() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        {/* LEFT: Vehicle list */}
-        <div className="lg:col-span-3 space-y-4">
+        {/* RIGHT: Vehicle list - rendered second but shown right on desktop */}
+        <div className="lg:col-span-3 lg:order-2 space-y-4">
           {/* Category filter */}
           <div className="flex items-center gap-2">
             <span className="text-sm font-medium text-muted-foreground">Típus:</span>
@@ -219,8 +219,8 @@ export default function NewBooking() {
           </div>
         </div>
 
-        {/* RIGHT: Booking form */}
-        <div className="lg:col-span-2">
+        {/* LEFT: Booking form - rendered second but shown left on desktop */}
+        <div className="lg:col-span-2 lg:order-1">
           <div className="rounded-xl border border-border bg-card p-5 space-y-5 sticky top-4">
             <h2 className="text-lg font-bold text-foreground">Foglalás adatai</h2>
 
