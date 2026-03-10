@@ -112,9 +112,9 @@ export default function NewBooking() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT: Booking form */}
-        <div className="lg:col-span-5 lg:order-1">
+        <div className="lg:col-span-7 lg:order-1">
           <div className="rounded-2xl border border-border bg-card shadow-lg overflow-hidden sticky top-4">
             {/* Form header with gradient */}
             <div className="bg-gradient-to-r from-primary to-primary/80 px-6 py-5">
@@ -291,7 +291,7 @@ export default function NewBooking() {
         </div>
 
         {/* RIGHT: Vehicle list */}
-        <div className="lg:col-span-7 lg:order-2 space-y-4">
+        <div className="lg:col-span-5 lg:order-2 space-y-4">
           {/* Category filter bar */}
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-sm font-semibold text-foreground">Típus:</span>
