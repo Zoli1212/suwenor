@@ -207,7 +207,7 @@ export default function RentalCalendar() {
             ))}
           </div>
 
-          <Button size="sm" className="h-8 gap-1" onClick={() => navigate("/berles/uj")}>
+          <Button size="sm" className="h-8 gap-1" onClick={() => router("/berles/uj")}>
             <Plus className="h-4 w-4" />
             Foglalás
           </Button>
