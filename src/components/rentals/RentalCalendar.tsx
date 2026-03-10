@@ -207,7 +207,7 @@ export default function RentalCalendar() {
             ))}
           </div>
 
-          <Button size="sm" className="h-8 gap-1" onClick={() => setAddDialogOpen(true)}>
+          <Button size="sm" className="h-8 gap-1" onClick={() => navigate("/berles/uj")}>
             <Plus className="h-4 w-4" />
             Foglalás
           </Button>
