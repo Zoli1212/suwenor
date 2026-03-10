@@ -22,9 +22,9 @@ import { hu } from "date-fns/locale";
 import { ChevronLeft, ChevronRight, Plus, CalendarDays, CalendarRange, Calendar as CalendarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { RentalBooking, rentalBookings as initialBookings } from "@/data/rentalMockData";
-import AddBookingDialog from "./AddBookingDialog";
 import BookingDetailPopover from "./BookingDetailPopover";
 
 type ViewMode = "day" | "week" | "month";
