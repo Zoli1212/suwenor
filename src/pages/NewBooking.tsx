@@ -131,8 +131,8 @@ export default function NewBooking() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        {/* LEFT: Vehicle list */}
-        <div className="lg:col-span-3 space-y-4">
+        {/* RIGHT: Vehicle list - rendered second but shown right on desktop */}
+        <div className="lg:col-span-3 lg:order-2 space-y-4">
           {/* Category filter */}
           <div className="flex items-center gap-2">
             <span className="text-sm font-medium text-muted-foreground">Típus:</span>
