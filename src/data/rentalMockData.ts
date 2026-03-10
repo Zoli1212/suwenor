@@ -17,6 +17,10 @@ export interface RentalVehicle {
   name: string;
   category: string;
   plate: string;
+  image?: string;
+  beds?: number;
+  seats?: number;
+  year?: number;
 }
 
 export const rentalVehicles: RentalVehicle[] = [
