@@ -387,7 +387,6 @@ export default function RentalCalendar() {
         ))}
       </div>
 
-      <AddBookingDialog open={addDialogOpen} onOpenChange={setAddDialogOpen} onAdd={handleAddBooking} />
       <BookingDetailPopover booking={selectedBooking} onClose={() => setSelectedBooking(null)} />
     </div>
   );
