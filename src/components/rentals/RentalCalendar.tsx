@@ -68,7 +68,7 @@ function layoutBookings(bookings: RentalBooking[]) {
 }
 
 export default function RentalCalendar() {
-  const navigate = useNavigate();
+  const router = useNavigate();
   const [viewMode, setViewMode] = useState<ViewMode>("week");
   const [currentDate, setCurrentDate] = useState(new Date());
   const [bookings, setBookings] = useState<RentalBooking[]>(initialBookings);
