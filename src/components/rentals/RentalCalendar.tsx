@@ -68,10 +68,10 @@ function layoutBookings(bookings: RentalBooking[]) {
 }
 
 export default function RentalCalendar() {
+  const navigate = useNavigate();
   const [viewMode, setViewMode] = useState<ViewMode>("week");
   const [currentDate, setCurrentDate] = useState(new Date());
   const [bookings, setBookings] = useState<RentalBooking[]>(initialBookings);
-  const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [selectedBooking, setSelectedBooking] = useState<RentalBooking | null>(null);
   const [filterCategory, setFilterCategory] = useState<string>("all");
 
