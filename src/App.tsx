@@ -17,6 +17,7 @@ import Fleet from "./pages/Fleet";
 import Inventory from "./pages/Inventory";
 import Reports from "./pages/Reports";
 import SettingsPage from "./pages/SettingsPage";
+import NewBooking from "./pages/NewBooking";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
