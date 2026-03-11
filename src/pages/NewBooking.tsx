@@ -89,34 +89,109 @@ export default function NewBooking() {
     return Math.max(differenceInDays(endDate, startDate) + 1, 0);
   }, [startDate, endDate]);
 
+  // Check if any requirement filters are active
+  const hasActiveFilters = reqSeats || reqBeds || reqFreshWater || reqWasteWater || reqHeating || reqGasSystem || reqHotWater || reqGarage;
+
   const availableVehicles = useMemo(() => {
     let vehicles = rentalVehicles;
     if (category !== "all") {
       vehicles = vehicles.filter((v) => v.category === category);
     }
+
     return vehicles.map((vehicle) => {
-      if (!startDate || !endDate) {
-        return { ...vehicle, available: true, conflict: null as string | null };
+      // Date-based availability
+      let dateAvailable = true;
+      let conflict: string | null = null;
+      if (startDate && endDate) {
+        const conflicts = rentalBookings.filter((b) => {
+          if (b.vehiclePlate !== vehicle.plate) return false;
+          if (b.status === "cancelled") return false;
+          const bStart = parseISO(b.startDate);
+          const bEnd = parseISO(b.endDate);
+          return bStart <= endDate && bEnd >= startDate;
+        });
+        dateAvailable = conflicts.length === 0;
+        conflict = conflicts.length > 0
+          ? `Foglalt: ${conflicts.map((c) => `${c.customerName} (${format(parseISO(c.startDate), "MM.dd.")} – ${format(parseISO(c.endDate), "MM.dd.")})`).join(", ")}`
+          : null;
       }
-      const conflicts = rentalBookings.filter((b) => {
-        if (b.vehiclePlate !== vehicle.plate) return false;
-        if (b.status === "cancelled") return false;
-        const bStart = parseISO(b.startDate);
-        const bEnd = parseISO(b.endDate);
-        return bStart <= endDate && bEnd >= startDate;
-      });
+
+      // Requirements matching
+      let reqMatch = true;
+      const mismatches: string[] = [];
+      if (reqSeats && vehicle.seats !== undefined && vehicle.seats < Number(reqSeats)) { reqMatch = false; mismatches.push(`Ülőhely: ${vehicle.seats} < ${reqSeats}`); }
+      if (reqBeds && vehicle.beds !== undefined && vehicle.beds < Number(reqBeds)) { reqMatch = false; mismatches.push(`Alvóhely: ${vehicle.beds} < ${reqBeds}`); }
+      if (reqFreshWater && !vehicle.freshWater) { reqMatch = false; mismatches.push("Nincs tiszta víz tartály"); }
+      if (reqWasteWater && !vehicle.wasteWater) { reqMatch = false; mismatches.push("Nincs szenny víz tartály"); }
+      if (reqHeating && !vehicle.heating) { reqMatch = false; mismatches.push("Nincs fűtés"); }
+      if (reqGasSystem && !vehicle.gasSystem) { reqMatch = false; mismatches.push("Nincs gáz rendszer"); }
+      if (reqHotWater && !vehicle.hotWater) { reqMatch = false; mismatches.push("Nincs melegvíz"); }
+      if (reqGarage && !vehicle.garage) { reqMatch = false; mismatches.push("Nincs garázs"); }
+
+      // Determine status color:
+      // 🟢 green = available + matches requirements (or has substitute of same model)
+      // 🟠 orange = available + matches but no substitute vehicle
+      // 🔴 red = not available (date conflict) or has issue or doesn't match requirements
+      let statusColor: "green" | "orange" | "red" = "green";
+      let statusNote = "";
+
+      if (vehicle.hasIssue) {
+        statusColor = "red";
+        statusNote = vehicle.issueNote || "Probléma van az járművel";
+      } else if (!dateAvailable) {
+        statusColor = "red";
+        statusNote = conflict || "Foglalt";
+      } else if (!reqMatch && hasActiveFilters) {
+        statusColor = "red";
+        statusNote = mismatches.join(", ");
+      } else {
+        // Check if there's a substitute (another vehicle of same name that's also available)
+        const sameModelVehicles = rentalVehicles.filter(
+          (v) => v.name === vehicle.name && v.id !== vehicle.id
+        );
+        const hasAvailableSubstitute = sameModelVehicles.some((v) => {
+          if (startDate && endDate) {
+            const subConflicts = rentalBookings.filter((b) => {
+              if (b.vehiclePlate !== v.plate) return false;
+              if (b.status === "cancelled") return false;
+              const bStart = parseISO(b.startDate);
+              const bEnd = parseISO(b.endDate);
+              return bStart <= endDate && bEnd >= startDate;
+            });
+            return subConflicts.length === 0 && !v.hasIssue;
+          }
+          return !v.hasIssue;
+        });
+
+        if (hasAvailableSubstitute) {
+          statusColor = "green";
+          statusNote = "Van helyettesítő jármű";
+        } else {
+          statusColor = "orange";
+          statusNote = "Nincs helyettesítő";
+        }
+      }
+
       return {
         ...vehicle,
-        available: conflicts.length === 0,
-        conflict: conflicts.length > 0
-          ? `Foglalt: ${conflicts.map((c) => `${c.customerName} (${format(parseISO(c.startDate), "MM.dd.")} – ${format(parseISO(c.endDate), "MM.dd.")})`).join(", ")}`
-          : null,
+        available: dateAvailable && reqMatch && !vehicle.hasIssue,
+        conflict,
+        statusColor,
+        statusNote,
+        mismatches,
       };
     });
-  }, [category, startDate, endDate]);
+  }, [category, startDate, endDate, reqSeats, reqBeds, reqFreshWater, reqWasteWater, reqHeating, reqGasSystem, reqHotWater, reqGarage, hasActiveFilters]);
 
-  const availableCount = availableVehicles.filter((v) => v.available).length;
-  const unavailableCount = availableVehicles.filter((v) => !v.available).length;
+  // Sort: green first, orange second, red last
+  const sortedVehicles = useMemo(() => {
+    const order = { green: 0, orange: 1, red: 2 };
+    return [...availableVehicles].sort((a, b) => order[a.statusColor] - order[b.statusColor]);
+  }, [availableVehicles]);
+
+  const greenCount = availableVehicles.filter((v) => v.statusColor === "green").length;
+  const orangeCount = availableVehicles.filter((v) => v.statusColor === "orange").length;
+  const redCount = availableVehicles.filter((v) => v.statusColor === "red").length;
 
   const toggleExtra = (id: string) => {
     setSelectedExtras((prev) =>
