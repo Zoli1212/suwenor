@@ -60,10 +60,16 @@ export default function Inspection() {
           <h1 className="text-2xl font-bold text-foreground">Átadás-átvétel</h1>
           <p className="text-sm text-muted-foreground mt-1">Járműállapot felmérés és dokumentálás</p>
         </div>
-        <Button onClick={() => navigate("/atadas-atvetel/uj")} className="gap-2">
-          <Plus size={18} />
-          Új jegyzőkönyv
-        </Button>
+        <div className="flex gap-2">
+          <Button onClick={() => navigate("/atadas-atvetel/uj")} className="gap-2">
+            <Plus size={18} />
+            Átadás
+          </Button>
+          <Button onClick={() => navigate("/atadas-atvetel/uj?type=return")} variant="outline" className="gap-2 text-violet-600 border-violet-300">
+            <Plus size={18} />
+            Visszavétel
+          </Button>
+        </div>
       </div>
 
       {loading ? (
