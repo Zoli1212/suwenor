@@ -18,6 +18,9 @@ import Inventory from "./pages/Inventory";
 import Reports from "./pages/Reports";
 import SettingsPage from "./pages/SettingsPage";
 import NewBooking from "./pages/NewBooking";
+import Inspection from "./pages/Inspection";
+import InspectionForm from "./pages/InspectionForm";
+import InspectionView from "./pages/InspectionView";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
