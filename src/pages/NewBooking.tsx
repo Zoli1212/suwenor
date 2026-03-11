@@ -378,10 +378,16 @@ export default function NewBooking() {
 
                   {/* Image area */}
                   <div className={cn(
-                    "h-20 flex items-center justify-center px-4 transition-colors",
+                    "h-24 flex items-center justify-center px-4 transition-colors",
                     isSelected ? "bg-primary/5" : "bg-secondary/50 group-hover:bg-primary/5"
                   )}>
-                    {vehicle.image ? (
+                    {vehicle.vehicleImage && vehicleImageMap[vehicle.vehicleImage] ? (
+                      <img
+                        src={vehicleImageMap[vehicle.vehicleImage]}
+                        alt={vehicle.name}
+                        className="h-20 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+                      />
+                    ) : vehicle.image ? (
                       <img
                         src={vehicle.image}
                         alt={vehicle.name}
