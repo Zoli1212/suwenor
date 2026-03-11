@@ -582,18 +582,22 @@ export default function NewBooking() {
         {/* RIGHT: Vehicle list */}
         <div className="lg:col-span-5 lg:order-2 space-y-4">
           {/* Status badges */}
-          {startDate && endDate && (
-            <div className="flex gap-2">
-              <Badge variant="outline" className="bg-success/10 text-success border-success/20 px-3 py-1">
-                {availableCount} szabad
+          {/* Status badges */}
+          <div className="flex gap-2 flex-wrap">
+            <Badge variant="outline" className="bg-success/10 text-success border-success/20 px-3 py-1">
+              🟢 {greenCount} elérhető
+            </Badge>
+            {orangeCount > 0 && (
+              <Badge variant="outline" className="bg-warning/10 text-warning border-warning/20 px-3 py-1">
+                🟠 {orangeCount} nincs helyettesítő
               </Badge>
-              {unavailableCount > 0 && (
-                <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 px-3 py-1">
-                  {unavailableCount} foglalt
-                </Badge>
-              )}
-            </div>
-          )}
+            )}
+            {redCount > 0 && (
+              <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 px-3 py-1">
+                🔴 {redCount} nem elérhető
+              </Badge>
+            )}
+          </div>
 
           {/* Vehicle cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
