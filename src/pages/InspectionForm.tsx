@@ -361,6 +361,15 @@ export default function InspectionForm() {
             <Label>Ügyfél neve</Label>
             <Input value={customerName} onChange={e => setCustomerName(e.target.value)} placeholder="Ügyfél neve..." />
           </div>
+          <div className="space-y-2">
+            <Label>Dátum és idő</Label>
+            <Input
+              type="datetime-local"
+              value={inspectionDateTime}
+              onChange={e => setInspectionDateTime(e.target.value)}
+              className="font-mono"
+            />
+          </div>
         </CardContent>
       </Card>
 
