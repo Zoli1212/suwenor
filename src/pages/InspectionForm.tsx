@@ -76,6 +76,11 @@ export default function InspectionForm() {
   // Basic info
   const [vehicleId, setVehicleId] = useState("");
   const [customerName, setCustomerName] = useState("");
+  const [inspectionDateTime, setInspectionDateTime] = useState(() => {
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    return now.toISOString().slice(0, 16);
+  });
   const [kmReading, setKmReading] = useState("");
   const [fuelLevel, setFuelLevel] = useState(100);
   const [gasLevel, setGasLevel] = useState(100);
