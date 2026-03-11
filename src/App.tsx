@@ -21,6 +21,7 @@ import NewBooking from "./pages/NewBooking";
 import Inspection from "./pages/Inspection";
 import InspectionForm from "./pages/InspectionForm";
 import InspectionView from "./pages/InspectionView";
+import RenterApp from "./pages/RenterApp";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
