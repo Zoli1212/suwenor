@@ -13,8 +13,29 @@ import {
   BedDouble,
   Armchair,
   Calendar as CalendarIconLucide,
+  Filter,
+  Droplets,
+  Flame,
+  Thermometer,
+  Warehouse,
+  Ruler,
+  Weight,
+  Settings2,
+  ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Separator } from "@/components/ui/separator";
+import { cn } from "@/lib/utils";
+import { rentalVehicles, rentalBookings } from "@/data/rentalMockData";
+import { rentalExtraCategories } from "@/data/rentalExtras";
+import { toast } from "sonner";
 
 // Vehicle images
 import knausBoxlife from "@/assets/vehicles/knaus-boxlife.png";
@@ -38,18 +59,6 @@ const vehicleImageMap: Record<string, string> = {
   "knaus-sport": knausSport,
   "weinsberg-pepper": weinsbergPepper,
 };
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Badge } from "@/components/ui/badge";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
-import { rentalVehicles, rentalBookings } from "@/data/rentalMockData";
-import { rentalExtraCategories } from "@/data/rentalExtras";
-import { toast } from "sonner";
 
 export default function NewBooking() {
   const navigate = useNavigate();
@@ -57,11 +66,23 @@ export default function NewBooking() {
   const [customerName, setCustomerName] = useState("");
   const [startDate, setStartDate] = useState<Date>();
   const [endDate, setEndDate] = useState<Date>();
+  const [dateType, setDateType] = useState<"fix" | "rugalmas">("fix");
   const [passengers, setPassengers] = useState("");
   const [category, setCategory] = useState<"all" | "Lakóautó" | "Lakókocsi">("all");
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
   const [notes, setNotes] = useState("");
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>("");
+  const [showRequirements, setShowRequirements] = useState(false);
+
+  // Requirements filters
+  const [reqSeats, setReqSeats] = useState("");
+  const [reqBeds, setReqBeds] = useState("");
+  const [reqFreshWater, setReqFreshWater] = useState(false);
+  const [reqWasteWater, setReqWasteWater] = useState(false);
+  const [reqHeating, setReqHeating] = useState(false);
+  const [reqGasSystem, setReqGasSystem] = useState(false);
+  const [reqHotWater, setReqHotWater] = useState(false);
+  const [reqGarage, setReqGarage] = useState(false);
 
   const rentalDays = useMemo(() => {
     if (!startDate || !endDate) return 0;
@@ -138,7 +159,7 @@ export default function NewBooking() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT: Booking form */}
         <div className="lg:col-span-7 lg:order-1">
-          <div className="rounded-2xl border border-border bg-card shadow-lg overflow-hidden sticky top-4">
+          <div className="rounded-2xl border border-border bg-card shadow-lg overflow-hidden">
             {/* Form header with gradient */}
             <div className="bg-gradient-to-r from-primary to-primary/80 px-6 py-5">
               <h2 className="text-lg font-bold text-primary-foreground">Foglalás adatai</h2>
@@ -146,84 +167,227 @@ export default function NewBooking() {
             </div>
 
             <div className="p-6 space-y-5">
-              {/* Customer */}
-              <div className="space-y-2">
-                <Label className="text-sm font-semibold">Ügyfél neve <span className="text-destructive">*</span></Label>
-                <Input
-                  value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
-                  placeholder="pl. Kovács Péter"
-                  className="h-11 rounded-lg text-sm"
-                />
-              </div>
-
-              {/* Dates */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label className="text-sm font-semibold">Kezdés <span className="text-destructive">*</span></Label>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Button
-                        variant="outline"
-                        className={cn("w-full justify-start text-left font-normal h-11 rounded-lg", !startDate && "text-muted-foreground")}
-                      >
-                        <CalendarIcon className="mr-2 h-4 w-4 text-primary" />
-                        {startDate ? format(startDate, "yyyy.MM.dd.", { locale: hu }) : "Válassz dátumot"}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar mode="single" selected={startDate} onSelect={setStartDate} initialFocus className="p-3 pointer-events-auto" disabled={(date) => isWeekend(date)} />
-                    </PopoverContent>
-                  </Popover>
-                </div>
-                <div className="space-y-2">
-                  <Label className="text-sm font-semibold">Befejezés <span className="text-destructive">*</span></Label>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Button
-                        variant="outline"
-                        className={cn("w-full justify-start text-left font-normal h-11 rounded-lg", !endDate && "text-muted-foreground")}
-                      >
-                        <CalendarIcon className="mr-2 h-4 w-4 text-primary" />
-                        {endDate ? format(endDate, "yyyy.MM.dd.", { locale: hu }) : "Válassz dátumot"}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar mode="single" selected={endDate} onSelect={setEndDate} initialFocus className="p-3 pointer-events-auto" disabled={(date) => isWeekend(date)} />
-                    </PopoverContent>
-                  </Popover>
-                </div>
-              </div>
-
-              {rentalDays > 0 && (
-                <div className="flex items-center gap-2 rounded-xl bg-info/10 border border-info/20 px-4 py-3 text-sm text-info">
-                  <CalendarIconLucide className="h-4 w-4" />
-                  <span className="font-semibold">{rentalDays} nap</span>
-                  <span className="text-info/70">bérlési időszak</span>
-                </div>
-              )}
-
-              {/* Passengers */}
-              <div className="space-y-2">
-                <Label className="flex items-center gap-2 text-sm font-semibold">
-                  <Users className="h-4 w-4 text-primary" /> Utasok száma
+              {/* 1. DÁTUM */}
+              <div className="space-y-3">
+                <Label className="text-sm font-semibold flex items-center gap-2">
+                  <CalendarIconLucide className="h-4 w-4 text-primary" />
+                  Dátum <span className="text-destructive">*</span>
                 </Label>
-                <Input
-                  type="number"
-                  min={1}
-                  max={8}
-                  value={passengers}
-                  onChange={(e) => setPassengers(e.target.value)}
-                  placeholder="pl. 4"
-                  className="h-11 rounded-lg text-sm"
-                />
+
+                {/* Fix / Rugalmas toggle */}
+                <div className="flex rounded-xl border border-border overflow-hidden text-sm shadow-sm w-fit">
+                  {(["fix", "rugalmas"] as const).map((type) => (
+                    <button
+                      key={type}
+                      onClick={() => setDateType(type)}
+                      className={cn(
+                        "px-5 py-2.5 transition-all font-medium",
+                        dateType === type
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-card text-muted-foreground hover:bg-secondary"
+                      )}
+                    >
+                      {type === "fix" ? "Fix" : "Rugalmas"}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label className="text-xs text-muted-foreground">Kezdés</Label>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button
+                          variant="outline"
+                          className={cn("w-full justify-start text-left font-normal h-11 rounded-lg", !startDate && "text-muted-foreground")}
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4 text-primary" />
+                          {startDate ? format(startDate, "yyyy.MM.dd.", { locale: hu }) : "Válassz dátumot"}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar mode="single" selected={startDate} onSelect={setStartDate} initialFocus className="p-3 pointer-events-auto" disabled={(date) => isWeekend(date)} />
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-xs text-muted-foreground">Befejezés</Label>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button
+                          variant="outline"
+                          className={cn("w-full justify-start text-left font-normal h-11 rounded-lg", !endDate && "text-muted-foreground")}
+                        >
+                          <CalendarIcon className="mr-2 h-4 w-4 text-primary" />
+                          {endDate ? format(endDate, "yyyy.MM.dd.", { locale: hu }) : "Válassz dátumot"}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar mode="single" selected={endDate} onSelect={setEndDate} initialFocus className="p-3 pointer-events-auto" disabled={(date) => isWeekend(date)} />
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+                </div>
+
+                {rentalDays > 0 && (
+                  <div className="flex items-center gap-2 rounded-xl bg-info/10 border border-info/20 px-4 py-2.5 text-sm text-info">
+                    <CalendarIconLucide className="h-4 w-4" />
+                    <span className="font-semibold">{rentalDays} nap</span>
+                    <span className="text-info/70">bérlési időszak</span>
+                    {dateType === "rugalmas" && (
+                      <Badge variant="outline" className="ml-auto text-[10px] border-info/30 text-info">± rugalmas</Badge>
+                    )}
+                  </div>
+                )}
               </div>
 
               <Separator />
 
-              {/* Extras */}
+              {/* 2. LAKÓAUTÓ / LAKÓKOCSI */}
+              <div className="space-y-3">
+                <Label className="text-sm font-semibold flex items-center gap-2">
+                  <Truck className="h-4 w-4 text-primary" />
+                  Lakóautó / Lakókocsi
+                </Label>
+                <div className="flex rounded-xl border border-border overflow-hidden text-sm shadow-sm">
+                  {(["all", "Lakóautó", "Lakókocsi"] as const).map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => { setCategory(cat); setSelectedVehicleId(""); }}
+                      className={cn(
+                        "flex-1 px-4 py-2.5 transition-all font-medium",
+                        category === cat
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-card text-muted-foreground hover:bg-secondary"
+                      )}
+                    >
+                      {cat === "all" ? "Összes" : cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <Separator />
+
+              {/* 3. KÖVETELMÉNYEK (collapsible) */}
+              <div className="space-y-3">
+                <button
+                  onClick={() => setShowRequirements(!showRequirements)}
+                  className="flex items-center justify-between w-full group"
+                >
+                  <Label className="text-sm font-semibold flex items-center gap-2 cursor-pointer">
+                    <Filter className="h-4 w-4 text-primary" />
+                    Követelmények
+                    <span className="text-[10px] text-muted-foreground font-normal ml-1">(Szűrők beállítása)</span>
+                  </Label>
+                  <ChevronDown className={cn("h-4 w-4 text-muted-foreground transition-transform", showRequirements && "rotate-180")} />
+                </button>
+
+                {showRequirements && (
+                  <div className="space-y-4 pt-1 animate-fade-in">
+                    {/* Ülőhely / Alvóhely */}
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-1.5">
+                        <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                          <Armchair className="h-3 w-3" /> Ülőhely
+                        </Label>
+                        <Input type="number" min={1} value={reqSeats} onChange={(e) => setReqSeats(e.target.value)} placeholder="min." className="h-9 rounded-lg text-sm" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                          <BedDouble className="h-3 w-3" /> Alvóhely
+                        </Label>
+                        <Input type="number" min={1} value={reqBeds} onChange={(e) => setReqBeds(e.target.value)} placeholder="min." className="h-9 rounded-lg text-sm" />
+                      </div>
+                    </div>
+
+                    {/* Kategória / Felszereltség */}
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-1.5">
+                        <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                          <Settings2 className="h-3 w-3" /> Kategória
+                        </Label>
+                        <select className="w-full h-9 rounded-lg border border-input bg-background px-3 text-sm text-foreground">
+                          <option value="">Összes</option>
+                          <option value="premium">Prémium</option>
+                          <option value="premium-plus">Prémium Plus</option>
+                          <option value="luxus">Luxus</option>
+                        </select>
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                          <Settings2 className="h-3 w-3" /> Felszereltség
+                        </Label>
+                        <select className="w-full h-9 rounded-lg border border-input bg-background px-3 text-sm text-foreground">
+                          <option value="">Összes</option>
+                          <option value="cab">Cab</option>
+                          <option value="felepitmeny">Felépítmény</option>
+                          <option value="integralt">Integrált</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    {/* Hossz / Szélesség / Súly */}
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="space-y-1.5">
+                        <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                          <Ruler className="h-3 w-3" /> Hossz (m)
+                        </Label>
+                        <Input type="number" step="0.1" placeholder="max." className="h-9 rounded-lg text-sm" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                          <Ruler className="h-3 w-3" /> Szélesség (m)
+                        </Label>
+                        <Input type="number" step="0.1" placeholder="max." className="h-9 rounded-lg text-sm" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                          <Weight className="h-3 w-3" /> Súly (kg)
+                        </Label>
+                        <Input type="number" placeholder="max." className="h-9 rounded-lg text-sm" />
+                      </div>
+                    </div>
+
+                    {/* Technikai felszereltség checkboxes */}
+                    <div className="space-y-1.5">
+                      <Label className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">Technikai felszereltség</Label>
+                      <div className="grid grid-cols-2 gap-1.5 pt-1">
+                        {[
+                          { id: "freshWater", label: "Tiszta víz tartály", icon: <Droplets className="h-3.5 w-3.5" />, checked: reqFreshWater, set: setReqFreshWater },
+                          { id: "wasteWater", label: "Szenny víz tartály", icon: <Droplets className="h-3.5 w-3.5" />, checked: reqWasteWater, set: setReqWasteWater },
+                          { id: "heating", label: "Fűtés rendszer", icon: <Thermometer className="h-3.5 w-3.5" />, checked: reqHeating, set: setReqHeating },
+                          { id: "gas", label: "Gáz rendszer", icon: <Flame className="h-3.5 w-3.5" />, checked: reqGasSystem, set: setReqGasSystem },
+                          { id: "hotWater", label: "Melegvíz rendszer", icon: <Thermometer className="h-3.5 w-3.5" />, checked: reqHotWater, set: setReqHotWater },
+                          { id: "garage", label: "Garázs", icon: <Warehouse className="h-3.5 w-3.5" />, checked: reqGarage, set: setReqGarage },
+                        ].map((item) => (
+                          <label
+                            key={item.id}
+                            className={cn(
+                              "flex items-center gap-2 rounded-lg border px-3 py-2 cursor-pointer transition-all text-sm",
+                              item.checked
+                                ? "border-primary/40 bg-primary/5"
+                                : "border-border hover:border-primary/20 hover:bg-secondary/50"
+                            )}
+                          >
+                            <Checkbox checked={item.checked} onCheckedChange={() => item.set(!item.checked)} />
+                            <span className="text-muted-foreground">{item.icon}</span>
+                            <span className="text-xs font-medium text-foreground">{item.label}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <Separator />
+
+              {/* 4. EXTRÁK */}
               <div className="space-y-4">
-                <Label className="text-sm font-semibold">Extrák & Kiegészítők</Label>
+                <Label className="text-sm font-semibold flex items-center gap-2">
+                  ✨ Extrák & Kiegészítők
+                </Label>
                 {rentalExtraCategories.map((cat) => (
                   <div key={cat.id} className="space-y-2">
                     <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{cat.name}</div>
@@ -269,24 +433,51 @@ export default function NewBooking() {
 
               <Separator />
 
-              {/* Notes */}
-              <div className="space-y-2">
-                <Label className="text-sm font-semibold">Megjegyzés</Label>
-                <Textarea
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Egyéb kérések, megjegyzések..."
-                  rows={3}
-                  className="rounded-lg text-sm"
-                />
+              {/* Ügyfél & Megjegyzés */}
+              <div className="space-y-3">
+                <div className="space-y-2">
+                  <Label className="text-sm font-semibold">Ügyfél neve <span className="text-destructive">*</span></Label>
+                  <Input
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="pl. Kovács Péter"
+                    className="h-11 rounded-lg text-sm"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label className="flex items-center gap-2 text-sm font-semibold">
+                    <Users className="h-4 w-4 text-primary" /> Utasok száma
+                  </Label>
+                  <Input
+                    type="number"
+                    min={1}
+                    max={8}
+                    value={passengers}
+                    onChange={(e) => setPassengers(e.target.value)}
+                    placeholder="pl. 4"
+                    className="h-11 rounded-lg text-sm"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-sm font-semibold">Megjegyzés</Label>
+                  <Textarea
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                    placeholder="Egyéb kérések, megjegyzések..."
+                    rows={3}
+                    className="rounded-lg text-sm"
+                  />
+                </div>
               </div>
 
               {/* Selected vehicle summary */}
               {selectedVehicle && (
                 <div className="rounded-xl border-2 border-primary/30 bg-primary/5 p-4 flex items-center gap-3">
-                  {selectedVehicle.image && (
+                  {selectedVehicle.vehicleImage && vehicleImageMap[selectedVehicle.vehicleImage] ? (
+                    <img src={vehicleImageMap[selectedVehicle.vehicleImage]} alt={selectedVehicle.name} className="h-12 w-16 object-contain rounded" />
+                  ) : selectedVehicle.image ? (
                     <img src={selectedVehicle.image} alt={selectedVehicle.name} className="h-10 w-14 object-contain rounded" />
-                  )}
+                  ) : null}
                   <div className="flex-1 min-w-0">
                     <div className="text-xs text-muted-foreground">Kiválasztott jármű</div>
                     <div className="font-bold text-sm text-foreground truncate">{selectedVehicle.name}</div>
@@ -302,7 +493,7 @@ export default function NewBooking() {
                   Mégse
                 </Button>
                 <Button
-                  className="flex-1 h-12 rounded-xl text-sm font-semibold bg-primary hover:bg-primary/90"
+                  className="flex-1 h-12 rounded-xl text-sm font-semibold"
                   onClick={handleSubmit}
                   disabled={!selectedVehicleId || !customerName || !startDate || !endDate}
                 >
@@ -315,41 +506,22 @@ export default function NewBooking() {
 
         {/* RIGHT: Vehicle list */}
         <div className="lg:col-span-5 lg:order-2 space-y-4">
-          {/* Category filter bar */}
-          <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-sm font-semibold text-foreground">Típus:</span>
-            <div className="flex rounded-xl border border-border overflow-hidden text-sm shadow-sm">
-              {(["all", "Lakóautó", "Lakókocsi"] as const).map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => { setCategory(cat); setSelectedVehicleId(""); }}
-                  className={cn(
-                    "px-4 py-2 transition-all font-medium",
-                    category === cat
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-card text-muted-foreground hover:bg-secondary"
-                  )}
-                >
-                  {cat === "all" ? "Összes" : cat}
-                </button>
-              ))}
-            </div>
-            {startDate && endDate && (
-              <div className="flex gap-2 ml-auto">
-                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-emerald-200 px-3 py-1">
-                  {availableCount} szabad
+          {/* Status badges */}
+          {startDate && endDate && (
+            <div className="flex gap-2">
+              <Badge variant="outline" className="bg-success/10 text-success border-success/20 px-3 py-1">
+                {availableCount} szabad
+              </Badge>
+              {unavailableCount > 0 && (
+                <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 px-3 py-1">
+                  {unavailableCount} foglalt
                 </Badge>
-                {unavailableCount > 0 && (
-                  <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 px-3 py-1">
-                    {unavailableCount} foglalt
-                  </Badge>
-                )}
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          )}
 
           {/* Vehicle cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {availableVehicles.map((vehicle) => {
               const isSelected = selectedVehicleId === vehicle.id;
               const Icon = vehicle.category === "Lakóautó" ? Truck : CaravanIcon;
