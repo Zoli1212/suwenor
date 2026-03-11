@@ -22,29 +22,46 @@ export interface RentalVehicle {
   beds?: number;
   seats?: number;
   year?: number;
+  // Technical specs
+  equipmentLevel?: "premium" | "premium-plus" | "luxus";
+  bodyType?: "cab" | "felepitmeny" | "integralt";
+  lengthM?: number;
+  widthM?: number;
+  weightKg?: number;
+  freshWater?: boolean;
+  wasteWater?: boolean;
+  heating?: boolean;
+  gasSystem?: boolean;
+  hotWater?: boolean;
+  garage?: boolean;
+  /** Whether there's a substitute vehicle of same model available */
+  hasSubstitute?: boolean;
+  /** Known issue flag */
+  hasIssue?: boolean;
+  issueNote?: string;
 }
 
 export const rentalVehicles: RentalVehicle[] = [
-  { id: "v1", name: "Knaus BoxLife 600", category: "Lakóautó", plate: "ABC-500", image: "/images/brands/knaus.png", vehicleImage: "knaus-boxlife", beds: 3, seats: 4, year: 2025 },
-  { id: "v2", name: "Knaus BoxLife 630", category: "Lakóautó", plate: "DEF-201", image: "/images/brands/knaus.png", vehicleImage: "knaus-boxlife", beds: 4, seats: 5, year: 2025 },
-  { id: "v3", name: "Knaus BoxLife 630", category: "Lakóautó", plate: "DEF-202", image: "/images/brands/knaus.png", vehicleImage: "knaus-boxlife", beds: 4, seats: 5, year: 2024 },
-  { id: "v4", name: "Weinsberg X-Cursion 500", category: "Lakóautó", plate: "GHI-330", image: "/images/brands/weinsberg.png", vehicleImage: "weinsberg-xcursion", beds: 4, seats: 5, year: 2025 },
-  { id: "v5", name: "Weinsberg X-Cursion 500", category: "Lakóautó", plate: "GHI-331", image: "/images/brands/weinsberg.png", vehicleImage: "weinsberg-xcursion", beds: 4, seats: 5, year: 2024 },
-  { id: "v6", name: "Sun Living S 70 SP", category: "Lakóautó", plate: "JKL-410", image: "/images/brands/sunliving.png", vehicleImage: "sunliving-s70", beds: 5, seats: 6, year: 2025 },
-  { id: "v7", name: "Sun Living S 70 SP", category: "Lakóautó", plate: "JKL-411", image: "/images/brands/sunliving.png", vehicleImage: "sunliving-s70", beds: 5, seats: 6, year: 2024 },
-  { id: "v8", name: "Chausson 35 First Line", category: "Lakóautó", plate: "STU-780", image: "/images/brands/chausson.png", vehicleImage: "chausson-firstline", beds: 5, seats: 6, year: 2025 },
-  { id: "v9", name: "Chausson 35 First Line", category: "Lakóautó", plate: "STU-781", image: "/images/brands/chausson.png", vehicleImage: "chausson-firstline", beds: 5, seats: 6, year: 2024 },
-  { id: "v10", name: "Knaus Van TI 650", category: "Lakóautó", plate: "KVT-100", image: "/images/brands/knaus.png", vehicleImage: "knaus-vanti", beds: 4, seats: 4, year: 2025 },
-  { id: "v11", name: "Knaus Van TI 650", category: "Lakóautó", plate: "KVT-101", image: "/images/brands/knaus.png", vehicleImage: "knaus-vanti", beds: 4, seats: 4, year: 2024 },
-  { id: "v12", name: "Knaus L!VE I 700", category: "Lakóautó", plate: "KLI-700", image: "/images/brands/knaus.png", vehicleImage: "knaus-live", beds: 6, seats: 6, year: 2025 },
-  { id: "v13", name: "Adria Altea 472 PK", category: "Lakókocsi", plate: "MNO-122", image: "/images/brands/adria.png", vehicleImage: "adria-altea", beds: 4, seats: 0, year: 2025 },
-  { id: "v14", name: "Adria Altea 472 PK", category: "Lakókocsi", plate: "MNO-123", image: "/images/brands/adria.png", vehicleImage: "adria-altea", beds: 4, seats: 0, year: 2024 },
-  { id: "v15", name: "Knaus Sport 400", category: "Lakókocsi", plate: "PQR-555", image: "/images/brands/knaus.png", vehicleImage: "knaus-sport", beds: 3, seats: 0, year: 2025 },
-  { id: "v16", name: "Knaus Sport 400", category: "Lakókocsi", plate: "PQR-556", image: "/images/brands/knaus.png", vehicleImage: "knaus-sport", beds: 3, seats: 0, year: 2024 },
-  { id: "v17", name: "Weinsberg Pepper 600", category: "Lakókocsi", plate: "VWX-900", image: "/images/brands/weinsberg.png", vehicleImage: "weinsberg-pepper", beds: 5, seats: 0, year: 2025 },
-  { id: "v18", name: "Weinsberg Pepper 600", category: "Lakókocsi", plate: "VWX-901", image: "/images/brands/weinsberg.png", vehicleImage: "weinsberg-pepper", beds: 5, seats: 0, year: 2024 },
-  { id: "v19", name: "Knaus Sport 500 UF", category: "Lakókocsi", plate: "KSU-500", image: "/images/brands/knaus.png", vehicleImage: "knaus-sport", beds: 4, seats: 0, year: 2025 },
-  { id: "v20", name: "Adria Aviva 360 DD", category: "Lakókocsi", plate: "AAV-360", image: "/images/brands/adria.png", vehicleImage: "adria-altea", beds: 3, seats: 0, year: 2024 },
+  { id: "v1", name: "Knaus BoxLife 600", category: "Lakóautó", plate: "ABC-500", image: "/images/brands/knaus.png", vehicleImage: "knaus-boxlife", beds: 3, seats: 4, year: 2025, equipmentLevel: "premium", bodyType: "cab", lengthM: 5.99, widthM: 2.05, weightKg: 3300, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: false },
+  { id: "v2", name: "Knaus BoxLife 630", category: "Lakóautó", plate: "DEF-201", image: "/images/brands/knaus.png", vehicleImage: "knaus-boxlife", beds: 4, seats: 5, year: 2025, equipmentLevel: "premium-plus", bodyType: "cab", lengthM: 6.36, widthM: 2.05, weightKg: 3500, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: false },
+  { id: "v3", name: "Knaus BoxLife 630", category: "Lakóautó", plate: "DEF-202", image: "/images/brands/knaus.png", vehicleImage: "knaus-boxlife", beds: 4, seats: 5, year: 2024, equipmentLevel: "premium", bodyType: "cab", lengthM: 6.36, widthM: 2.05, weightKg: 3500, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: false, garage: false },
+  { id: "v4", name: "Weinsberg X-Cursion 500", category: "Lakóautó", plate: "GHI-330", image: "/images/brands/weinsberg.png", vehicleImage: "weinsberg-xcursion", beds: 4, seats: 5, year: 2025, equipmentLevel: "premium", bodyType: "felepitmeny", lengthM: 5.99, widthM: 2.20, weightKg: 3200, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: false },
+  { id: "v5", name: "Weinsberg X-Cursion 500", category: "Lakóautó", plate: "GHI-331", image: "/images/brands/weinsberg.png", vehicleImage: "weinsberg-xcursion", beds: 4, seats: 5, year: 2024, equipmentLevel: "premium", bodyType: "felepitmeny", lengthM: 5.99, widthM: 2.20, weightKg: 3200, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: false, garage: false, hasIssue: true, issueNote: "Hűtő javítás alatt" },
+  { id: "v6", name: "Sun Living S 70 SP", category: "Lakóautó", plate: "JKL-410", image: "/images/brands/sunliving.png", vehicleImage: "sunliving-s70", beds: 5, seats: 6, year: 2025, equipmentLevel: "premium-plus", bodyType: "felepitmeny", lengthM: 6.99, widthM: 2.30, weightKg: 3500, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: true },
+  { id: "v7", name: "Sun Living S 70 SP", category: "Lakóautó", plate: "JKL-411", image: "/images/brands/sunliving.png", vehicleImage: "sunliving-s70", beds: 5, seats: 6, year: 2024, equipmentLevel: "premium", bodyType: "felepitmeny", lengthM: 6.99, widthM: 2.30, weightKg: 3500, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: true },
+  { id: "v8", name: "Chausson 35 First Line", category: "Lakóautó", plate: "STU-780", image: "/images/brands/chausson.png", vehicleImage: "chausson-firstline", beds: 5, seats: 6, year: 2025, equipmentLevel: "luxus", bodyType: "felepitmeny", lengthM: 6.99, widthM: 2.30, weightKg: 3600, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: true },
+  { id: "v9", name: "Chausson 35 First Line", category: "Lakóautó", plate: "STU-781", image: "/images/brands/chausson.png", vehicleImage: "chausson-firstline", beds: 5, seats: 6, year: 2024, equipmentLevel: "premium-plus", bodyType: "felepitmeny", lengthM: 6.99, widthM: 2.30, weightKg: 3600, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: true },
+  { id: "v10", name: "Knaus Van TI 650", category: "Lakóautó", plate: "KVT-100", image: "/images/brands/knaus.png", vehicleImage: "knaus-vanti", beds: 4, seats: 4, year: 2025, equipmentLevel: "luxus", bodyType: "integralt", lengthM: 6.56, widthM: 2.20, weightKg: 3800, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: true },
+  { id: "v11", name: "Knaus Van TI 650", category: "Lakóautó", plate: "KVT-101", image: "/images/brands/knaus.png", vehicleImage: "knaus-vanti", beds: 4, seats: 4, year: 2024, equipmentLevel: "premium-plus", bodyType: "integralt", lengthM: 6.56, widthM: 2.20, weightKg: 3800, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: true },
+  { id: "v12", name: "Knaus L!VE I 700", category: "Lakóautó", plate: "KLI-700", image: "/images/brands/knaus.png", vehicleImage: "knaus-live", beds: 6, seats: 6, year: 2025, equipmentLevel: "luxus", bodyType: "integralt", lengthM: 7.38, widthM: 2.30, weightKg: 4200, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: true },
+  { id: "v13", name: "Adria Altea 472 PK", category: "Lakókocsi", plate: "MNO-122", image: "/images/brands/adria.png", vehicleImage: "adria-altea", beds: 4, seats: 0, year: 2025, equipmentLevel: "premium", lengthM: 6.60, widthM: 2.30, weightKg: 1200, freshWater: true, wasteWater: false, heating: true, gasSystem: true, hotWater: false, garage: false },
+  { id: "v14", name: "Adria Altea 472 PK", category: "Lakókocsi", plate: "MNO-123", image: "/images/brands/adria.png", vehicleImage: "adria-altea", beds: 4, seats: 0, year: 2024, equipmentLevel: "premium", lengthM: 6.60, widthM: 2.30, weightKg: 1200, freshWater: true, wasteWater: false, heating: true, gasSystem: true, hotWater: false, garage: false },
+  { id: "v15", name: "Knaus Sport 400", category: "Lakókocsi", plate: "PQR-555", image: "/images/brands/knaus.png", vehicleImage: "knaus-sport", beds: 3, seats: 0, year: 2025, equipmentLevel: "premium", lengthM: 5.50, widthM: 2.10, weightKg: 1000, freshWater: true, wasteWater: false, heating: true, gasSystem: true, hotWater: false, garage: false },
+  { id: "v16", name: "Knaus Sport 400", category: "Lakókocsi", plate: "PQR-556", image: "/images/brands/knaus.png", vehicleImage: "knaus-sport", beds: 3, seats: 0, year: 2024, equipmentLevel: "premium", lengthM: 5.50, widthM: 2.10, weightKg: 1000, freshWater: true, wasteWater: false, heating: false, gasSystem: true, hotWater: false, garage: false },
+  { id: "v17", name: "Weinsberg Pepper 600", category: "Lakókocsi", plate: "VWX-900", image: "/images/brands/weinsberg.png", vehicleImage: "weinsberg-pepper", beds: 5, seats: 0, year: 2025, equipmentLevel: "premium-plus", lengthM: 7.20, widthM: 2.30, weightKg: 1400, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: false },
+  { id: "v18", name: "Weinsberg Pepper 600", category: "Lakókocsi", plate: "VWX-901", image: "/images/brands/weinsberg.png", vehicleImage: "weinsberg-pepper", beds: 5, seats: 0, year: 2024, equipmentLevel: "premium", lengthM: 7.20, widthM: 2.30, weightKg: 1400, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: false, garage: false },
+  { id: "v19", name: "Knaus Sport 500 UF", category: "Lakókocsi", plate: "KSU-500", image: "/images/brands/knaus.png", vehicleImage: "knaus-sport", beds: 4, seats: 0, year: 2025, equipmentLevel: "premium-plus", lengthM: 6.30, widthM: 2.20, weightKg: 1200, freshWater: true, wasteWater: true, heating: true, gasSystem: true, hotWater: true, garage: false },
+  { id: "v20", name: "Adria Aviva 360 DD", category: "Lakókocsi", plate: "AAV-360", image: "/images/brands/adria.png", vehicleImage: "adria-altea", beds: 3, seats: 0, year: 2024, equipmentLevel: "premium", lengthM: 5.80, widthM: 2.10, weightKg: 1050, freshWater: true, wasteWater: false, heating: true, gasSystem: true, hotWater: false, garage: false },
 ];
 
 export const rentalBookings: RentalBooking[] = [

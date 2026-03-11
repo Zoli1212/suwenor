@@ -89,34 +89,109 @@ export default function NewBooking() {
     return Math.max(differenceInDays(endDate, startDate) + 1, 0);
   }, [startDate, endDate]);
 
+  // Check if any requirement filters are active
+  const hasActiveFilters = reqSeats || reqBeds || reqFreshWater || reqWasteWater || reqHeating || reqGasSystem || reqHotWater || reqGarage;
+
   const availableVehicles = useMemo(() => {
     let vehicles = rentalVehicles;
     if (category !== "all") {
       vehicles = vehicles.filter((v) => v.category === category);
     }
+
     return vehicles.map((vehicle) => {
-      if (!startDate || !endDate) {
-        return { ...vehicle, available: true, conflict: null as string | null };
+      // Date-based availability
+      let dateAvailable = true;
+      let conflict: string | null = null;
+      if (startDate && endDate) {
+        const conflicts = rentalBookings.filter((b) => {
+          if (b.vehiclePlate !== vehicle.plate) return false;
+          if (b.status === "cancelled") return false;
+          const bStart = parseISO(b.startDate);
+          const bEnd = parseISO(b.endDate);
+          return bStart <= endDate && bEnd >= startDate;
+        });
+        dateAvailable = conflicts.length === 0;
+        conflict = conflicts.length > 0
+          ? `Foglalt: ${conflicts.map((c) => `${c.customerName} (${format(parseISO(c.startDate), "MM.dd.")} – ${format(parseISO(c.endDate), "MM.dd.")})`).join(", ")}`
+          : null;
       }
-      const conflicts = rentalBookings.filter((b) => {
-        if (b.vehiclePlate !== vehicle.plate) return false;
-        if (b.status === "cancelled") return false;
-        const bStart = parseISO(b.startDate);
-        const bEnd = parseISO(b.endDate);
-        return bStart <= endDate && bEnd >= startDate;
-      });
+
+      // Requirements matching
+      let reqMatch = true;
+      const mismatches: string[] = [];
+      if (reqSeats && vehicle.seats !== undefined && vehicle.seats < Number(reqSeats)) { reqMatch = false; mismatches.push(`Ülőhely: ${vehicle.seats} < ${reqSeats}`); }
+      if (reqBeds && vehicle.beds !== undefined && vehicle.beds < Number(reqBeds)) { reqMatch = false; mismatches.push(`Alvóhely: ${vehicle.beds} < ${reqBeds}`); }
+      if (reqFreshWater && !vehicle.freshWater) { reqMatch = false; mismatches.push("Nincs tiszta víz tartály"); }
+      if (reqWasteWater && !vehicle.wasteWater) { reqMatch = false; mismatches.push("Nincs szenny víz tartály"); }
+      if (reqHeating && !vehicle.heating) { reqMatch = false; mismatches.push("Nincs fűtés"); }
+      if (reqGasSystem && !vehicle.gasSystem) { reqMatch = false; mismatches.push("Nincs gáz rendszer"); }
+      if (reqHotWater && !vehicle.hotWater) { reqMatch = false; mismatches.push("Nincs melegvíz"); }
+      if (reqGarage && !vehicle.garage) { reqMatch = false; mismatches.push("Nincs garázs"); }
+
+      // Determine status color:
+      // 🟢 green = available + matches requirements (or has substitute of same model)
+      // 🟠 orange = available + matches but no substitute vehicle
+      // 🔴 red = not available (date conflict) or has issue or doesn't match requirements
+      let statusColor: "green" | "orange" | "red" = "green";
+      let statusNote = "";
+
+      if (vehicle.hasIssue) {
+        statusColor = "red";
+        statusNote = vehicle.issueNote || "Probléma van az járművel";
+      } else if (!dateAvailable) {
+        statusColor = "red";
+        statusNote = conflict || "Foglalt";
+      } else if (!reqMatch && hasActiveFilters) {
+        statusColor = "red";
+        statusNote = mismatches.join(", ");
+      } else {
+        // Check if there's a substitute (another vehicle of same name that's also available)
+        const sameModelVehicles = rentalVehicles.filter(
+          (v) => v.name === vehicle.name && v.id !== vehicle.id
+        );
+        const hasAvailableSubstitute = sameModelVehicles.some((v) => {
+          if (startDate && endDate) {
+            const subConflicts = rentalBookings.filter((b) => {
+              if (b.vehiclePlate !== v.plate) return false;
+              if (b.status === "cancelled") return false;
+              const bStart = parseISO(b.startDate);
+              const bEnd = parseISO(b.endDate);
+              return bStart <= endDate && bEnd >= startDate;
+            });
+            return subConflicts.length === 0 && !v.hasIssue;
+          }
+          return !v.hasIssue;
+        });
+
+        if (hasAvailableSubstitute) {
+          statusColor = "green";
+          statusNote = "Van helyettesítő jármű";
+        } else {
+          statusColor = "orange";
+          statusNote = "Nincs helyettesítő";
+        }
+      }
+
       return {
         ...vehicle,
-        available: conflicts.length === 0,
-        conflict: conflicts.length > 0
-          ? `Foglalt: ${conflicts.map((c) => `${c.customerName} (${format(parseISO(c.startDate), "MM.dd.")} – ${format(parseISO(c.endDate), "MM.dd.")})`).join(", ")}`
-          : null,
+        available: dateAvailable && reqMatch && !vehicle.hasIssue,
+        conflict,
+        statusColor,
+        statusNote,
+        mismatches,
       };
     });
-  }, [category, startDate, endDate]);
+  }, [category, startDate, endDate, reqSeats, reqBeds, reqFreshWater, reqWasteWater, reqHeating, reqGasSystem, reqHotWater, reqGarage, hasActiveFilters]);
 
-  const availableCount = availableVehicles.filter((v) => v.available).length;
-  const unavailableCount = availableVehicles.filter((v) => !v.available).length;
+  // Sort: green first, orange second, red last
+  const sortedVehicles = useMemo(() => {
+    const order = { green: 0, orange: 1, red: 2 };
+    return [...availableVehicles].sort((a, b) => order[a.statusColor] - order[b.statusColor]);
+  }, [availableVehicles]);
+
+  const greenCount = availableVehicles.filter((v) => v.statusColor === "green").length;
+  const orangeCount = availableVehicles.filter((v) => v.statusColor === "orange").length;
+  const redCount = availableVehicles.filter((v) => v.statusColor === "red").length;
 
   const toggleExtra = (id: string) => {
     setSelectedExtras((prev) =>
@@ -507,44 +582,62 @@ export default function NewBooking() {
         {/* RIGHT: Vehicle list */}
         <div className="lg:col-span-5 lg:order-2 space-y-4">
           {/* Status badges */}
-          {startDate && endDate && (
-            <div className="flex gap-2">
-              <Badge variant="outline" className="bg-success/10 text-success border-success/20 px-3 py-1">
-                {availableCount} szabad
+          {/* Status badges */}
+          <div className="flex gap-2 flex-wrap">
+            <Badge variant="outline" className="bg-success/10 text-success border-success/20 px-3 py-1">
+              🟢 {greenCount} elérhető
+            </Badge>
+            {orangeCount > 0 && (
+              <Badge variant="outline" className="bg-warning/10 text-warning border-warning/20 px-3 py-1">
+                🟠 {orangeCount} nincs helyettesítő
               </Badge>
-              {unavailableCount > 0 && (
-                <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 px-3 py-1">
-                  {unavailableCount} foglalt
-                </Badge>
-              )}
-            </div>
-          )}
+            )}
+            {redCount > 0 && (
+              <Badge variant="outline" className="bg-destructive/10 text-destructive border-destructive/20 px-3 py-1">
+                🔴 {redCount} nem elérhető
+              </Badge>
+            )}
+          </div>
 
           {/* Vehicle cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {availableVehicles.map((vehicle) => {
+            {sortedVehicles.map((vehicle) => {
               const isSelected = selectedVehicleId === vehicle.id;
               const Icon = vehicle.category === "Lakóautó" ? Truck : CaravanIcon;
+
+              const borderColorClass = vehicle.statusColor === "green"
+                ? "border-success ring-success/20"
+                : vehicle.statusColor === "orange"
+                  ? "border-warning ring-warning/20"
+                  : "border-destructive ring-destructive/20";
+
+              const statusDot = vehicle.statusColor === "green" ? "🟢" : vehicle.statusColor === "orange" ? "🟠" : "🔴";
 
               return (
                 <button
                   key={vehicle.id}
                   onClick={() => vehicle.available && setSelectedVehicleId(vehicle.id)}
-                  disabled={!vehicle.available}
+                  disabled={vehicle.statusColor === "red"}
                   className={cn(
-                    "relative rounded-2xl border p-0 text-left transition-all overflow-hidden group",
+                    "relative rounded-2xl border-2 p-0 text-left transition-all overflow-hidden group",
                     "hover:shadow-lg hover:-translate-y-0.5",
                     isSelected
                       ? "border-primary bg-card ring-2 ring-primary/30 shadow-lg"
-                      : vehicle.available
-                        ? "border-border bg-card hover:border-primary/40"
-                        : "border-border bg-muted/40 opacity-50 cursor-not-allowed"
+                      : borderColorClass,
+                    vehicle.statusColor === "red" && "opacity-60 cursor-not-allowed"
                   )}
                 >
                   {/* Selection indicator */}
                   {isSelected && (
                     <div className="absolute top-3 right-3 z-10 h-7 w-7 rounded-full bg-primary flex items-center justify-center shadow-md">
                       <Check className="h-4 w-4 text-primary-foreground" />
+                    </div>
+                  )}
+
+                  {/* Status dot */}
+                  {!isSelected && (
+                    <div className="absolute top-3 right-3 z-10 text-sm">
+                      {statusDot}
                     </div>
                   )}
 
@@ -591,10 +684,16 @@ export default function NewBooking() {
                       )}
                     </div>
 
-                    {vehicle.conflict && (
-                      <div className="flex items-start gap-1.5 text-[11px] text-destructive bg-destructive/5 rounded-lg px-2 py-1.5">
+                    {/* Status note */}
+                    {vehicle.statusNote && (
+                      <div className={cn(
+                        "flex items-start gap-1.5 text-[11px] rounded-lg px-2 py-1.5",
+                        vehicle.statusColor === "green" && "text-success bg-success/5",
+                        vehicle.statusColor === "orange" && "text-warning bg-warning/5",
+                        vehicle.statusColor === "red" && "text-destructive bg-destructive/5",
+                      )}>
                         <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-                        <span className="leading-tight">{vehicle.conflict}</span>
+                        <span className="leading-tight">{vehicle.statusNote}</span>
                       </div>
                     )}
                   </div>
