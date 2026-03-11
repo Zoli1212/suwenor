@@ -140,6 +140,118 @@ export type Database = {
         }
         Relationships: []
       }
+      inspection_damages: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          inspection_id: string
+          photos: string[] | null
+          severity: string
+          zone: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          inspection_id: string
+          photos?: string[] | null
+          severity?: string
+          zone: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          inspection_id?: string
+          photos?: string[] | null
+          severity?: string
+          zone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inspection_damages_inspection_id_fkey"
+            columns: ["inspection_id"]
+            isOneToOne: false
+            referencedRelation: "inspections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      inspections: {
+        Row: {
+          accessories: Json | null
+          battery_level: number | null
+          created_at: string
+          customer_name: string
+          fuel_level: number | null
+          gas_level: number | null
+          id: string
+          inspection_date: string
+          km_reading: number | null
+          linked_inspection_id: string | null
+          notes: string | null
+          signature_data: string | null
+          status: string
+          tire_pressure: Json | null
+          type: string
+          updated_at: string
+          vehicle_name: string
+          vehicle_plate: string
+          water_level: number | null
+        }
+        Insert: {
+          accessories?: Json | null
+          battery_level?: number | null
+          created_at?: string
+          customer_name: string
+          fuel_level?: number | null
+          gas_level?: number | null
+          id?: string
+          inspection_date?: string
+          km_reading?: number | null
+          linked_inspection_id?: string | null
+          notes?: string | null
+          signature_data?: string | null
+          status?: string
+          tire_pressure?: Json | null
+          type?: string
+          updated_at?: string
+          vehicle_name: string
+          vehicle_plate?: string
+          water_level?: number | null
+        }
+        Update: {
+          accessories?: Json | null
+          battery_level?: number | null
+          created_at?: string
+          customer_name?: string
+          fuel_level?: number | null
+          gas_level?: number | null
+          id?: string
+          inspection_date?: string
+          km_reading?: number | null
+          linked_inspection_id?: string | null
+          notes?: string | null
+          signature_data?: string | null
+          status?: string
+          tire_pressure?: Json | null
+          type?: string
+          updated_at?: string
+          vehicle_name?: string
+          vehicle_plate?: string
+          water_level?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inspections_linked_inspection_id_fkey"
+            columns: ["linked_inspection_id"]
+            isOneToOne: false
+            referencedRelation: "inspections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       quotes: {
         Row: {
           created_at: string
