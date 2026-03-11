@@ -15,6 +15,29 @@ import {
   Calendar as CalendarIconLucide,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+// Vehicle images
+import knausBoxlife from "@/assets/vehicles/knaus-boxlife.png";
+import weinsbergXcursion from "@/assets/vehicles/weinsberg-xcursion.png";
+import sunlivingS70 from "@/assets/vehicles/sunliving-s70.png";
+import chaussonFirstline from "@/assets/vehicles/chausson-firstline.png";
+import knausVanti from "@/assets/vehicles/knaus-vanti.png";
+import knausLive from "@/assets/vehicles/knaus-live.png";
+import adriaAltea from "@/assets/vehicles/adria-altea.png";
+import knausSport from "@/assets/vehicles/knaus-sport.png";
+import weinsbergPepper from "@/assets/vehicles/weinsberg-pepper.png";
+
+const vehicleImageMap: Record<string, string> = {
+  "knaus-boxlife": knausBoxlife,
+  "weinsberg-xcursion": weinsbergXcursion,
+  "sunliving-s70": sunlivingS70,
+  "chausson-firstline": chaussonFirstline,
+  "knaus-vanti": knausVanti,
+  "knaus-live": knausLive,
+  "adria-altea": adriaAltea,
+  "knaus-sport": knausSport,
+  "weinsberg-pepper": weinsbergPepper,
+};
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
