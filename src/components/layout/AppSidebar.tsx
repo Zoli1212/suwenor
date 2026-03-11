@@ -5,6 +5,7 @@ import {
   FileText,
   FileSignature,
   ClipboardList,
+  ClipboardCheck,
   AlertTriangle,
   Package,
   BarChart3,
@@ -35,6 +36,7 @@ const navGroups = [
     label: "Bérlés",
     items: [
       { to: "/berles", icon: Calendar, label: "Foglalások" },
+      { to: "/atadas-atvetel", icon: ClipboardCheck, label: "Átadás-átvétel" },
       { to: "/flotta", icon: Truck, label: "Flotta" },
     ],
   },
