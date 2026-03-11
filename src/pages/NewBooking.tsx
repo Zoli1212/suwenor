@@ -601,29 +601,43 @@ export default function NewBooking() {
 
           {/* Vehicle cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {availableVehicles.map((vehicle) => {
+            {sortedVehicles.map((vehicle) => {
               const isSelected = selectedVehicleId === vehicle.id;
               const Icon = vehicle.category === "Lakóautó" ? Truck : CaravanIcon;
+
+              const borderColorClass = vehicle.statusColor === "green"
+                ? "border-success ring-success/20"
+                : vehicle.statusColor === "orange"
+                  ? "border-warning ring-warning/20"
+                  : "border-destructive ring-destructive/20";
+
+              const statusDot = vehicle.statusColor === "green" ? "🟢" : vehicle.statusColor === "orange" ? "🟠" : "🔴";
 
               return (
                 <button
                   key={vehicle.id}
                   onClick={() => vehicle.available && setSelectedVehicleId(vehicle.id)}
-                  disabled={!vehicle.available}
+                  disabled={vehicle.statusColor === "red"}
                   className={cn(
-                    "relative rounded-2xl border p-0 text-left transition-all overflow-hidden group",
+                    "relative rounded-2xl border-2 p-0 text-left transition-all overflow-hidden group",
                     "hover:shadow-lg hover:-translate-y-0.5",
                     isSelected
                       ? "border-primary bg-card ring-2 ring-primary/30 shadow-lg"
-                      : vehicle.available
-                        ? "border-border bg-card hover:border-primary/40"
-                        : "border-border bg-muted/40 opacity-50 cursor-not-allowed"
+                      : borderColorClass,
+                    vehicle.statusColor === "red" && "opacity-60 cursor-not-allowed"
                   )}
                 >
                   {/* Selection indicator */}
                   {isSelected && (
                     <div className="absolute top-3 right-3 z-10 h-7 w-7 rounded-full bg-primary flex items-center justify-center shadow-md">
                       <Check className="h-4 w-4 text-primary-foreground" />
+                    </div>
+                  )}
+
+                  {/* Status dot */}
+                  {!isSelected && (
+                    <div className="absolute top-3 right-3 z-10 text-sm">
+                      {statusDot}
                     </div>
                   )}
 
@@ -670,10 +684,16 @@ export default function NewBooking() {
                       )}
                     </div>
 
-                    {vehicle.conflict && (
-                      <div className="flex items-start gap-1.5 text-[11px] text-destructive bg-destructive/5 rounded-lg px-2 py-1.5">
+                    {/* Status note */}
+                    {vehicle.statusNote && (
+                      <div className={cn(
+                        "flex items-start gap-1.5 text-[11px] rounded-lg px-2 py-1.5",
+                        vehicle.statusColor === "green" && "text-success bg-success/5",
+                        vehicle.statusColor === "orange" && "text-warning bg-warning/5",
+                        vehicle.statusColor === "red" && "text-destructive bg-destructive/5",
+                      )}>
                         <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-                        <span className="leading-tight">{vehicle.conflict}</span>
+                        <span className="leading-tight">{vehicle.statusNote}</span>
                       </div>
                     )}
                   </div>
