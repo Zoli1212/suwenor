@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function VehicleQRCode({ vehicle, baseUrl }: Props) {
-  const url = `${baseUrl || window.location.origin}/berlo/${vehicle.id}`;
+  const url = `${baseUrl || "https://synergysync-hub.lovable.app"}/berlo/${vehicle.id}`;
 
   const handleDownload = () => {
     const svg = document.getElementById(`qr-${vehicle.id}`)?.querySelector("svg");
