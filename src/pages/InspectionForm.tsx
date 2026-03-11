@@ -255,6 +255,7 @@ export default function InspectionForm() {
 
     const inspectionPayload = {
       type: isReturn ? "return" : "handover",
+      inspection_date: new Date(inspectionDateTime).toISOString(),
       vehicle_name: selectedVehicle.name,
       vehicle_plate: selectedVehicle.plate,
       customer_name: customerName,
