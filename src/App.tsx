@@ -52,6 +52,7 @@ const App = () => (
             <Route path="/riportok" element={<Reports />} />
             <Route path="/beallitasok" element={<SettingsPage />} />
           </Route>
+          <Route path="/berlo/:vehicleId" element={<RenterApp />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
