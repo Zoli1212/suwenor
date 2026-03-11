@@ -5,6 +5,7 @@ import {
   FileText,
   FileSignature,
   ClipboardList,
+  ClipboardCheck,
   AlertTriangle,
   Package,
   BarChart3,
