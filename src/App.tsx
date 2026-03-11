@@ -21,6 +21,7 @@ import NewBooking from "./pages/NewBooking";
 import Inspection from "./pages/Inspection";
 import InspectionForm from "./pages/InspectionForm";
 import InspectionView from "./pages/InspectionView";
+import RenterApp from "./pages/RenterApp";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -51,6 +52,7 @@ const App = () => (
             <Route path="/riportok" element={<Reports />} />
             <Route path="/beallitasok" element={<SettingsPage />} />
           </Route>
+          <Route path="/berlo/:vehicleId" element={<RenterApp />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

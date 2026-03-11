@@ -1,1 +1,4 @@
 project_id = "skilzihwrjrtsodjoymi"
+
+[functions.renter-chat]
+verify_jwt = false
