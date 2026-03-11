@@ -15,6 +15,29 @@ import {
   Calendar as CalendarIconLucide,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+// Vehicle images
+import knausBoxlife from "@/assets/vehicles/knaus-boxlife.png";
+import weinsbergXcursion from "@/assets/vehicles/weinsberg-xcursion.png";
+import sunlivingS70 from "@/assets/vehicles/sunliving-s70.png";
+import chaussonFirstline from "@/assets/vehicles/chausson-firstline.png";
+import knausVanti from "@/assets/vehicles/knaus-vanti.png";
+import knausLive from "@/assets/vehicles/knaus-live.png";
+import adriaAltea from "@/assets/vehicles/adria-altea.png";
+import knausSport from "@/assets/vehicles/knaus-sport.png";
+import weinsbergPepper from "@/assets/vehicles/weinsberg-pepper.png";
+
+const vehicleImageMap: Record<string, string> = {
+  "knaus-boxlife": knausBoxlife,
+  "weinsberg-xcursion": weinsbergXcursion,
+  "sunliving-s70": sunlivingS70,
+  "chausson-firstline": chaussonFirstline,
+  "knaus-vanti": knausVanti,
+  "knaus-live": knausLive,
+  "adria-altea": adriaAltea,
+  "knaus-sport": knausSport,
+  "weinsberg-pepper": weinsbergPepper,
+};
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -355,10 +378,16 @@ export default function NewBooking() {
 
                   {/* Image area */}
                   <div className={cn(
-                    "h-20 flex items-center justify-center px-4 transition-colors",
+                    "h-24 flex items-center justify-center px-4 transition-colors",
                     isSelected ? "bg-primary/5" : "bg-secondary/50 group-hover:bg-primary/5"
                   )}>
-                    {vehicle.image ? (
+                    {vehicle.vehicleImage && vehicleImageMap[vehicle.vehicleImage] ? (
+                      <img
+                        src={vehicleImageMap[vehicle.vehicleImage]}
+                        alt={vehicle.name}
+                        className="h-20 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+                      />
+                    ) : vehicle.image ? (
                       <img
                         src={vehicle.image}
                         alt={vehicle.name}
