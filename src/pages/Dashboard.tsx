@@ -72,7 +72,7 @@ export default function Dashboard() {
   const kpiCards = kpiMap[viewMode];
 
   // Recent activities per view
-  const recentActivitiesMap: Record<ViewMode, typeof recentAll> = (() => {
+  const recentActivitiesMap = (() => {
     const recentAll = [
       ...quotes.slice(0, 3).map((q) => ({ id: `q-${q.id}`, text: `Ajánlat – ${q.customer_name}, ${q.vehicle}`, time: q.quote_date, status: q.status })),
       ...contracts.slice(0, 3).map((c) => ({ id: `c-${c.id}`, text: `Szerződés – ${c.customer_name}, ${c.vehicle}`, time: c.contract_date, status: c.status })),
