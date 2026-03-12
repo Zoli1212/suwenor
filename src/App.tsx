@@ -17,6 +17,7 @@ import Fleet from "./pages/Fleet";
 import QRCodes from "./pages/QRCodes";
 import Inventory from "./pages/Inventory";
 import Reports from "./pages/Reports";
+import Webshop from "./pages/Webshop";
 import SettingsPage from "./pages/SettingsPage";
 import NewBooking from "./pages/NewBooking";
 import Inspection from "./pages/Inspection";
@@ -50,6 +51,7 @@ const App = () => (
             <Route path="/atadas-atvetel/:id" element={<InspectionView />} />
             <Route path="/flotta" element={<Fleet />} />
             <Route path="/qr-kodok" element={<QRCodes />} />
+            <Route path="/webshop" element={<Webshop />} />
             <Route path="/raktar" element={<Inventory />} />
             <Route path="/riportok" element={<Reports />} />
             <Route path="/beallitasok" element={<SettingsPage />} />

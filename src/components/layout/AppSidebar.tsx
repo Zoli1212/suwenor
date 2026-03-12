@@ -45,6 +45,7 @@ const navGroups = [
   {
     label: "Webshop",
     items: [
+      { to: "/webshop", icon: Package, label: "Webshop" },
     ],
   },
   {
