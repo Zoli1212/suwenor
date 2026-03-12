@@ -49,6 +49,7 @@ const App = () => (
             <Route path="/atadas-atvetel/uj" element={<InspectionForm />} />
             <Route path="/atadas-atvetel/:id" element={<InspectionView />} />
             <Route path="/flotta" element={<Fleet />} />
+            <Route path="/qr-kodok" element={<QRCodes />} />
             <Route path="/raktar" element={<Inventory />} />
             <Route path="/riportok" element={<Reports />} />
             <Route path="/beallitasok" element={<SettingsPage />} />

@@ -39,6 +39,7 @@ const navGroups = [
       { to: "/berles", icon: Calendar, label: "Foglalások" },
       { to: "/atadas-atvetel", icon: ClipboardCheck, label: "Átadás-átvétel" },
       { to: "/flotta", icon: Truck, label: "Flotta" },
+      { to: "/qr-kodok", icon: QrCode, label: "QR kódok" },
     ],
   },
   {
