@@ -14,6 +14,7 @@ import WorkOrders from "./pages/WorkOrders";
 import Changes from "./pages/Changes";
 import Rentals from "./pages/Rentals";
 import Fleet from "./pages/Fleet";
+import QRCodes from "./pages/QRCodes";
 import Inventory from "./pages/Inventory";
 import Reports from "./pages/Reports";
 import SettingsPage from "./pages/SettingsPage";
