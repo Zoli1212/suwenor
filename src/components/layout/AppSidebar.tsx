@@ -12,6 +12,7 @@ import {
   Calendar,
   Settings,
   Truck,
+  QrCode,
   X,
 } from "lucide-react";
 
