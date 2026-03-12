@@ -213,7 +213,7 @@ export default function Dashboard() {
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <sidePanelConfig[viewMode].icon size={16} className="text-muted-foreground" />
+              {(() => { const Icon = sidePanelConfig[viewMode].icon; return <Icon size={16} className="text-muted-foreground" />; })()}
               {sidePanelConfig[viewMode].title}
             </CardTitle>
           </CardHeader>
