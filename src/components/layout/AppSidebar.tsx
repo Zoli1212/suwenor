@@ -43,6 +43,11 @@ const navGroups = [
     ],
   },
   {
+    label: "Webshop",
+    items: [
+    ],
+  },
+  {
     label: "Műhely",
     items: [
       { to: "/munkalapok", icon: ClipboardList, label: "Munkalapok" },
@@ -50,9 +55,14 @@ const navGroups = [
     ],
   },
   {
-    label: "Raktár & Pénzügy",
+    label: "Raktár",
     items: [
       { to: "/raktar", icon: Package, label: "Raktár" },
+    ],
+  },
+  {
+    label: "Pénzügy",
+    items: [
       { to: "/riportok", icon: BarChart3, label: "Riportok" },
     ],
   },
