@@ -17,6 +17,7 @@ import Fleet from "./pages/Fleet";
 import QRCodes from "./pages/QRCodes";
 import Inventory from "./pages/Inventory";
 import Reports from "./pages/Reports";
+import Webshop from "./pages/Webshop";
 import SettingsPage from "./pages/SettingsPage";
 import NewBooking from "./pages/NewBooking";
 import Inspection from "./pages/Inspection";
