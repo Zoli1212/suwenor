@@ -75,7 +75,13 @@ export default function RentalCalendar() {
   const [bookings, setBookings] = useState<RentalBooking[]>(initialBookings);
   const [selectedBooking, setSelectedBooking] = useState<RentalBooking | null>(null);
   const [filterCategory, setFilterCategory] = useState<string>("all");
+  const [filterPlate, setFilterPlate] = useState<string>("all");
+  const [filterCustomer, setFilterCustomer] = useState<string>("all");
+  const [filterStatus, setFilterStatus] = useState<string>("all");
 
+  // Unique values for filters
+  const uniquePlates = useMemo(() => [...new Set(bookings.map((b) => b.vehiclePlate))].sort(), [bookings]);
+  const uniqueCustomers = useMemo(() => [...new Set(bookings.map((b) => b.customerName))].sort(), [bookings]);
   const days = useMemo(() => {
     if (viewMode === "day") {
       return eachDayOfInterval({ start: subDays(currentDate, 1), end: addDays(currentDate, 5) });
