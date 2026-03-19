@@ -74,6 +74,7 @@ export default function RentalCalendar() {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [bookings, setBookings] = useState<RentalBooking[]>(initialBookings);
   const [selectedBooking, setSelectedBooking] = useState<RentalBooking | null>(null);
+  const [showFilters, setShowFilters] = useState(false);
   const [filterCategory, setFilterCategory] = useState<string>("all");
   const [filterPlate, setFilterPlate] = useState<string>("all");
   const [filterCustomer, setFilterCustomer] = useState<string>("all");
