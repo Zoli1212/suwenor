@@ -164,70 +164,118 @@ export default function RentalCalendar() {
 
   return (
     <div className="space-y-4">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <div className="flex rounded-lg border border-border overflow-hidden text-sm">
-            {["all", "Lakóautó", "Lakókocsi"].map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setFilterCategory(cat)}
-                className={cn(
-                  "px-3 py-1.5 transition-colors",
-                  filterCategory === cat
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-card text-muted-foreground hover:bg-secondary"
-                )}
-              >
-                {cat === "all" ? "Összes" : cat}
-              </button>
-            ))}
-          </div>
+      {/* Filters row */}
+      <div className="flex flex-wrap items-center gap-2">
+        <div className="flex rounded-lg border border-border overflow-hidden text-sm">
+          {["all", "Lakóautó", "Lakókocsi"].map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setFilterCategory(cat)}
+              className={cn(
+                "px-3 py-1.5 transition-colors",
+                filterCategory === cat
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-card text-muted-foreground hover:bg-secondary"
+              )}
+            >
+              {cat === "all" ? "Összes" : cat}
+            </button>
+          ))}
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1">
-            <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => navigate(-1)}>
-              <ChevronLeft className="h-4 w-4" />
-            </Button>
-            <Button variant="ghost" size="sm" className="text-xs h-8 px-2" onClick={goToday}>Ma</Button>
-            <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => navigate(1)}>
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-          </div>
-
-          <span className="text-sm font-semibold text-foreground min-w-[160px] text-center">{headerLabel}</span>
-
-          <div className="flex rounded-lg border border-border overflow-hidden">
-            {([
-              { mode: "day" as ViewMode, icon: CalendarDays, label: "Napi" },
-              { mode: "week" as ViewMode, icon: CalendarRange, label: "Heti" },
-              { mode: "month" as ViewMode, icon: CalendarIcon, label: "Havi" },
-            ]).map(({ mode, icon: Icon, label }) => (
-              <Tooltip key={mode}>
-                <TooltipTrigger asChild>
-                  <button
-                    onClick={() => setViewMode(mode)}
-                    className={cn(
-                      "p-1.5 transition-colors",
-                      viewMode === mode
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-card text-muted-foreground hover:bg-secondary"
-                    )}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </button>
-                </TooltipTrigger>
-                <TooltipContent>{label}</TooltipContent>
-              </Tooltip>
+        <Select value={filterPlate} onValueChange={setFilterPlate}>
+          <SelectTrigger className="h-8 w-[150px] text-xs">
+            <SelectValue placeholder="Rendszám" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Összes rendszám</SelectItem>
+            {uniquePlates.map((plate) => (
+              <SelectItem key={plate} value={plate}>{plate}</SelectItem>
             ))}
-          </div>
+          </SelectContent>
+        </Select>
 
-          <Button size="sm" className="h-8 gap-1" onClick={() => router("/berles/uj")}>
-            <Plus className="h-4 w-4" />
-            Foglalás
+        <Select value={filterCustomer} onValueChange={setFilterCustomer}>
+          <SelectTrigger className="h-8 w-[170px] text-xs">
+            <SelectValue placeholder="Partner" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Összes partner</SelectItem>
+            {uniqueCustomers.map((name) => (
+              <SelectItem key={name} value={name}>{name}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        <Select value={filterStatus} onValueChange={setFilterStatus}>
+          <SelectTrigger className="h-8 w-[150px] text-xs">
+            <SelectValue placeholder="Státusz" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Összes státusz</SelectItem>
+            <SelectItem value="confirmed">Megerősített</SelectItem>
+            <SelectItem value="pending">Függő</SelectItem>
+            <SelectItem value="in-progress">Aktív</SelectItem>
+            <SelectItem value="completed">Befejezett</SelectItem>
+            <SelectItem value="cancelled">Lemondott</SelectItem>
+          </SelectContent>
+        </Select>
+
+        {(filterPlate !== "all" || filterCustomer !== "all" || filterStatus !== "all") && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-8 text-xs text-muted-foreground"
+            onClick={() => { setFilterPlate("all"); setFilterCustomer("all"); setFilterStatus("all"); }}
+          >
+            Szűrők törlése
+          </Button>
+        )}
+      </div>
+
+      {/* Navigation header */}
+      <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center gap-1">
+          <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => navigate(-1)}>
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+          <Button variant="ghost" size="sm" className="text-xs h-8 px-2" onClick={goToday}>Ma</Button>
+          <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => navigate(1)}>
+            <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
+
+        <span className="text-sm font-semibold text-foreground min-w-[160px] text-center">{headerLabel}</span>
+
+        <div className="flex rounded-lg border border-border overflow-hidden">
+          {([
+            { mode: "day" as ViewMode, icon: CalendarDays, label: "Napi" },
+            { mode: "week" as ViewMode, icon: CalendarRange, label: "Heti" },
+            { mode: "month" as ViewMode, icon: CalendarIcon, label: "Havi" },
+          ]).map(({ mode, icon: Icon, label }) => (
+            <Tooltip key={mode}>
+              <TooltipTrigger asChild>
+                <button
+                  onClick={() => setViewMode(mode)}
+                  className={cn(
+                    "p-1.5 transition-colors",
+                    viewMode === mode
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-card text-muted-foreground hover:bg-secondary"
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent>{label}</TooltipContent>
+            </Tooltip>
+          ))}
+        </div>
+
+        <Button size="sm" className="h-8 gap-1" onClick={() => router("/berles/uj")}>
+          <Plus className="h-4 w-4" />
+          Foglalás
+        </Button>
       </div>
 
       {/* Calendar Grid */}
