@@ -112,8 +112,17 @@ export default function RentalCalendar() {
     if (filterCategory !== "all") {
       filtered = filtered.filter((b) => b.vehicleCategory === filterCategory);
     }
+    if (filterPlate !== "all") {
+      filtered = filtered.filter((b) => b.vehiclePlate === filterPlate);
+    }
+    if (filterCustomer !== "all") {
+      filtered = filtered.filter((b) => b.customerName === filterCustomer);
+    }
+    if (filterStatus !== "all") {
+      filtered = filtered.filter((b) => b.status === filterStatus);
+    }
     return filtered;
-  }, [bookings, days, filterCategory]);
+  }, [bookings, days, filterCategory, filterPlate, filterCustomer, filterStatus]);
 
   const rows = useMemo(() => layoutBookings(visibleBookings), [visibleBookings]);
 
