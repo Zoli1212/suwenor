@@ -19,7 +19,7 @@ import {
   subMonths,
 } from "date-fns";
 import { hu } from "date-fns/locale";
-import { ChevronLeft, ChevronRight, Plus, CalendarDays, CalendarRange, Calendar as CalendarIcon } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus, CalendarDays, CalendarRange, Calendar as CalendarIcon, Filter, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
