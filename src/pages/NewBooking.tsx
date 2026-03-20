@@ -208,6 +208,50 @@ export default function NewBooking() {
     }, 0);
   }, [selectedExtras]);
 
+  // --- PRICING CALCULATION ---
+  const pricingBreakdown = useMemo(() => {
+    if (!selectedVehicleId || !startDate || !endDate || rentalDays <= 0) return null;
+    const vehicle = rentalVehicles.find((v) => v.id === selectedVehicleId);
+    if (!vehicle) return null;
+
+    const pricingKey = getVehiclePricingKey(vehicle.category, vehicle.equipmentLevel);
+    const tier = priceTiers[pricingKey];
+    if (!tier) return null;
+
+    // Calculate per-day rates across the rental period
+    const days = eachDayOfInterval({ start: startDate, end: endDate });
+    let peakDays = 0;
+    let offDays = 0;
+    let rentalNet = 0;
+    days.forEach((d) => {
+      const rate = getDailyRate(pricingKey, d);
+      rentalNet += rate;
+      if (isPeakSeason(d)) peakDays++; else offDays++;
+    });
+
+    const extrasNet = extrasDailyTotal * rentalDays;
+    const prepNet = PREPARATION_FEE_NET;
+    const totalNet = rentalNet + extrasNet + prepNet;
+    const totalVat = Math.round(totalNet * VAT_RATE);
+    const totalGross = totalNet + totalVat;
+    const deposit = Math.round(totalGross * 0.4);
+
+    return {
+      tierLabel: tier.label,
+      peakDays,
+      offDays,
+      peakRate: tier.peakSeasonPerDay,
+      offRate: tier.offSeasonPerDay,
+      rentalNet,
+      extrasNet,
+      prepNet,
+      totalNet,
+      totalVat,
+      totalGross,
+      deposit,
+    };
+  }, [selectedVehicleId, startDate, endDate, rentalDays, extrasDailyTotal]);
+
   const handleSubmit = () => {
     if (!selectedVehicleId || !customerName || !startDate || !endDate) {
       toast.error("Kérlek töltsd ki az összes kötelező mezőt és válassz járművet!");
