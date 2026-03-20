@@ -533,7 +533,70 @@ export default function NewBooking() {
 
               <Separator />
 
-              {/* 4. EXTRÁK */}
+              {/* 4. KIEGÉSZÍTŐK ÉS SZOLGÁLTATÁSOK (from Kalkulációs lap) */}
+              <div className="space-y-3">
+                <Label className="text-sm font-semibold flex items-center gap-2">
+                  🔧 Kiegészítők és szolgáltatások
+                </Label>
+                <p className="text-[11px] text-muted-foreground -mt-1">
+                  A bérleti díj napi 300 km ingyenes használatot tartalmaz, ezen felül minden további km 80 Ft + ÁFA.
+                </p>
+                <div className="grid grid-cols-1 gap-1.5">
+                  {serviceItems.map((svc) => {
+                    const checked = selectedServices.includes(svc.id);
+                    return (
+                      <label
+                        key={svc.id}
+                        className={cn(
+                          "flex items-center gap-3 rounded-xl border px-4 py-3 cursor-pointer transition-all",
+                          svc.alwaysOn && "cursor-default",
+                          checked
+                            ? "border-primary/40 bg-primary/5 shadow-sm"
+                            : "border-border hover:border-primary/20 hover:bg-secondary/50"
+                        )}
+                      >
+                        <Checkbox
+                          checked={checked}
+                          onCheckedChange={() => toggleService(svc.id)}
+                          disabled={svc.alwaysOn}
+                        />
+                        <span className="text-lg">{svc.icon}</span>
+                        <div className="flex-1 min-w-0">
+                          <div className="text-sm font-medium text-foreground">{svc.name}</div>
+                          {svc.note && <div className="text-[10px] text-muted-foreground">{svc.note}</div>}
+                        </div>
+                        <span className="text-xs font-bold text-primary whitespace-nowrap">
+                          {svc.unitPrice.toLocaleString("hu-HU")} Ft/{svc.unit}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+
+                {/* Km input when km díj is selected */}
+                {selectedServices.includes("svc-km") && (
+                  <div className="flex items-center gap-3 rounded-xl bg-secondary/50 border border-border px-4 py-3">
+                    <span className="text-sm text-muted-foreground">Becsült össz km:</span>
+                    <Input
+                      type="number"
+                      min={0}
+                      value={estimatedKm}
+                      onChange={(e) => setEstimatedKm(e.target.value)}
+                      placeholder={`${rentalDays * 300} (ingyenes)`}
+                      className="h-8 w-32 rounded-lg text-sm"
+                    />
+                    {Number(estimatedKm) > rentalDays * 300 && rentalDays > 0 && (
+                      <span className="text-xs text-warning font-medium">
+                        +{(Number(estimatedKm) - rentalDays * 300).toLocaleString("hu-HU")} km felár
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <Separator />
+
+              {/* 5. EXTRÁK */}
               <div className="space-y-4">
                 <Label className="text-sm font-semibold flex items-center gap-2">
                   ✨ Extrák & Kiegészítők
