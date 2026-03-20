@@ -35,7 +35,7 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { rentalVehicles, rentalBookings } from "@/data/rentalMockData";
 import { rentalExtraCategories } from "@/data/rentalExtras";
-import { getVehiclePricingKey, getDailyRate, priceTiers, PREPARATION_FEE_NET, VAT_RATE, isPeakSeason } from "@/data/rentalPricing";
+import { getVehiclePricingKey, getDailyRate, priceTiers, VAT_RATE, isPeakSeason } from "@/data/rentalPricing";
 import { toast } from "sonner";
 
 // Vehicle images
