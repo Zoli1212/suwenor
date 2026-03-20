@@ -907,7 +907,6 @@ export default function NewBooking() {
           </div>
         </div>
       )}
-      </div>
     </div>
   );
 }
