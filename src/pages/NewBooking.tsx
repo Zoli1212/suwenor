@@ -219,6 +219,26 @@ export default function NewBooking() {
     }, 0);
   }, [selectedExtras]);
 
+  // --- SERVICE ITEMS TOTAL ---
+  const servicesNet = useMemo(() => {
+    return serviceItems.reduce((sum, svc) => {
+      if (!selectedServices.includes(svc.id)) return sum;
+      if (svc.id === "svc-km") {
+        const extraKm = Math.max(0, Number(estimatedKm) - (rentalDays * 300));
+        return sum + extraKm * svc.unitPrice;
+      }
+      return sum + svc.unitPrice * svc.defaultQty;
+    }, 0);
+  }, [selectedServices, estimatedKm, rentalDays]);
+
+  const toggleService = (id: string) => {
+    const svc = serviceItems.find((s) => s.id === id);
+    if (svc?.alwaysOn) return; // can't deselect
+    setSelectedServices((prev) =>
+      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]
+    );
+  };
+
   // --- PRICING CALCULATION ---
   const pricingBreakdown = useMemo(() => {
     if (!selectedVehicleId || !startDate || !endDate || rentalDays <= 0) return null;
@@ -229,7 +249,6 @@ export default function NewBooking() {
     const tier = priceTiers[pricingKey];
     if (!tier) return null;
 
-    // Calculate per-day rates across the rental period
     const days = eachDayOfInterval({ start: startDate, end: endDate });
     let peakDays = 0;
     let offDays = 0;
@@ -241,8 +260,8 @@ export default function NewBooking() {
     });
 
     const extrasNet = extrasDailyTotal * rentalDays;
-    const prepNet = PREPARATION_FEE_NET;
-    const totalNet = rentalNet + extrasNet + prepNet;
+    const svcNet = servicesNet;
+    const totalNet = rentalNet + extrasNet + svcNet;
     const totalVat = Math.round(totalNet * VAT_RATE);
     const totalGross = totalNet + totalVat;
     const deposit = Math.round(totalGross * 0.4);
@@ -255,13 +274,13 @@ export default function NewBooking() {
       offRate: tier.offSeasonPerDay,
       rentalNet,
       extrasNet,
-      prepNet,
+      servicesNet: svcNet,
       totalNet,
       totalVat,
       totalGross,
       deposit,
     };
-  }, [selectedVehicleId, startDate, endDate, rentalDays, extrasDailyTotal]);
+  }, [selectedVehicleId, startDate, endDate, rentalDays, extrasDailyTotal, servicesNet]);
 
   const handleSubmit = () => {
     if (!selectedVehicleId || !customerName || !startDate || !endDate) {
