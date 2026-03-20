@@ -816,13 +816,15 @@ export default function NewBooking() {
                   </div>
                 </div>
 
-                {/* B. Kiegészítők */}
+                {/* B. Kiegészítők & Szolgáltatások */}
                 <div className="space-y-1.5">
-                  <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">B. Kiegészítők</div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Felkészítési díj</span>
-                    <span className="font-medium text-foreground">{pricingBreakdown.prepNet.toLocaleString("hu-HU")} Ft</span>
-                  </div>
+                  <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">B. Kiegészítők & Szolgáltatások</div>
+                  {pricingBreakdown.servicesNet > 0 && (
+                    <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">Szolgáltatások</span>
+                      <span className="font-medium text-foreground">{pricingBreakdown.servicesNet.toLocaleString("hu-HU")} Ft</span>
+                    </div>
+                  )}
                   {pricingBreakdown.extrasNet > 0 && (
                     <div className="flex justify-between text-sm">
                       <span className="text-muted-foreground">Extrák ({rentalDays} nap)</span>
