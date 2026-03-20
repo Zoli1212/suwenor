@@ -35,7 +35,7 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { rentalVehicles, rentalBookings } from "@/data/rentalMockData";
 import { rentalExtraCategories } from "@/data/rentalExtras";
-import { getVehiclePricingKey, getDailyRate, priceTiers, PREPARATION_FEE_NET, VAT_RATE, isPeakSeason } from "@/data/rentalPricing";
+import { getVehiclePricingKey, getDailyRate, priceTiers, VAT_RATE, isPeakSeason } from "@/data/rentalPricing";
 import { toast } from "sonner";
 
 // Vehicle images
@@ -60,6 +60,15 @@ const vehicleImageMap: Record<string, string> = {
   "knaus-sport": knausSport,
   "weinsberg-pepper": weinsbergPepper,
 };
+// B. Kiegészítők és szolgáltatások (from Kalkulációs lap)
+const serviceItems = [
+  { id: "svc-prep", name: "Felkészítési díj", unitPrice: 35000, unit: "db", defaultQty: 1, icon: "🔧", alwaysOn: true },
+  { id: "svc-gas", name: "Gázpalack", unitPrice: 12000, unit: "db", defaultQty: 1, icon: "🔥" },
+  { id: "svc-km", name: "Km díj", unitPrice: 80, unit: "km", defaultQty: 0, icon: "🛣️", note: "Napi 300 km ingyenes" },
+  { id: "svc-camping", name: "Camping szett", unitPrice: 15000, unit: "db", defaultQty: 1, icon: "⛺" },
+  { id: "svc-elektro", name: "Elektromos szett", unitPrice: 12000, unit: "db", defaultQty: 1, icon: "🔌" },
+  { id: "svc-inverter", name: "Inverter", unitPrice: 3000, unit: "db", defaultQty: 1, icon: "⚡" },
+];
 
 export default function NewBooking() {
   const navigate = useNavigate();
@@ -71,6 +80,8 @@ export default function NewBooking() {
   const [passengers, setPassengers] = useState("");
   const [category, setCategory] = useState<"all" | "Lakóautó" | "Lakókocsi">("all");
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
+  const [selectedServices, setSelectedServices] = useState<string[]>(["svc-prep"]); // felkészítési díj default
+  const [estimatedKm, setEstimatedKm] = useState("");
   const [notes, setNotes] = useState("");
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>("");
   const [showRequirements, setShowRequirements] = useState(false);
@@ -208,6 +219,26 @@ export default function NewBooking() {
     }, 0);
   }, [selectedExtras]);
 
+  // --- SERVICE ITEMS TOTAL ---
+  const servicesNet = useMemo(() => {
+    return serviceItems.reduce((sum, svc) => {
+      if (!selectedServices.includes(svc.id)) return sum;
+      if (svc.id === "svc-km") {
+        const extraKm = Math.max(0, Number(estimatedKm) - (rentalDays * 300));
+        return sum + extraKm * svc.unitPrice;
+      }
+      return sum + svc.unitPrice * svc.defaultQty;
+    }, 0);
+  }, [selectedServices, estimatedKm, rentalDays]);
+
+  const toggleService = (id: string) => {
+    const svc = serviceItems.find((s) => s.id === id);
+    if (svc?.alwaysOn) return; // can't deselect
+    setSelectedServices((prev) =>
+      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id]
+    );
+  };
+
   // --- PRICING CALCULATION ---
   const pricingBreakdown = useMemo(() => {
     if (!selectedVehicleId || !startDate || !endDate || rentalDays <= 0) return null;
@@ -218,7 +249,6 @@ export default function NewBooking() {
     const tier = priceTiers[pricingKey];
     if (!tier) return null;
 
-    // Calculate per-day rates across the rental period
     const days = eachDayOfInterval({ start: startDate, end: endDate });
     let peakDays = 0;
     let offDays = 0;
@@ -230,8 +260,8 @@ export default function NewBooking() {
     });
 
     const extrasNet = extrasDailyTotal * rentalDays;
-    const prepNet = PREPARATION_FEE_NET;
-    const totalNet = rentalNet + extrasNet + prepNet;
+    const svcNet = servicesNet;
+    const totalNet = rentalNet + extrasNet + svcNet;
     const totalVat = Math.round(totalNet * VAT_RATE);
     const totalGross = totalNet + totalVat;
     const deposit = Math.round(totalGross * 0.4);
@@ -244,13 +274,13 @@ export default function NewBooking() {
       offRate: tier.offSeasonPerDay,
       rentalNet,
       extrasNet,
-      prepNet,
+      servicesNet: svcNet,
       totalNet,
       totalVat,
       totalGross,
       deposit,
     };
-  }, [selectedVehicleId, startDate, endDate, rentalDays, extrasDailyTotal]);
+  }, [selectedVehicleId, startDate, endDate, rentalDays, extrasDailyTotal, servicesNet]);
 
   const handleSubmit = () => {
     if (!selectedVehicleId || !customerName || !startDate || !endDate) {
@@ -503,7 +533,70 @@ export default function NewBooking() {
 
               <Separator />
 
-              {/* 4. EXTRÁK */}
+              {/* 4. KIEGÉSZÍTŐK ÉS SZOLGÁLTATÁSOK (from Kalkulációs lap) */}
+              <div className="space-y-3">
+                <Label className="text-sm font-semibold flex items-center gap-2">
+                  🔧 Kiegészítők és szolgáltatások
+                </Label>
+                <p className="text-[11px] text-muted-foreground -mt-1">
+                  A bérleti díj napi 300 km ingyenes használatot tartalmaz, ezen felül minden további km 80 Ft + ÁFA.
+                </p>
+                <div className="grid grid-cols-1 gap-1.5">
+                  {serviceItems.map((svc) => {
+                    const checked = selectedServices.includes(svc.id);
+                    return (
+                      <label
+                        key={svc.id}
+                        className={cn(
+                          "flex items-center gap-3 rounded-xl border px-4 py-3 cursor-pointer transition-all",
+                          svc.alwaysOn && "cursor-default",
+                          checked
+                            ? "border-primary/40 bg-primary/5 shadow-sm"
+                            : "border-border hover:border-primary/20 hover:bg-secondary/50"
+                        )}
+                      >
+                        <Checkbox
+                          checked={checked}
+                          onCheckedChange={() => toggleService(svc.id)}
+                          disabled={svc.alwaysOn}
+                        />
+                        <span className="text-lg">{svc.icon}</span>
+                        <div className="flex-1 min-w-0">
+                          <div className="text-sm font-medium text-foreground">{svc.name}</div>
+                          {svc.note && <div className="text-[10px] text-muted-foreground">{svc.note}</div>}
+                        </div>
+                        <span className="text-xs font-bold text-primary whitespace-nowrap">
+                          {svc.unitPrice.toLocaleString("hu-HU")} Ft/{svc.unit}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+
+                {/* Km input when km díj is selected */}
+                {selectedServices.includes("svc-km") && (
+                  <div className="flex items-center gap-3 rounded-xl bg-secondary/50 border border-border px-4 py-3">
+                    <span className="text-sm text-muted-foreground">Becsült össz km:</span>
+                    <Input
+                      type="number"
+                      min={0}
+                      value={estimatedKm}
+                      onChange={(e) => setEstimatedKm(e.target.value)}
+                      placeholder={`${rentalDays * 300} (ingyenes)`}
+                      className="h-8 w-32 rounded-lg text-sm"
+                    />
+                    {Number(estimatedKm) > rentalDays * 300 && rentalDays > 0 && (
+                      <span className="text-xs text-warning font-medium">
+                        +{(Number(estimatedKm) - rentalDays * 300).toLocaleString("hu-HU")} km felár
+                      </span>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <Separator />
+
+              {/* 5. EXTRÁK */}
               <div className="space-y-4">
                 <Label className="text-sm font-semibold flex items-center gap-2">
                   ✨ Extrák & Kiegészítők
@@ -786,13 +879,15 @@ export default function NewBooking() {
                   </div>
                 </div>
 
-                {/* B. Kiegészítők */}
+                {/* B. Kiegészítők & Szolgáltatások */}
                 <div className="space-y-1.5">
-                  <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">B. Kiegészítők</div>
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Felkészítési díj</span>
-                    <span className="font-medium text-foreground">{pricingBreakdown.prepNet.toLocaleString("hu-HU")} Ft</span>
-                  </div>
+                  <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">B. Kiegészítők & Szolgáltatások</div>
+                  {pricingBreakdown.servicesNet > 0 && (
+                    <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">Szolgáltatások</span>
+                      <span className="font-medium text-foreground">{pricingBreakdown.servicesNet.toLocaleString("hu-HU")} Ft</span>
+                    </div>
+                  )}
                   {pricingBreakdown.extrasNet > 0 && (
                     <div className="flex justify-between text-sm">
                       <span className="text-muted-foreground">Extrák ({rentalDays} nap)</span>
