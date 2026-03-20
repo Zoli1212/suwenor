@@ -390,72 +390,6 @@ export default function NewBooking() {
                   </div>
                 )}
 
-                {/* DYNAMIC PRICE SUMMARY BOX */}
-                {(servicesNet > 0 || extrasDailyTotal > 0 || pricingBreakdown) && (
-                  <div className="rounded-xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-card p-4 space-y-2.5">
-                    <div className="flex items-center gap-2 text-sm font-bold text-foreground">
-                      <span>💰</span> Árkalkuláció
-                      {pricingBreakdown && (
-                        <Badge variant="secondary" className="text-[10px] ml-auto">{pricingBreakdown.tierLabel}</Badge>
-                      )}
-                    </div>
-
-                    <div className="space-y-1">
-                      {pricingBreakdown && (
-                        <div className="flex justify-between text-sm">
-                          <span className="text-muted-foreground">
-                            A. Bérleti díj ({rentalDays} nap)
-                            {pricingBreakdown.peakDays > 0 && (
-                              <span className="text-[10px] text-warning ml-1">({pricingBreakdown.peakDays} főszezon)</span>
-                            )}
-                          </span>
-                          <span className="font-semibold">{pricingBreakdown.rentalNet.toLocaleString("hu-HU")} Ft</span>
-                        </div>
-                      )}
-                      {servicesNet > 0 && (
-                        <div className="flex justify-between text-sm">
-                          <span className="text-muted-foreground">B. Szolgáltatások</span>
-                          <span className="font-semibold">{servicesNet.toLocaleString("hu-HU")} Ft</span>
-                        </div>
-                      )}
-                      {extrasDailyTotal > 0 && rentalDays > 0 && (
-                        <div className="flex justify-between text-sm">
-                          <span className="text-muted-foreground">C. Extrák ({extrasDailyTotal.toLocaleString("hu-HU")} Ft/nap × {rentalDays})</span>
-                          <span className="font-semibold">{(extrasDailyTotal * rentalDays).toLocaleString("hu-HU")} Ft</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {pricingBreakdown ? (
-                      <div className="space-y-1 pt-2 border-t border-primary/10">
-                        <div className="flex justify-between text-xs text-muted-foreground">
-                          <span>Nettó</span>
-                          <span>{pricingBreakdown.totalNet.toLocaleString("hu-HU")} Ft</span>
-                        </div>
-                        <div className="flex justify-between text-xs text-muted-foreground">
-                          <span>ÁFA (27%)</span>
-                          <span>{pricingBreakdown.totalVat.toLocaleString("hu-HU")} Ft</span>
-                        </div>
-                        <div className="flex justify-between text-base font-bold text-primary pt-1">
-                          <span>Bruttó összesen</span>
-                          <span>{pricingBreakdown.totalGross.toLocaleString("hu-HU")} Ft</span>
-                        </div>
-                        <div className="flex justify-between text-sm text-warning font-medium pt-1">
-                          <span>Előleg (40%)</span>
-                          <span>{pricingBreakdown.deposit.toLocaleString("hu-HU")} Ft</span>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="pt-2 border-t border-primary/10">
-                        <div className="flex justify-between text-sm font-bold">
-                          <span className="text-muted-foreground">Részösszeg (nettó)</span>
-                          <span className="text-foreground">{(servicesNet + extrasDailyTotal * Math.max(rentalDays, 0)).toLocaleString("hu-HU")} Ft</span>
-                        </div>
-                        <div className="text-[11px] text-muted-foreground mt-1 italic">Válassz járművet & dátumot a teljes kalkulációhoz</div>
-                      </div>
-                    )}
-                  </div>
-                )}
               </div>
 
               <Separator />
@@ -764,6 +698,71 @@ export default function NewBooking() {
                     <div className="text-xs text-muted-foreground">{selectedVehicle.plate} · {selectedVehicle.year}</div>
                   </div>
                   <Check className="h-5 w-5 text-primary shrink-0" />
+                </div>
+              )}
+
+              {/* DYNAMIC PRICE SUMMARY BOX */}
+              {(servicesNet > 0 || extrasDailyTotal > 0 || pricingBreakdown) && (
+                <div className="rounded-xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-card p-4 space-y-2.5">
+                  <div className="flex items-center gap-2 text-sm font-bold text-foreground">
+                    <span>💰</span> Árkalkuláció
+                    {pricingBreakdown && (
+                      <Badge variant="secondary" className="text-[10px] ml-auto">{pricingBreakdown.tierLabel}</Badge>
+                    )}
+                  </div>
+                  <div className="space-y-1">
+                    {pricingBreakdown && (
+                      <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">
+                          A. Bérleti díj ({rentalDays} nap)
+                          {pricingBreakdown.peakDays > 0 && (
+                            <span className="text-[10px] text-warning ml-1">({pricingBreakdown.peakDays} főszezon)</span>
+                          )}
+                        </span>
+                        <span className="font-semibold">{pricingBreakdown.rentalNet.toLocaleString("hu-HU")} Ft</span>
+                      </div>
+                    )}
+                    {servicesNet > 0 && (
+                      <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">B. Szolgáltatások</span>
+                        <span className="font-semibold">{servicesNet.toLocaleString("hu-HU")} Ft</span>
+                      </div>
+                    )}
+                    {extrasDailyTotal > 0 && rentalDays > 0 && (
+                      <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">C. Extrák ({extrasDailyTotal.toLocaleString("hu-HU")} Ft/nap × {rentalDays})</span>
+                        <span className="font-semibold">{(extrasDailyTotal * rentalDays).toLocaleString("hu-HU")} Ft</span>
+                      </div>
+                    )}
+                  </div>
+                  {pricingBreakdown ? (
+                    <div className="space-y-1 pt-2 border-t border-primary/10">
+                      <div className="flex justify-between text-xs text-muted-foreground">
+                        <span>Nettó</span>
+                        <span>{pricingBreakdown.totalNet.toLocaleString("hu-HU")} Ft</span>
+                      </div>
+                      <div className="flex justify-between text-xs text-muted-foreground">
+                        <span>ÁFA (27%)</span>
+                        <span>{pricingBreakdown.totalVat.toLocaleString("hu-HU")} Ft</span>
+                      </div>
+                      <div className="flex justify-between text-base font-bold text-primary pt-1">
+                        <span>Bruttó összesen</span>
+                        <span>{pricingBreakdown.totalGross.toLocaleString("hu-HU")} Ft</span>
+                      </div>
+                      <div className="flex justify-between text-sm text-warning font-medium pt-1">
+                        <span>Előleg (40%)</span>
+                        <span>{pricingBreakdown.deposit.toLocaleString("hu-HU")} Ft</span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="pt-2 border-t border-primary/10">
+                      <div className="flex justify-between text-sm font-bold">
+                        <span className="text-muted-foreground">Részösszeg (nettó)</span>
+                        <span className="text-foreground">{(servicesNet + extrasDailyTotal * Math.max(rentalDays, 0)).toLocaleString("hu-HU")} Ft</span>
+                      </div>
+                      <div className="text-[11px] text-muted-foreground mt-1 italic">Válassz járművet & dátumot a teljes kalkulációhoz</div>
+                    </div>
+                  )}
                 </div>
               )}
 
