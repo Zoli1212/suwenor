@@ -71,6 +71,8 @@ export default function NewBooking() {
   const [passengers, setPassengers] = useState("");
   const [category, setCategory] = useState<"all" | "Lakóautó" | "Lakókocsi">("all");
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
+  const [selectedServices, setSelectedServices] = useState<string[]>(["svc-prep"]); // felkészítési díj default
+  const [estimatedKm, setEstimatedKm] = useState("");
   const [notes, setNotes] = useState("");
   const [selectedVehicleId, setSelectedVehicleId] = useState<string>("");
   const [showRequirements, setShowRequirements] = useState(false);
