@@ -843,12 +843,11 @@ export default function NewBooking() {
         </div>
       </div>
 
-      {/* STICKY BOTTOM PRICE BAR — always visible when there's anything to show */}
+      {/* STICKY BOTTOM PRICE BAR */}
       {(servicesNet > 0 || extrasDailyTotal > 0 || pricingBreakdown) && (
         <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/95 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.1)]">
           <div className="max-w-screen-xl mx-auto px-4 py-3">
             <div className="flex items-center justify-between gap-6 flex-wrap">
-              {/* Left: line items */}
               <div className="flex items-center gap-4 flex-wrap text-sm">
                 {pricingBreakdown && (
                   <div className="flex items-center gap-1.5">
@@ -875,7 +874,6 @@ export default function NewBooking() {
                 )}
               </div>
 
-              {/* Right: totals */}
               {pricingBreakdown ? (
                 <div className="flex items-center gap-5">
                   <div className="text-right">
