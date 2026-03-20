@@ -60,6 +60,15 @@ const vehicleImageMap: Record<string, string> = {
   "knaus-sport": knausSport,
   "weinsberg-pepper": weinsbergPepper,
 };
+// B. Kiegészítők és szolgáltatások (from Kalkulációs lap)
+const serviceItems = [
+  { id: "svc-prep", name: "Felkészítési díj", unitPrice: 35000, unit: "db", defaultQty: 1, icon: "🔧", alwaysOn: true },
+  { id: "svc-gas", name: "Gázpalack", unitPrice: 12000, unit: "db", defaultQty: 1, icon: "🔥" },
+  { id: "svc-km", name: "Km díj", unitPrice: 80, unit: "km", defaultQty: 0, icon: "🛣️", note: "Napi 300 km ingyenes" },
+  { id: "svc-camping", name: "Camping szett", unitPrice: 15000, unit: "db", defaultQty: 1, icon: "⛺" },
+  { id: "svc-elektro", name: "Elektromos szett", unitPrice: 12000, unit: "db", defaultQty: 1, icon: "🔌" },
+  { id: "svc-inverter", name: "Inverter", unitPrice: 3000, unit: "db", defaultQty: 1, icon: "⚡" },
+];
 
 export default function NewBooking() {
   const navigate = useNavigate();
